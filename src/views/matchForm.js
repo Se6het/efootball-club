@@ -2,7 +2,7 @@ import { el, teamCell } from '../ui.js';
 import { pixelIcon } from '../pixel.js';
 import { cardTotals } from '../discipline.js';
 import { validateContributionTotals, validateMvpSelection } from '../leaders.js';
-import { renderHeadToHead } from './nextMatch.js';
+import { renderHeadToHead, renderMatchPreview } from './nextMatch.js';
 
 function createEntryList(items = []) {
   return (Array.isArray(items) ? items : []).map((item) => ({ name: item.name ?? '', count: item.count ?? 0 }));
@@ -34,7 +34,7 @@ function addButton(label, onClick) {
   ]);
 }
 
-export function openMatchForm(match, { onSave, onCancel, knownPlayers, suspensions = [], h2h = null, onMatchClick = null }) {
+export function openMatchForm(match, { onSave, onCancel, knownPlayers, suspensions = [], h2h = null, preview = null, onMatchClick = null }) {
   const state = {
     homeGoals: match.homeGoals,
     awayGoals: match.awayGoals,
@@ -220,6 +220,7 @@ export function openMatchForm(match, { onSave, onCancel, knownPlayers, suspensio
             el('span', { text: `停赛提醒：${suspensions.map((item) => `${item.name}（${item.team}，还需 ${item.pendingSuspension} 场）`).join('、')}` }),
           ])
         : null,
+      renderMatchPreview(preview),
       h2h ? renderHeadToHead(h2h, onMatchClick) : null,
       el('div', { className: 'match-form-events' }, [
         sectionHead('whistle', '比赛事件', 'MATCH EVENTS'),

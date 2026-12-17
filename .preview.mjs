@@ -158,6 +158,12 @@ function goBack() {
 }
 
 captures['二-赛程详情'] = openTile('赛程');
+// 点进一场已踢完的比赛，看只读战报弹窗。
+const playedRow = app.querySelector('.schedule-row.is-played');
+if (!playedRow) throw new Error('played schedule row not found');
+playedRow.click();
+captures['二·战报弹窗'] = window.document.querySelector('.modal')?.outerHTML ?? '(no modal)';
+window.document.querySelector('.modal-close')?.click();
 goBack();
 
 captures['三-球队榜详情'] = openTile('球队榜');
@@ -169,6 +175,12 @@ window.document.querySelector('.modal-close')?.click();
 goBack();
 
 captures['五-球员榜详情'] = openTile('球员榜');
+// 打开球员改名弹窗（按球队分组选人）。
+const renameEntry = app.querySelector('.leaders-rename-entry');
+if (!renameEntry) throw new Error('rename entry not found');
+renameEntry.click();
+captures['五·球员改名弹窗'] = window.document.querySelector('.modal')?.outerHTML ?? '(no modal)';
+window.document.querySelector('.modal-close')?.click();
 // 打开球员详情弹窗（含全部场次）
 const playerLink = app.querySelector('.player-link');
 playerLink.click();
@@ -185,6 +197,12 @@ window.document.querySelector('.modal-close')?.click();
 goBack();
 
 captures['九-新闻详情'] = openTile('新闻');
+// 点开头条新闻，看整篇报道弹窗。
+const newsCard = app.querySelector('.news-card.is-clickable');
+if (!newsCard) throw new Error('clickable news card not found');
+newsCard.click();
+captures['九·新闻全文弹窗'] = window.document.querySelector('.modal')?.outerHTML ?? '(no modal)';
+window.document.querySelector('.modal-close')?.click();
 goBack();
 
 // 足球世界 · 档案：从联赛页的「足球世界」横幅进入，再点「归档本赛季」看归档后的状态。
@@ -200,7 +218,7 @@ if (archiveCurrentButton) {
 const archiveBack = [...app.querySelectorAll('button')].find((button) => button.textContent.includes('返回'));
 if (archiveBack) archiveBack.click();
 
-// 积分榜同分展开：单独用一组「三队同分」的数据渲染一次，点开开关检查迷你表。
+// 积分榜同分展开：单独用一组「三队同分」的数据渲染一次，点开开关检查两两比较表。
 {
   const { renderStandingsView } = await import('./src/views/standings.js');
   const { rankTeams, computeTieGroups } = await import('./src/standings.js');
@@ -221,6 +239,21 @@ if (archiveBack) archiveBack.click();
   captures['十二-积分榜同分展开'] = host.innerHTML;
 }
 
+// 风格选择器：三个选项并排直选，不是点击轮换。
+{
+  const options = app.querySelectorAll('.ui-theme-option');
+  if (options.length !== 3) throw new Error(`theme options expected 3, got ${options.length}`);
+  const pixelOption = app.querySelector('.ui-theme-option[data-theme="pixel"]');
+  if (!pixelOption) throw new Error('pixel theme option not found');
+  const before = window.document.documentElement.dataset.ui;
+  pixelOption.click();
+  const after = window.document.documentElement.dataset.ui;
+  if (after !== 'pixel') throw new Error(`theme switch failed: ${before} -> ${after}`);
+  // 切回常规，保持后续手动预览的默认外观。
+  app.querySelector('.ui-theme-option[data-theme="classic"]')?.click();
+  console.log('风格选择器直选:', before, '→', after, '✓');
+}
+
 const firstRender = { innerHTML: dashboardHtml };
 const tileTitles = [...firstRender.innerHTML.matchAll(/tile-title">([^<]*)</g)].map((match) => match[1]);
 console.log('\n四宫格格子顺序:', tileTitles.join(' / ') || '(none)');
@@ -233,7 +266,7 @@ for (const [name, html] of Object.entries(captures)) {
   if (/NaN/.test(html)) flags.push('含 NaN');
   if (/\[object /.test(html)) flags.push('含 [object ...]');
   report += `\n### ${name}  (${html.length} chars)${flags.length ? '  ⚠ ' + flags.join(',') : '  ✓'}\n`;
-  report += `  key markers: ` + ['tile', 'tile-lead', 'mini-versus', 'mini-fix', 'mini-row', 'mini-news', 'team-crest', 'team-link', 'player-link', 'points-chip', 'form-pill', 'h2h-chip', 'h2h-chip-crests', 'h2h-meeting', 'round-group', 'is-next', 'rank-num-medal', 'form-summary-pill', 'upcoming-row', 'row-idle', 'stat-tile-goals', 'news-view', 'news-card', 'is-lead', 'news-group', 'odds-table', 'odd-value', 'shanghai-port', 'row-bg-海港', 'world-strip', 'world-hero', 'archive-panel', 'archive-current', 'archive-columns', 'arc-tile', 'arc-wdl', 'arc-season-log', 'season-table', 'honor-title', 'club-table', 'arc-rank', 'season-card', 'season-summary', 'season-champ', 'season-badge', 'coach-card', 'coach-pick', 'fact-row', 'coach-rivals', 'tie-toggle', 'tie-mini-table']
+  report += `  key markers: ` + ['tile', 'tile-lead', 'mini-versus', 'mini-fix', 'mini-row', 'mini-news', 'team-crest', 'team-link', 'player-link', 'points-chip', 'form-pill', 'h2h-chip', 'h2h-chip-crests', 'h2h-meeting', 'round-group', 'is-next', 'rank-num-medal', 'form-summary-pill', 'upcoming-row', 'row-idle', 'stat-tile-goals', 'news-view', 'news-card', 'is-lead', 'news-group', 'news-card-teaser', 'news-row-teaser', 'news-read-more', 'news-story-body', 'ui-theme-picker', 'ui-theme-option', 'preview-panel', 'preview-team', 'preview-streak-pill', 'preview-player', 'preview-player-chip', 'preview-note', 'odds-table', 'odd-value', 'shanghai-port', 'row-bg-海港', 'world-strip', 'world-hero', 'archive-panel', 'archive-current', 'archive-columns', 'arc-tile', 'arc-wdl', 'arc-season-log', 'season-table', 'honor-title', 'club-table', 'arc-rank', 'season-card', 'season-summary', 'season-champ', 'season-badge', 'coach-card', 'coach-pick', 'fact-row', 'coach-rivals', 'tie-toggle', 'tie-pair-table', 'standings-modes', 'segment', 'player-hero', 'hero-stat', 'match-form-head', 'report-scoreboard', 'leaders-rename-entry', 'rename-form', 'optgroup']
     .filter((marker) => html.includes(marker))
     .join(', ') + '\n';
   if (html.includes('team-avatar')) report += '  ⚠ 仍出现旧队徽外圈类 team-avatar\n';

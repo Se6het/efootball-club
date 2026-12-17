@@ -1607,6 +1607,355 @@ tbody tr.row-medal-bronze {
   --s: 18px;
 }
 
+/* ---------- 赛前情报 ---------- */
+
+.preview-panel {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7fbff, #ffffff);
+}
+
+.preview-panel .match-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-panel .match-section-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.preview-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.preview-team {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+}
+
+.preview-team.is-home {
+  border-left: 3px solid #1f8a5b;
+}
+
+.preview-team.is-away {
+  border-left: 3px solid #c0392b;
+}
+
+.preview-team-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview-team .team-name {
+  min-width: 0;
+  font-weight: 700;
+}
+
+.preview-team .team-crest {
+  --s: 24px;
+}
+
+.preview-trend {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.preview-trend.is-hot {
+  color: #7a4d00;
+  background: linear-gradient(135deg, #ffe9b0, #ffd36e);
+}
+
+.preview-trend.is-warm {
+  color: #1f6a4a;
+  background: #e3f7ec;
+}
+
+.preview-trend.is-steady {
+  color: #4a5568;
+  background: #eef2f8;
+}
+
+.preview-trend.is-cold {
+  color: #9a3a2e;
+  background: #fdeaea;
+}
+
+.preview-trend.is-ice {
+  color: #fff;
+  background: linear-gradient(135deg, #6b7891, #9aa7bd);
+}
+
+.preview-team-meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.preview-team-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-streak-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.preview-streak-pill.is-win,
+.preview-streak-pill.is-unbeaten {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.preview-streak-pill.is-loss,
+.preview-streak-pill.is-winless {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.preview-streak-pill.is-draw {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.preview-venue {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(127, 127, 127, 0.1);
+  white-space: nowrap;
+}
+
+.preview-players,
+.preview-notes {
+  margin-top: 14px;
+}
+
+.preview-subhead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.preview-subhead-icon {
+  display: inline-flex;
+  color: var(--primary);
+}
+
+.preview-subhead-text {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-subhead-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.preview-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.preview-player-side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-top: 3px solid #1f8a5b;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.preview-player-side.is-away {
+  border-top-color: #c0392b;
+}
+
+.preview-player-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview-player-team .team-crest {
+  --s: 20px;
+}
+
+.preview-player-sample {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.preview-player-list {
+  display: grid;
+  gap: 8px;
+}
+
+.preview-player {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--panel-alt);
+}
+
+.preview-player-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.preview-player-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+
+.preview-player-name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-player-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.preview-player-chip {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.preview-player-chip.is-goal {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.preview-player-chip.is-assist {
+  color: #1d4ed8;
+  background: #e0ecff;
+}
+
+.preview-player-chip.is-mvp {
+  color: #8a5a00;
+  background: #fff1cc;
+}
+
+.preview-player-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.preview-player-empty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.preview-note-list {
+  display: grid;
+  gap: 7px;
+}
+
+.preview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.preview-note.is-hot {
+  border-color: #f2dfb2;
+  background: linear-gradient(90deg, #fff8e6, #fffdf6);
+}
+
+.preview-note.is-cold {
+  border-color: #f3c9c4;
+  background: #fff6f5;
+}
+
+.preview-note.is-info {
+  background: var(--panel-alt);
+}
+
+.preview-note-icon {
+  display: inline-flex;
+  flex: none;
+  padding-top: 2px;
+  color: var(--primary);
+}
+
+.preview-note.is-hot .preview-note-icon {
+  color: #c08a00;
+}
+
+.preview-note.is-cold .preview-note-icon {
+  color: #c0392b;
+}
+
+.preview-note-crests {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.preview-note-crests .team-crest {
+  --s: 16px;
+}
+
+.preview-note-text {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .preview-teams,
+  .preview-player-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- 球队详情：近期战绩 + 未来赛程 ---------- */
 
 .form-panel h3,
@@ -3078,24 +3427,175 @@ tbody tr.row-medal-bronze {
   font-size: 11px;
 }
 
-/* 媒体嘴替：主句下面补一句球迷/解说口吻的点评 */
-.news-card-take {
+/* 全文导语：卡面只露报道开头，点进去才看整篇 */
+.news-card-teaser {
   margin: 8px 0 0;
   padding-left: 10px;
   border-left: 3px solid var(--tier-color, var(--border));
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.news-row-take {
-  display: block;
+.news-row-teaser {
+  display: -webkit-box;
   margin-top: 3px;
   padding-left: 8px;
   border-left: 2px solid var(--tier-color, var(--border));
   font-size: 11.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 可点开的新闻：悬停时整张纸卡轻轻抬起 */
+.news-card.is-clickable,
+.news-row.is-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.news-card.is-clickable:hover,
+.news-row.is-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-card.is-clickable:hover {
+  background: var(--panel-alt);
+}
+
+.news-row.is-clickable:hover {
+  background: color-mix(in srgb, var(--tier-color, var(--primary)) 8%, var(--panel-alt));
+}
+
+.news-card.is-clickable:focus-visible,
+.news-row.is-clickable:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+.news-read-more {
+  justify-self: start;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  padding-bottom: 1px;
+}
+
+/* 新闻全文弹窗 */
+.modal-news {
+  width: min(780px, 100%);
+}
+
+.news-story {
+  padding: 20px 30px 32px;
+  color: var(--text);
+}
+
+.news-story-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 40px;
+}
+
+.news-story-round {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.news-story-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 8px;
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.32;
+  font-weight: 800;
+  color: var(--text);
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--border);
+}
+
+.news-story-title .news-icon {
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+.news-story-detail {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.news-story-rule {
+  height: 0;
+  margin: 16px 0 14px;
+  border-top: 1px solid var(--border);
+}
+
+.news-story-body {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid var(--border);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.news-story-body p {
+  margin: 0 0 1em;
+  text-align: justify;
+  break-inside: avoid;
+}
+
+.news-story-body p.is-opening {
+  font-weight: 600;
+}
+
+.news-story-body p.is-opening::first-letter {
+  float: left;
+  margin: 4px 6px 0 0;
+  font-size: 2.6em;
+  line-height: 0.9;
+  font-weight: 800;
+  color: var(--tier-color, var(--primary));
+}
+
+.news-story-sign {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.news-story .news-difficulty {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .news-story {
+    padding: 16px 18px 26px;
+  }
+
+  .news-story-body {
+    column-count: 1;
+    column-rule: 0;
+    font-size: 14px;
+  }
 }
 
 .news-count {

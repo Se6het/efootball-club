@@ -74,6 +74,116 @@ function emptyNextMatchState() {
   ]);
 }
 
+function trendBadge(trend) {
+  return el('span', { className: `preview-trend is-${trend.key}`, text: trend.label });
+}
+
+function previewTeamCard(side) {
+  const recordLine = side.form.length
+    ? `${side.record.wins}胜${side.record.draws}平${side.record.losses}负 · ${side.record.points} 分 · 进 ${side.goalsFor} 失 ${side.goalsAgainst}${side.cleanSheets ? ` · 零封 ${side.cleanSheets}` : ''}`
+    : '暂无近期战绩';
+  const venueLine = side.venue.played >= 3
+    ? `${side.side === 'home' ? '主场' : '客场'} ${side.venue.wins}胜${side.venue.draws}平${side.venue.losses}负`
+    : null;
+  return el('div', { className: `preview-team is-${side.side}` }, [
+    el('div', { className: 'preview-team-top' }, [
+      el('div', { className: 'preview-team-name' }, [teamCell(side.team)]),
+      side.form.length ? trendBadge(side.trend) : null,
+    ]),
+    el('div', { className: 'preview-team-meta', text: recordLine }),
+    side.streak || venueLine
+      ? el('div', { className: 'preview-team-pills' }, [
+          side.streak
+            ? el('span', { className: `preview-streak-pill is-${side.streak.key}`, text: side.streak.text })
+            : null,
+          venueLine ? el('span', { className: 'preview-venue', text: venueLine }) : null,
+        ])
+      : null,
+  ]);
+}
+
+function playerStatChips(player) {
+  return el('span', { className: 'preview-player-chips' }, [
+    player.goals ? el('span', { className: 'preview-player-chip is-goal', text: `${player.goals} 球` }) : null,
+    player.assists ? el('span', { className: 'preview-player-chip is-assist', text: `${player.assists} 助` }) : null,
+    player.mvps ? el('span', { className: 'preview-player-chip is-mvp', text: `${player.mvps} MVP` }) : null,
+  ]);
+}
+
+function playerRow(player) {
+  return el('div', { className: 'preview-player' }, [
+    el('div', { className: 'preview-player-line' }, [
+      el('span', { className: 'preview-player-icon' }, [pixelIcon('jersey', { size: 12 })]),
+      el('span', { className: 'preview-player-name', text: player.name }),
+      playerStatChips(player),
+    ]),
+    el('span', { className: 'preview-player-note', text: player.note }),
+  ]);
+}
+
+function playerColumn(side, players) {
+  return el('div', { className: `preview-player-side is-${side.side}` }, [
+    el('div', { className: 'preview-player-team' }, [
+      teamBadge(side.team),
+      players.length
+        ? el('span', { className: 'preview-player-sample', text: `近 ${players[0].sample} 场` })
+        : null,
+    ]),
+    players.length
+      ? el('div', { className: 'preview-player-list' }, players.map(playerRow))
+      : el('span', { className: 'preview-player-empty', text: '近几场暂无进球或助攻记录' }),
+  ]);
+}
+
+function previewSubhead(icon, title, tag) {
+  return el('div', { className: 'preview-subhead' }, [
+    el('span', { className: 'preview-subhead-icon' }, [pixelIcon(icon, { size: 14 })]),
+    el('span', { className: 'preview-subhead-text', text: title }),
+    el('span', { className: 'preview-subhead-tag px-label', text: tag }),
+  ]);
+}
+
+function previewNote(note) {
+  return el('div', { className: `preview-note is-${note.tone ?? 'info'}` }, [
+    el('span', { className: 'preview-note-icon' }, [pixelIcon(note.icon ?? 'info', { size: 14 })]),
+    (note.teams ?? []).length > 0
+      ? el('span', { className: 'preview-note-crests' }, note.teams.map((team) => teamBadge(team)))
+      : null,
+    el('span', { className: 'preview-note-text', text: note.text }),
+  ]);
+}
+
+// 赛前情报：近期状态、状态球员和情报速递，放在近期战绩与历史交锋之间。
+export function renderMatchPreview(preview) {
+  if (!preview || !preview.hasData) {
+    return null;
+  }
+  const homePlayers = preview.players?.home ?? [];
+  const awayPlayers = preview.players?.away ?? [];
+  return el('div', { className: 'preview-panel' }, [
+    sectionHead('chart', '赛前情报', 'PRE-MATCH BRIEF'),
+    el('div', { className: 'preview-teams' }, [
+      previewTeamCard(preview.home),
+      previewTeamCard(preview.away),
+    ]),
+    homePlayers.length || awayPlayers.length
+      ? el('div', { className: 'preview-players' }, [
+          previewSubhead('jersey', '状态球员', 'IN FORM'),
+          el('div', { className: 'preview-player-grid' }, [
+            playerColumn(preview.home, homePlayers),
+            playerColumn(preview.away, awayPlayers),
+          ]),
+        ])
+      : null,
+    preview.notes.length
+      ? el('div', { className: 'preview-notes' }, [
+          previewSubhead('star', '情报速递', 'INTEL'),
+          el('div', { className: 'preview-note-list' }, preview.notes.map(previewNote)),
+        ])
+      : null,
+  ]);
+}
+
 export function renderHeadToHead(h2h, onMatchClick = null) {
   if (!h2h) {
     return el('div', { className: 'h2h-panel' }, [
@@ -165,6 +275,7 @@ export function renderNextMatchView(match, onEdit, suspensions = [], extras = {}
             sectionHead('chart', '近期战绩', 'FORM · LAST 5'),
             renderVersusForm(match.homeTeam, match.awayTeam, extras.homeForm, extras.awayForm),
           ]),
+          renderMatchPreview(extras.preview),
           renderHeadToHead(extras.h2h, extras.onMatchClick ?? null),
           el('div', { className: 'toolbar next-toolbar' }, [
             el('button', {

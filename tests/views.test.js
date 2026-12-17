@@ -9,12 +9,13 @@ const { renderLeadersView } = await import('../src/views/leaders.js');
 const { renderTeamDetailView } = await import('../src/views/teamDetail.js');
 const { renderPlayerDetailView } = await import('../src/views/playerDetail.js');
 const { renderScheduleView } = await import('../src/views/schedule.js');
-const { renderNewsView } = await import('../src/views/news.js');
+const { renderNewsView, renderNewsStoryView } = await import('../src/views/news.js');
 const { renderSetupView } = await import('../src/views/setup.js');
 const { renderArchiveView } = await import('../src/views/archive.js');
 const { renderAwardsView } = await import('../src/views/awards.js');
 const { openMatchForm } = await import('../src/views/matchForm.js');
 const { computeHeadToHead } = await import('../src/h2h.js');
+const { computeMatchPreview } = await import('../src/preview.js');
 const { computeTeamForm, computeUpcomingFixtures, computeTeamFormMap } = await import('../src/form.js');
 const { computeLeaders, computePlayerDetail, computeTeamLeaders } = await import('../src/leaders.js');
 const { buildAwardSummary } = await import('../src/awards.js');
@@ -86,6 +87,25 @@ describe('view smoke tests', () => {
     const pills = view.querySelectorAll('.form-pill');
     expect(pills.length).toBeGreaterThan(0);
     expect(pills.map((pill) => textOf(pill)).sort()).toEqual(['胜', '胜', '负', '负']);
+  });
+
+  it('renders pre-match intel with team form, in-form players and notes', () => {
+    const preview = computeMatchPreview(matches, nextMatch);
+    const view = renderNextMatchView(nextMatch, () => {}, [], {
+      h2h: computeHeadToHead(matches, nextMatch),
+      preview,
+      homeForm: computeTeamForm(matches, '皇家马德里'),
+      awayForm: computeTeamForm(matches, '巴塞罗那'),
+    });
+    const text = textOf(view);
+    expect(text).toContain('赛前情报');
+    expect(text).toContain('状态球员');
+    expect(text).toContain('情报速递');
+    expect(text).toContain('2 连胜');
+    expect(text).not.toContain('[object Object]');
+    expect(view.querySelectorAll('.preview-team').length).toBe(2);
+    expect(view.querySelectorAll('.preview-note').length).toBe(preview.notes.length);
+    expect(view.querySelectorAll('.preview-player').length).toBeGreaterThan(0);
   });
 
   it('renders the empty next-match state', () => {
@@ -268,13 +288,18 @@ describe('view smoke tests', () => {
     for (const label of ['传说', '史诗', '稀有', '常规']) {
       expect(text).not.toContain(label);
     }
+    // 卡面只留全文导语，原来的「媒体嘴替」一行已经彻底去掉。
+    expect(view.querySelectorAll('.news-card-teaser')).toHaveLength(view.querySelectorAll('.news-card').length);
+    expect(view.querySelectorAll('.news-row-teaser')).toHaveLength(view.querySelectorAll('.news-row').length);
+    expect(view.querySelectorAll('.news-card-take')).toHaveLength(0);
+    expect(view.querySelectorAll('.news-row-take')).toHaveLength(0);
     // 赔率下面那些小注释也去掉了。
     expect(view.querySelectorAll('.odds-notes')).toHaveLength(0);
     expect(text).not.toContain('[object ');
     expect(text).not.toMatch(/undefined|NaN/);
   });
 
-  it('only puts the players still in the award races on the odds table', () => {
+  it('puts the eight likeliest award contenders on the odds table, however small their chances', () => {
     const players = Array.from({ length: 12 }, (unused, index) => ({
       key: `甲队::球员${index}`,
       name: `球员${index}`,
@@ -290,11 +315,12 @@ describe('view smoke tests', () => {
       fmvpOdd: 7.8,
     }));
     const view = renderNewsView({ odds: { available: true, finished: false, iterations: 100, teams: [], players } });
-    // 概率低到 2% 以下的那些人不该上桌。
-    expect(view.querySelectorAll('.player-name')).toHaveLength(6);
+    // 概率再小也不提前剔除，只按希望大小留前八。
+    expect(view.querySelectorAll('.player-name')).toHaveLength(8);
+    expect(view.querySelectorAll('.player-name')[0].textContent).toBe('球员0');
   });
 
-  it('still shows a shortlist when nobody clears the 2% floor', () => {
+  it('keeps a full shortlist even when every player is a long shot', () => {
     const players = Array.from({ length: 12 }, (unused, index) => ({
       key: `甲队::球员${index}`,
       name: `球员${index}`,
@@ -310,7 +336,6 @@ describe('view smoke tests', () => {
       fmvpOdd: 500,
     }));
     const view = renderNewsView({ odds: { available: true, finished: false, iterations: 100, teams: [], players } });
-    // 全都低于 2% 也不能给空表，退回概率最高的 8 个。
     expect(view.querySelectorAll('.player-name')).toHaveLength(8);
   });
 
@@ -358,6 +383,39 @@ describe('view smoke tests', () => {
     expect(textOf(groups[0].querySelector('.news-group-head'))).toContain('甲队');
     expect(textOf(groups[3].querySelector('.news-group-head'))).toContain('交锋看点');
     expect(view.querySelectorAll('.news-row')).toHaveLength(5);
+  });
+
+  it('lets every headline and row open its full story', () => {
+    const news = computeNews({ config, matches, leaders: computeLeaders(matches) });
+    const opened = [];
+    const view = renderNewsView({ news, playedCount: 2, onOpenStory: (entry) => opened.push(entry.id) });
+    const card = view.querySelector('.news-card');
+    const row = view.querySelector('.news-row');
+    expect(card.className).toContain('is-clickable');
+    expect(row.className).toContain('is-clickable');
+    card.dispatch('click');
+    row.dispatch('click');
+    expect(opened).toHaveLength(2);
+    for (const id of opened) {
+      expect(news.map((entry) => entry.id)).toContain(id);
+    }
+    // 键盘用户按 Enter 也能打开。
+    card.listeners.keydown({ key: 'Enter', preventDefault() {} });
+    expect(opened).toHaveLength(3);
+  });
+
+  it('renders a full newspaper page for one story', () => {
+    const news = computeNews({ config, matches, leaders: computeLeaders(matches) });
+    const entry = news[0];
+    const page = renderNewsStoryView(entry);
+    const text = textOf(page);
+    expect(text).toContain(entry.title);
+    expect(text).toContain(entry.detail);
+    for (const paragraph of entry.story) {
+      expect(text).toContain(paragraph);
+    }
+    expect(page.querySelector('.news-story-body').querySelectorAll('p').length).toBeGreaterThanOrEqual(4);
+    expect(page.querySelector('.news-story-sign')).toBeTruthy();
   });
 
   it('renders the news view safely with no data at all', () => {
@@ -444,6 +502,20 @@ describe('view smoke tests', () => {
     const withoutH2h = textOf(openMatchForm(nextMatch, { onSave: () => {}, onCancel: () => {}, knownPlayers: {} }));
     expect(withoutH2h).toContain('保存比赛');
     expect(withoutH2h).not.toContain('历史交锋');
+  });
+
+  it('renders pre-match intel inside the match form', () => {
+    const preview = computeMatchPreview(matches, nextMatch);
+    const text = textOf(openMatchForm(nextMatch, {
+      onSave: () => {},
+      onCancel: () => {},
+      knownPlayers: {},
+      suspensions: [],
+      preview,
+    }));
+    expect(text).toContain('赛前情报');
+    expect(text).toContain('状态球员');
+    expect(text).toContain('保存比赛');
   });
 });
 

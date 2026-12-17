@@ -61,15 +61,33 @@ describe('computeNews guard rails', () => {
       expect(typeof entry.icon).toBe('string');
       expect(entry.title).not.toMatch(/undefined|NaN/);
       expect(entry.detail).not.toMatch(/undefined|NaN/);
-      // 每条看点都配一句媒体口吻的点评。
-      expect(typeof entry.take).toBe('string');
-      expect(entry.take.length).toBeGreaterThan(0);
-      expect(entry.take).not.toMatch(/undefined|NaN/);
+      // 每条看点都能点开读整篇报道。
+      expect(Array.isArray(entry.story)).toBe(true);
+      expect(entry.story.length).toBeGreaterThanOrEqual(4);
+      for (const paragraph of entry.story) {
+        expect(typeof paragraph).toBe('string');
+        expect(paragraph.trim().length).toBeGreaterThan(20);
+        expect(paragraph).not.toMatch(/undefined|NaN/);
+      }
       expect(Number.isFinite(entry.metric)).toBe(true);
       // 界面上要靠这两个字段挂队徽、排新旧。
       expect(Array.isArray(entry.teams)).toBe(true);
       expect(Number.isFinite(entry.round)).toBe(true);
     }
+  });
+
+  it('gives each story fresh wording instead of recycling the same lines', () => {
+    const matches = [
+      fixture(1, 1, '甲队', '乙队', 4, 0, { homeScorers: [{ name: '张三', count: 4 }] }),
+      fixture(2, 2, '乙队', '甲队', 0, 4, { awayScorers: [{ name: '张三', count: 4 }] }),
+      fixture(3, 3, '甲队', '乙队', 0, 0),
+      fixture(4, 4, '乙队', '甲队', 1, 5, { awayScorers: [{ name: '张三', count: 5 }] }),
+    ];
+    const items = computeNews({ config, matches, leaders });
+    expect(items.length).toBeGreaterThan(4);
+    const paragraphs = items.flatMap((entry) => entry.story);
+    // 整句级别的重复几乎为零：几十段话里不该出现两条一模一样的。
+    expect(new Set(paragraphs).size).toBe(paragraphs.length);
   });
 
   it('never emits duplicate ids', () => {

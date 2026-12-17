@@ -5,7 +5,7 @@ import { clearState, loadState, parseBackup, renamePlayer, saveState, serializeS
 import { clear, el } from './ui.js';
 import { fadeIn } from './animate.js';
 import { iconText, pixelIcon } from './pixel.js';
-import { applyTheme, createThemeToggle, getTheme } from './theme.js';
+import { applyTheme, createThemePicker, getTheme } from './theme.js';
 import { showToast } from './toast.js';
 import { renderSetupView } from './views/setup.js';
 import { renderDashboard } from './views/dashboard.js';
@@ -13,7 +13,7 @@ import { renderNextMatchView } from './views/nextMatch.js';
 import { renderScheduleView } from './views/schedule.js';
 import { renderStandingsView } from './views/standings.js';
 import { renderLeadersView } from './views/leaders.js';
-import { renderNewsView } from './views/news.js';
+import { renderNewsView, renderNewsStoryView } from './views/news.js';
 import { renderAwardsView } from './views/awards.js';
 import { renderTeamDetailView } from './views/teamDetail.js';
 import { renderPlayerDetailView } from './views/playerDetail.js';
@@ -24,6 +24,7 @@ import { addSeason, buildSeasonRecord, loadWorld, makeSeasonId, mergeSeasons, pa
 import { computeRankProgression, computeTieGroups, rankTeams } from './standings.js';
 import { computeTeamForm, computeTeamFormMap, computeUpcomingFixtures } from './form.js';
 import { computeHeadToHead } from './h2h.js';
+import { computeMatchPreview } from './preview.js';
 import { computeNews } from './news.js';
 import { computeOdds } from './odds.js';
 import { buildAwardSummary, isSeasonFinished } from './awards.js';
@@ -204,6 +205,18 @@ function openMatchReport(matchId, { allowEdit = true } = {}) {
   });
 }
 
+// 新闻详情：每条看点都能点开读整篇报道。
+function openNewsStory(entry) {
+  if (!entry) {
+    return;
+  }
+  pushModal({
+    ariaLabel: '新闻详情',
+    className: 'modal-news',
+    content: () => renderNewsStoryView(entry),
+  });
+}
+
 function openEditor(match) {
   pushModal({
     ariaLabel: '录入比分',
@@ -211,6 +224,7 @@ function openEditor(match) {
       knownPlayers: collectKnownPlayers(state.matches),
       suspensions: getSuspensionsBeforeMatch(state.matches, match),
       h2h: computeHeadToHead(state.matches, match),
+      preview: computeMatchPreview(state.matches, match),
       onMatchClick: (matchId) => openMatchReport(matchId, { allowEdit: false }),
       onSave: (nextMatch) => {
         const nextState = updateMatch(state, match.id, () => nextMatch);
@@ -532,7 +546,7 @@ function renderArchive() {
     onExportSeason: exportSeason,
     onRemoveSeason: removeArchivedSeason,
   });
-  archiveView.prepend(el('div', { className: 'page-topbar' }, [el('span', { className: 'page-topbar-spacer' }), createThemeToggle(() => render())]));
+  archiveView.prepend(el('div', { className: 'page-topbar' }, [el('span', { className: 'page-topbar-spacer' }), createThemePicker(() => render())]));
   app.append(archiveView);
 }
 
@@ -553,7 +567,7 @@ function renderSetup() {
     archiveCount: world.seasons.length,
     onOpenArchive: openArchive,
   });
-  setupView.prepend(el('div', { className: 'page-topbar' }, [el('span', { className: 'page-topbar-spacer' }), createThemeToggle(() => render())]));
+  setupView.prepend(el('div', { className: 'page-topbar' }, [el('span', { className: 'page-topbar-spacer' }), createThemePicker(() => render())]));
   app.append(setupView);
 }
 
@@ -574,7 +588,7 @@ function themeActions() {
     el('button', { className: 'button', type: 'button', text: '导出', onClick: exportBackup }),
     el('button', { className: 'button', type: 'button', text: '导入', onClick: importBackup }),
     el('button', { className: 'button ghost', type: 'button', text: '重置', onClick: resetLeague }),
-    createThemeToggle(() => render()),
+    createThemePicker(() => render()),
   ]);
 }
 
@@ -615,7 +629,7 @@ function gameHud(seasonFinished) {
       el('button', { className: 'button ghost', type: 'button', onClick: resetLeague }, [
         iconText('reset', '重置'),
       ]),
-      createThemeToggle(() => render()),
+      createThemePicker(() => render()),
     ]),
     el('nav', { className: 'game-nav', 'aria-label': '联赛菜单' }, [
       navItem('dashboard', 'dashboard', '总览', 'menu'),
@@ -661,6 +675,7 @@ function renderLeague() {
     next: () => renderNextMatchView(nextMatch, openEditor, nextMatch ? getSuspensionsBeforeMatch(state.matches, nextMatch) : [], nextMatch
       ? {
           h2h: computeHeadToHead(state.matches, nextMatch),
+          preview: computeMatchPreview(state.matches, nextMatch),
           homeForm: computeTeamForm(state.matches, nextMatch.homeTeam, 5),
           awayForm: computeTeamForm(state.matches, nextMatch.awayTeam, 5),
           onMatchClick: (matchId) => openMatchReport(matchId),
@@ -678,7 +693,7 @@ function renderLeague() {
       },
     }),
     leaders: () => renderLeadersView(leaders, openPlayerDetail, openRenamePicker),
-    news: () => renderNewsView({ news, odds, playedCount }),
+    news: () => renderNewsView({ news, odds, playedCount, onOpenStory: openNewsStory }),
     awards: () => {
       const championTeam = rankedTeams[0]?.team;
       const championProgression = championTeam

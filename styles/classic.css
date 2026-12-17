@@ -43,36 +43,46 @@ html[data-ui="classic"] .page-topbar-spacer {
   flex: 1;
 }
 
-html[data-ui="classic"] .ui-theme-toggle {
+html[data-ui="classic"] .ui-theme-picker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  padding: 3px;
   border: 1px solid var(--border);
   border-radius: 999px;
+  background: var(--panel-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="classic"] .ui-theme-option {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-ui="classic"] .ui-theme-option:hover {
   background: var(--panel);
   color: var(--text);
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 14px;
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
 }
 
-html[data-ui="classic"] .ui-theme-toggle:hover {
-  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+html[data-ui="classic"] .ui-theme-option.is-active {
+  background: var(--panel);
   color: var(--primary);
-  box-shadow: var(--shadow);
+  font-weight: 700;
+  cursor: default;
+  box-shadow: var(--shadow-sm);
 }
 
-html[data-ui="classic"] .ui-theme-toggle .px-icon {
-  width: 15px;
-  height: 15px;
-  opacity: 0.75;
-}
-
-html[data-ui="classic"] .ui-theme-toggle:focus-visible {
+html[data-ui="classic"] .ui-theme-option:focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* --- 顶栏 / 菜单：回到原版的浅色卡片语言 --- */
@@ -426,6 +436,7 @@ html[data-ui="classic"] .round-index,
 html[data-ui="classic"] .round-next,
 html[data-ui="classic"] .match-section-tag,
 html[data-ui="classic"] .match-section-icon,
+html[data-ui="classic"] .preview-subhead-tag,
 html[data-ui="classic"] .next-team-tag,
 html[data-ui="classic"] .leaderboard-tag,
 html[data-ui="classic"] .standings-board-label,
@@ -720,7 +731,10 @@ html[data-ui="classic"] .match-status .px-icon,
 html[data-ui="classic"] .news-icon,
 html[data-ui="classic"] .news-row-icon,
 html[data-ui="classic"] .h2h-chip-icon,
-html[data-ui="classic"] .h2h-highlights-title .px-icon {
+html[data-ui="classic"] .h2h-highlights-title .px-icon,
+html[data-ui="classic"] .preview-subhead-icon,
+html[data-ui="classic"] .preview-player-icon,
+html[data-ui="classic"] .preview-note-icon {
   display: none;
 }
 

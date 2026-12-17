@@ -1055,44 +1055,50 @@ body .page-topbar-spacer {
   flex: 1;
 }
 
-body .ui-theme-toggle {
+body .ui-theme-picker {
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  align-items: stretch;
   border: 2px solid var(--px-line-dark);
   border-radius: 0;
   background: #16242e;
-  color: var(--px-gold);
-  padding: 7px 11px;
-  font-family: var(--px-font-cn);
-  font-size: 12px;
-  line-height: 1.3;
-  letter-spacing: 0.03em;
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 2px 2px 0 rgba(0, 0, 0, 0.45);
   clip-path: var(--px-cut-sm);
+  overflow: hidden;
+}
+
+body .ui-theme-option {
+  border: 0;
+  border-right: 1px solid var(--px-line-soft);
+  background: transparent;
+  color: var(--px-muted);
+  padding: 6px 9px;
+  font-family: var(--px-font-cn);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
 }
 
-body .ui-theme-toggle:hover {
+body .ui-theme-option:last-child {
+  border-right: 0;
+}
+
+body .ui-theme-option:hover {
   background: #2b4250;
   color: var(--px-cream);
 }
 
-body .ui-theme-toggle:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+body .ui-theme-option.is-active {
+  background: var(--px-gold);
+  color: var(--px-ink);
+  font-weight: 700;
+  cursor: default;
 }
 
-body .ui-theme-toggle .px-icon {
-  width: 15px;
-  height: 15px;
-  color: var(--px-gold);
-}
-
-body .ui-theme-toggle:focus-visible {
+body .ui-theme-option:focus-visible {
   outline: 2px solid var(--px-gold);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 /* --- 队徽统一底板 ---

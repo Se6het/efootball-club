@@ -10,7 +10,7 @@ import { NEWS_CATEGORIES, newsDifficulty, splitNews } from '../news.js';
 // 分栏 + CSS 像素插画），赔率区是纸面下方的深色「投注终端」。
 // 这里只改画法，不动 news.js 的分组 / 排序 / 计算逻辑。
 
-const PLAYER_MARKET_FLOOR = 0.02; // 概率低到 2% 以下的球员不值得占位置
+const PLAYER_MARKET_FLOOR = 0.0001; // 只要有一丝概率就留在榜上，交给排序和限量去筛
 const PLAYER_TABLE_LIMIT = 8;
 
 // 每条看点带上相关球队的队徽，扫一眼就知道说的是谁。
@@ -49,9 +49,39 @@ function leadArt() {
   ]);
 }
 
+function teaserText(entry, limit) {
+  const first = Array.isArray(entry.story) ? entry.story[0] : '';
+  const text = String(first ?? '').trim();
+  if (!text) return entry.detail;
+  return text.length > limit ? `${text.slice(0, limit)}……` : text;
+}
+
+function openOnKey(event, action) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    action();
+  }
+}
+
+function clickable(attrs, onOpen) {
+  if (typeof onOpen !== 'function') return attrs;
+  return {
+    ...attrs,
+    role: 'button',
+    tabIndex: 0,
+    onClick: onOpen,
+    onKeyDown: (event) => openOnKey(event, onOpen),
+  };
+}
+
 // 头条卡：第一条给足版面（.is-lead 横跨整行），当作新闻界面的门面。
-function headlineCard(entry, index = 0) {
-  return el('article', { className: index === 0 ? `news-card is-lead tier-${entry.tier}` : `news-card tier-${entry.tier}` }, [
+// 卡上只露全文的第一段开头，真正想看的人点进去读整篇。
+function headlineCard(entry, index = 0, onOpenStory = null) {
+  const open = typeof onOpenStory === 'function' ? () => onOpenStory(entry) : null;
+  return el('article', clickable({
+    className: `${index === 0 ? 'news-card is-lead' : 'news-card'} tier-${entry.tier}${open ? ' is-clickable' : ''}`,
+    'aria-label': open ? `阅读新闻全文：${entry.title}` : null,
+  }, open), [
     el('div', { className: 'news-card-top' }, [
       crestStrip(entry.teams),
       el('span', { className: 'news-cat', text: NEWS_CATEGORIES[entry.category] ?? '看点' }),
@@ -61,20 +91,25 @@ function headlineCard(entry, index = 0) {
       el('span', { className: 'news-title-text', text: entry.title }),
     ]),
     el('p', { className: 'news-card-detail muted', text: entry.detail }),
-    el('p', { className: 'news-card-take', text: entry.take }),
+    el('p', { className: 'news-card-teaser', text: teaserText(entry, 88) }),
     difficultyBar(entry),
+    open ? el('span', { className: 'news-read-more', text: '阅读全文 →' }) : null,
     index === 0 ? leadArt() : null,
   ]);
 }
 
-function storyRow(entry) {
-  return el('li', { className: `news-row tier-${entry.tier}` }, [
+function storyRow(entry, onOpenStory = null) {
+  const open = typeof onOpenStory === 'function' ? () => onOpenStory(entry) : null;
+  return el('li', clickable({
+    className: `news-row tier-${entry.tier}${open ? ' is-clickable' : ''}`,
+    'aria-label': open ? `阅读新闻全文：${entry.title}` : null,
+  }, open), [
     el('span', { className: 'news-row-icon' }, [emojiIcon(entry.icon, { size: 15 })]),
     crestStrip(entry.teams),
     el('span', { className: 'news-row-main' }, [
       el('span', { className: 'news-row-title', text: entry.title }),
       el('span', { className: 'news-row-detail muted', text: entry.detail }),
-      el('span', { className: 'news-row-take', text: entry.take }),
+      el('span', { className: 'news-row-teaser', text: teaserText(entry, 64) }),
     ]),
     el('span', { className: 'news-row-cat muted', text: NEWS_CATEGORIES[entry.category] ?? '看点' }),
   ]);
@@ -103,7 +138,7 @@ function storyGroups(items) {
 }
 
 // 每组默认收起：点小组标题才展开该队的新闻，方便直接翻到赔率。
-function storyGroup({ label, team, items }) {
+function storyGroup({ label, team, items }, onOpenStory) {
   return el('details', { className: 'news-group' }, [
     el('summary', { className: 'news-group-head' }, [
       team ? teamBadge(team) : null,
@@ -111,7 +146,7 @@ function storyGroup({ label, team, items }) {
       el('span', { className: 'news-group-count', text: `${items.length} 条` }),
       el('span', { className: 'news-group-chevron', 'aria-hidden': 'true' }),
     ]),
-    el('ul', { className: 'news-list' }, items.map(storyRow)),
+    el('ul', { className: 'news-list' }, items.map((entry) => storyRow(entry, onOpenStory))),
   ]);
 }
 
@@ -154,7 +189,7 @@ function newsEmptyState(icon, title, hint = '') {
   ]);
 }
 
-function headlineSection(items, playedCount) {
+function headlineSection(items, playedCount, onOpenStory) {
   const { headlines, more } = splitNews(items, 7);
   const body = [];
 
@@ -174,7 +209,7 @@ function headlineSection(items, playedCount) {
     return el('section', { className: 'news-hero' }, body);
   }
 
-  body.push(el('div', { className: 'news-headlines' }, headlines.map((entry, index) => headlineCard(entry, index))));
+  body.push(el('div', { className: 'news-headlines' }, headlines.map((entry, index) => headlineCard(entry, index, onOpenStory))));
 
   if (more.length > 0) {
     body.push(
@@ -191,7 +226,7 @@ function headlineSection(items, playedCount) {
             }),
           ]),
         ]),
-        ...storyGroups(more).map(storyGroup),
+        ...storyGroups(more).map((group) => storyGroup(group, onOpenStory)),
       ])
     );
   }
@@ -205,7 +240,7 @@ function oddCell(value, percent) {
   }
   return el('td', { className: 'num-cell' }, [
     el('span', { className: 'odd-value', text: value.toFixed(2) }),
-    el('span', { className: 'odd-percent', text: `${percent}%` }),
+    el('span', { className: 'odd-percent', text: formatPercent(percent) }),
   ]);
 }
 
@@ -230,8 +265,15 @@ function teamOddsTable(rows) {
   ]);
 }
 
-// 最终排名概率矩阵：行是球队，列是名次，格子颜色越亮概率越高。
-function rankMatrix(rows, iterations) {
+// 概率再小也要写出来：大的保留一位，小的多给一位，微乎其微的用「<0.01%」占位。
+function formatPercent(percent) {
+  if (percent >= 1) return `${percent.toFixed(1)}%`;
+  if (percent >= 0.01) return `${percent.toFixed(2)}%`;
+  return '<0.01%';
+}
+
+// 排名概率预测矩阵：行是球队，列是名次，格子颜色越亮概率越高。
+function rankMatrix(rows) {
   const teams = (rows ?? []).filter((row) => Array.isArray(row.rankPercents) && row.rankPercents.length > 1);
   if (teams.length < 2) return null;
   const columns = teams[0].rankPercents.length;
@@ -258,15 +300,14 @@ function rankMatrix(rows, iterations) {
         return el('td', {
           className: 'rank-matrix-cell',
           style: `--heat:${Math.round(heat)}%`,
-        }, [el('span', { className: 'rank-matrix-value', text: `${percent.toFixed(1)}%` })]);
+        }, [el('span', { className: 'rank-matrix-value', text: formatPercent(percent) })]);
       }),
     ]);
   });
 
   return el('div', { className: 'rank-matrix-block' }, [
     el('div', { className: 'rank-matrix-head' }, [
-      el('h4', { className: 'odds-subtitle', text: '最终排名分布' }),
-      el('span', { className: 'rank-matrix-note muted', text: `模拟 ${iterations} 次 · 每行合计 100%` }),
+      el('h4', { className: 'odds-subtitle', text: '排名概率预测' }),
     ]),
     el('div', { className: 'rank-matrix-wrap' }, [
       el('table', { className: 'rank-matrix' }, [head, el('tbody', {}, body)]),
@@ -339,7 +380,7 @@ function oddsSection(odds) {
       ]),
       el('h4', { className: 'odds-subtitle', text: '冠军 / 前三' }),
       teamOddsTable(odds.teams),
-      rankMatrix(odds.teams, odds.iterations),
+      rankMatrix(odds.teams),
       el('h4', { className: 'odds-subtitle', text: '球员奖项' }),
       playerRows.length > 0
         ? playerOddsTable(playerRows)
@@ -348,9 +389,36 @@ function oddsSection(odds) {
   ]);
 }
 
-export function renderNewsView({ news = [], odds = null, playedCount = 0 } = {}) {
+// 点开一条新闻后的整篇报道：报头、标题、正文，保持同一张报纸的质感。
+export function renderNewsStoryView(entry) {
+  if (!entry) {
+    return el('article', { className: 'news-story' });
+  }
+  const story = Array.isArray(entry.story) ? entry.story.filter(Boolean) : [];
+  const paragraphs = story.length > 0 ? story : [entry.detail];
+  return el('article', { className: `news-story tier-${entry.tier}` }, [
+    el('div', { className: 'news-story-top' }, [
+      crestStrip(entry.teams),
+      el('span', { className: 'news-cat', text: NEWS_CATEGORIES[entry.category] ?? '看点' }),
+      entry.round > 0 ? el('span', { className: 'news-story-round', text: `第 ${entry.round} 轮` }) : null,
+    ]),
+    el('h2', { className: 'news-story-title' }, [
+      el('span', { className: 'news-icon' }, [emojiIcon(entry.icon, { size: 22 })]),
+      el('span', { className: 'news-story-title-text', text: entry.title }),
+    ]),
+    el('p', { className: 'news-story-detail', text: entry.detail }),
+    el('div', { className: 'news-story-rule', 'aria-hidden': 'true' }),
+    el('div', { className: 'news-story-body' }, paragraphs.map((text, index) => (
+      el('p', { className: index === 0 ? 'is-opening' : '', text })
+    ))),
+    difficultyBar(entry),
+    el('div', { className: 'news-story-sign', text: 'PIXEL SPORTS DAILY · 本刊报道' }),
+  ]);
+}
+
+export function renderNewsView({ news = [], odds = null, playedCount = 0, onOpenStory = null } = {}) {
   return el('div', { className: 'news-view' }, [
-    headlineSection(news, playedCount),
+    headlineSection(news, playedCount, onOpenStory),
     oddsSection(odds),
   ]);
 }

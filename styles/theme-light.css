@@ -216,15 +216,23 @@ html[data-ui="pixel-light"] body .chart-grid {
   stroke: #d3c7ab;
 }
 
-html[data-ui="pixel-light"] body .ui-theme-toggle {
+html[data-ui="pixel-light"] body .ui-theme-picker {
   background: #eadfc7;
-  color: var(--px-gold);
   box-shadow: inset 0 -3px 0 rgba(122, 106, 78, 0.3), 2px 2px 0 rgba(90, 74, 44, 0.35);
 }
 
-html[data-ui="pixel-light"] body .ui-theme-toggle:hover {
+html[data-ui="pixel-light"] body .ui-theme-option {
+  color: #4d5d63;
+}
+
+html[data-ui="pixel-light"] body .ui-theme-option:hover {
   background: #ded1b4;
   color: var(--px-cream);
+}
+
+html[data-ui="pixel-light"] body .ui-theme-option.is-active {
+  background: #8a5a10;
+  color: var(--px-ink);
 }
 
 /* 强调色底上的深色文字统一换成浅奶白（强调色在浅色主题里都加深了） */

@@ -2,7 +2,6 @@
 // 只切换样式表与 <html data-ui>，不碰任何联赛数据或 localStorage 存档 key。
 
 import { el } from './ui.js';
-import { pixelIcon } from './pixel.js';
 
 export const THEME_KEY = 'efootball-ui:theme';
 export const THEMES = ['pixel', 'pixel-light', 'classic'];
@@ -60,43 +59,44 @@ export function setTheme(theme) {
   return next;
 }
 
-export function nextTheme(theme) {
-  const index = THEMES.indexOf(theme);
-  return THEMES[(index < 0 ? THEMES.length - 1 : index + 1) % THEMES.length];
-}
+// 右上角的风格选择器：三个风格并排，点哪个就切到哪个，不用逐个轮换。
+export function createThemePicker(onChange = null) {
+  const picker = el('div', {
+    className: 'ui-theme-picker',
+    role: 'group',
+    'aria-label': '界面风格',
+  });
 
-export function toggleTheme() {
-  return setTheme(nextTheme(getTheme()));
-}
-
-// 右上角的风格切换按钮。按钮上的文案表示“点击后会切到的风格”。
-export function createThemeToggle(onChange = null) {
-  const label = el('span', { className: 'ui-theme-label' });
-  const button = el('button', {
-    className: 'ui-theme-toggle',
-    type: 'button',
-  }, [pixelIcon('swap', { size: 14 }), label]);
+  const options = THEMES.map((theme) => {
+    const option = el('button', {
+      className: 'ui-theme-option',
+      type: 'button',
+      title: `切换到${THEME_LABELS[theme]}`,
+      text: THEME_LABELS[theme],
+      onClick: () => {
+        if (getTheme() === theme) return;
+        setTheme(theme);
+        // 队徽等按主题选源的节点需要重绘一次；CSS 本身会立即生效。
+        onChange?.();
+        // 重绘后把焦点落回新界面里的同一个选项，键盘操作不会丢位置。
+        const fresh = document.querySelector(`.ui-theme-option[data-theme="${theme}"]`);
+        (fresh ?? option).focus?.();
+      },
+    });
+    option.setAttribute('data-theme', theme);
+    return { theme, option };
+  });
 
   const paint = () => {
     const current = getTheme();
-    button.dataset.current = current;
-    const target = THEME_LABELS[nextTheme(current)];
-    label.textContent = target;
-    button.setAttribute('aria-label', `切换为${target}`);
-    button.setAttribute('title', `当前：${THEME_LABELS[current]}，点击切换为${target}`);
+    for (const { theme, option } of options) {
+      const active = theme === current;
+      option.classList.toggle('is-active', active);
+      option.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
   };
 
-  button.addEventListener('click', () => {
-    const focused = document.activeElement;
-    toggleTheme();
-    paint();
-    // 队徽等按主题选源的节点需要重绘一次；CSS 本身会立即生效。
-    onChange?.();
-    if (focused && focused.isConnected) {
-      focused.focus?.();
-    }
-  });
-
+  picker.append(...options.map((item) => item.option));
   paint();
-  return button;
+  return picker;
 }

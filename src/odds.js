@@ -25,6 +25,9 @@ const DEFAULT_SEED = 20261018;
 // 赛季还没踢完时模拟出来的概率会显得「言之凿凿」（动不动就 1.01），
 // 按剩余赛程比例掺入一点均势先验，把极端赔率拉回合理区间。
 const SOFTEN_STRENGTH = 1.4;
+// 每轮模拟给每支球队的攻防系数加一点随机扰动：真实的赛季本来就会有人超常、
+// 有人掉链子。没有这层不确定性，弱队一旦落后就会被模拟直接判死刑（0%）。
+const STRENGTH_NOISE = 0.26;
 
 function num(value) {
   const n = Number(value);
@@ -59,6 +62,13 @@ function poissonSample(lambda, rng) {
     total *= rng();
   } while (total > limit && count < 30);
   return count;
+}
+
+// 标准正态采样（Box-Muller），用来给攻防系数加不确定性。
+function gaussian(rng) {
+  const u = Math.max(rng(), 1e-7);
+  const v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
 // 按权重抽一个下标（权重和必须 > 0）。
@@ -240,8 +250,9 @@ function toOdds(probability, floor = MIN_ODDS) {
   return Math.round(clamp(raw, floor, MAX_ODDS) * 100) / 100;
 }
 
-function toPercent(probability) {
-  return Math.round(probability * 1000) / 10;
+function toPercent(probability, decimals = 1) {
+  const factor = 10 ** decimals;
+  return Math.round(probability * 100 * factor) / factor;
 }
 
 // 把模拟概率朝「均势先验」收缩：同一市场里还活着的项先取个平均当 prior，
@@ -336,13 +347,37 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
 
   const runs = Number.isFinite(iterations) ? Math.max(1, Math.floor(iterations)) : DEFAULT_ITERATIONS;
 
+  // 每队「已踢 / 还剩」，换算成「还剩多少比例」：收缩强度、扰动量都看它。
+  const playedByTeam = new Map();
+  const remainingByTeam = new Map();
+  for (const team of teams) {
+    playedByTeam.set(team, baseStats.get(team)?.played ?? 0);
+    remainingByTeam.set(team, 0);
+  }
+  for (const match of remaining) {
+    for (const side of ['home', 'away']) {
+      const team = match[`${side}Team`];
+      if (remainingByTeam.has(team)) remainingByTeam.set(team, remainingByTeam.get(team) + 1);
+    }
+  }
+  const fractionOf = (team) => {
+    const left = remainingByTeam.get(team) ?? 0;
+    const total = (playedByTeam.get(team) ?? 0) + left;
+    return total > 0 ? left / total : 0;
+  };
+
   for (let run = 0; run < runs; run += 1) {
     const strength = new Map();
     for (const team of teams) {
       const base = baseStrength.get(team);
+      // 还剩下多少赛程，状态就有多大浮动空间：赛季初几乎一切皆有可能，
+      // 赛季末数据已经足够说明问题，扰动自然收窄。
+      const uncertainty = STRENGTH_NOISE * (0.45 + 0.55 * fractionOf(team));
+      const attackNoise = Math.exp(uncertainty * gaussian(rng) - (uncertainty * uncertainty) / 2);
+      const defenceNoise = Math.exp(uncertainty * gaussian(rng) - (uncertainty * uncertainty) / 2);
       strength.set(team, {
-        attack: base.attack,
-        defence: base.defence,
+        attack: base.attack * attackNoise,
+        defence: base.defence * defenceNoise,
         points: basePoints.get(team) ?? 0,
         goalsFor: baseFor.get(team) ?? 0,
         goalsAgainst: baseAgainst.get(team) ?? 0,
@@ -444,24 +479,6 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
     if (bestFmvp && bestFmvp.data.mvp > 0) fmvpCount.set(bestFmvp.key, (fmvpCount.get(bestFmvp.key) ?? 0) + 1);
   }
 
-  // 每队「已踢 / 还剩」，换算成「还剩多少比例」——收缩的强度就看它。
-  const playedByTeam = new Map();
-  const remainingByTeam = new Map();
-  for (const team of teams) {
-    playedByTeam.set(team, baseStats.get(team)?.played ?? 0);
-    remainingByTeam.set(team, 0);
-  }
-  for (const match of remaining) {
-    for (const side of ['home', 'away']) {
-      const team = match[`${side}Team`];
-      if (remainingByTeam.has(team)) remainingByTeam.set(team, remainingByTeam.get(team) + 1);
-    }
-  }
-  const fractionOf = (team) => {
-    const left = remainingByTeam.get(team) ?? 0;
-    const total = (playedByTeam.get(team) ?? 0) + left;
-    return total > 0 ? left / total : 0;
-  };
   const oddFloor = finished ? MIN_ODDS : OPEN_MIN_ODDS;
 
   const championProbByTeam = softenProbabilities(
@@ -495,12 +512,12 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
         team,
         championProb,
         top3Prob,
-        championPercent: toPercent(championProb),
-        top3Percent: toPercent(top3Prob),
+        championPercent: toPercent(championProb, 2),
+        top3Percent: toPercent(top3Prob, 2),
         championOdd: toOdds(championProb, oddFloor),
         top3Odd: toOdds(top3Prob, oddFloor),
         // 每队落在第 1..N 名的概率：最终排名概率矩阵的一行。
-        rankPercents: (rankCount.get(team) ?? []).map((count) => toPercent(count / runs)),
+        rankPercents: (rankCount.get(team) ?? []).map((count) => toPercent(count / runs, 3)),
         points: basePoints.get(team) ?? 0,
         played: playedByTeam.get(team) ?? 0,
         remaining: remainingByTeam.get(team) ?? 0,
@@ -521,9 +538,9 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
         bootProb,
         assistProb,
         fmvpProb,
-        bootPercent: toPercent(bootProb),
-        assistPercent: toPercent(assistProb),
-        fmvpPercent: toPercent(fmvpProb),
+        bootPercent: toPercent(bootProb, 2),
+        assistPercent: toPercent(assistProb, 2),
+        fmvpPercent: toPercent(fmvpProb, 2),
         bootOdd: toOdds(bootProb, oddFloor),
         assistOdd: toOdds(assistProb, oddFloor),
         fmvpOdd: toOdds(fmvpProb, oddFloor),
