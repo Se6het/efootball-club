@@ -504,18 +504,22 @@ describe('view smoke tests', () => {
     expect(withoutH2h).not.toContain('历史交锋');
   });
 
-  it('renders pre-match intel inside the match form', () => {
+  it('renders pre-match intel inside the match form as collapsed folds', () => {
     const preview = computeMatchPreview(matches, nextMatch);
-    const text = textOf(openMatchForm(nextMatch, {
+    const form = openMatchForm(nextMatch, {
       onSave: () => {},
       onCancel: () => {},
       knownPlayers: {},
       suspensions: [],
       preview,
-    }));
+    });
+    const text = textOf(form);
     expect(text).toContain('赛前情报');
     expect(text).toContain('状态球员');
+    expect(text).toContain('情报速递');
     expect(text).toContain('保存比赛');
+    expect(form.querySelectorAll('.preview-fold').length).toBe(3);
+    expect([...form.querySelectorAll('.preview-fold')].every((fold) => !fold.open)).toBe(true);
   });
 });
 

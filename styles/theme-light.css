@@ -20,7 +20,7 @@ html[data-ui="pixel-light"] {
   --px-gold-deep: #875a12;
   --px-gold-dark: #6a470d;
   --px-cream: #26313a;
-  --px-muted: #66777c;
+  --px-muted: #526368;
   --px-red: #c2493f;
   --px-red-deep: #943129;
   --px-green: #3d7d49;
@@ -100,7 +100,7 @@ html[data-ui="pixel-light"] body .button {
 
 html[data-ui="pixel-light"] body .button:hover {
   background: #ded1b4;
-  color: var(--px-gold);
+  color: var(--px-gold-dark);
 }
 
 html[data-ui="pixel-light"] body .button.primary {
@@ -268,13 +268,13 @@ html[data-ui="pixel-light"] body .leaderboard-table .rank-medal-silver {
 html[data-ui="pixel-light"] body .arc-rank-medal.is-2,
 html[data-ui="pixel-light"] body .arc-rank.is-2,
 html[data-ui="pixel-light"] body .club-honor.h-runnerUp {
-  color: #6f7c85;
+  color: #58676f;
 }
 
 html[data-ui="pixel-light"] body .arc-rank-medal.is-3,
 html[data-ui="pixel-light"] body .arc-rank.is-3,
 html[data-ui="pixel-light"] body .club-honor.h-third {
-  color: #9c5a2e;
+  color: #8f5128;
 }
 
 /* =========================================================================
@@ -580,7 +580,7 @@ html[data-ui="pixel-light"] body .standings-board-head,
 html[data-ui="pixel-light"] body .standings-table thead th,
 html[data-ui="pixel-light"] body .leaderboard-table thead th,
 html[data-ui="pixel-light"] body .player-log-panel .match-log thead th {
-  background: #e6dbc0;
+  background: #efe5cf;
 }
 
 html[data-ui="pixel-light"] body .standings-table tbody tr:nth-child(odd) {
@@ -903,4 +903,411 @@ html[data-ui="pixel-light"] body .arc-wdl-seg {
 html[data-ui="pixel-light"] body .arc-wdl-seg.loss,
 html[data-ui="pixel-light"] body .arc-wdl-seg.win {
   background-image: none;
+}
+
+/* 亮金在米色底上只有 3.4:1，文字统一换成深金；图标同色系，避免在浅底上发虚 */
+html[data-ui="pixel-light"] body .px-label,
+html[data-ui="pixel-light"] body .eyebrow,
+html[data-ui="pixel-light"] body .match-form-kicker .px-label,
+html[data-ui="pixel-light"] body .setup-kicker,
+html[data-ui="pixel-light"] body .coach-slot-tag,
+html[data-ui="pixel-light"] body .wire-name,
+html[data-ui="pixel-light"] body .standings-board-label,
+html[data-ui="pixel-light"] body .season-standings-head .coach-block-title,
+html[data-ui="pixel-light"] body .coach-block-title,
+html[data-ui="pixel-light"] body .coach-drought,
+html[data-ui="pixel-light"] body .coach-rival-name,
+html[data-ui="pixel-light"] body .coach-head:hover .coach-name,
+html[data-ui="pixel-light"] body .coach-head::after,
+html[data-ui="pixel-light"] body .coach-badge-icon,
+html[data-ui="pixel-light"] body .arc-honors-title,
+html[data-ui="pixel-light"] body .arc-honors-rate,
+html[data-ui="pixel-light"] body .arc-log-season,
+html[data-ui="pixel-light"] body .arc-log-pending,
+html[data-ui="pixel-light"] body .arc-log-mark,
+html[data-ui="pixel-light"] body .arc-meta-v,
+html[data-ui="pixel-light"] body .arc-rank.is-1,
+html[data-ui="pixel-light"] body .arc-tile-value,
+html[data-ui="pixel-light"] body .coach-card .arc-tile-value,
+html[data-ui="pixel-light"] body .honor-title-season,
+html[data-ui="pixel-light"] body .honor-cup,
+html[data-ui="pixel-light"] body .honor-minor-icon,
+html[data-ui="pixel-light"] body .club-honor-icon,
+html[data-ui="pixel-light"] body .club-honor.h-champion,
+html[data-ui="pixel-light"] body .club-table th,
+html[data-ui="pixel-light"] body .season-table th,
+html[data-ui="pixel-light"] body .season-champ,
+html[data-ui="pixel-light"] body .season-champ-icon,
+html[data-ui="pixel-light"] body .season-chip-icon,
+html[data-ui="pixel-light"] body .season-summary:hover .season-ordinal,
+html[data-ui="pixel-light"] body .award-champ,
+html[data-ui="pixel-light"] body .awards-hero-scorer-name,
+html[data-ui="pixel-light"] body .awards-hero-scorer-icon,
+html[data-ui="pixel-light"] body .runner-points,
+html[data-ui="pixel-light"] body .runner-scorer span:last-child,
+html[data-ui="pixel-light"] body .h2h-highlights-title,
+html[data-ui="pixel-light"] body .h2h-team.h2h-win,
+html[data-ui="pixel-light"] body .preview-fold-head:hover .preview-subhead-text,
+html[data-ui="pixel-light"] body .preview-fold-head:hover .preview-fold-note,
+html[data-ui="pixel-light"] body .match-entry-panel h4,
+html[data-ui="pixel-light"] body .next-cta,
+html[data-ui="pixel-light"] body .leader-mini-head,
+html[data-ui="pixel-light"] body .leaderboard-table .leader-primary,
+html[data-ui="pixel-light"] body .leaderboard-table .player-link:hover,
+html[data-ui="pixel-light"] body .points-chip-leader,
+html[data-ui="pixel-light"] body .mini-val,
+html[data-ui="pixel-light"] body .news-view .odd-value,
+html[data-ui="pixel-light"] body .progress-nums .done,
+html[data-ui="pixel-light"] body .report-mvp-score,
+html[data-ui="pixel-light"] body .report-mvp-kicker,
+html[data-ui="pixel-light"] body .report-event-count,
+html[data-ui="pixel-light"] body .report-event.is-card .report-event-count,
+html[data-ui="pixel-light"] body .round-group.is-next > summary .round-title,
+html[data-ui="pixel-light"] body .schedule-score,
+html[data-ui="pixel-light"] body .team-detail .stat-value,
+html[data-ui="pixel-light"] body .team-detail .share-block h4,
+html[data-ui="pixel-light"] body .player-hero .hero-meta-value,
+html[data-ui="pixel-light"] body .player-hero .hero-stat.is-mvp .stat-value,
+html[data-ui="pixel-light"] body .player-log-panel .match-log .mvp-score,
+html[data-ui="pixel-light"] body .standings-table .team-link:hover,
+html[data-ui="pixel-light"] body .standings-table .sort-button,
+html[data-ui="pixel-light"] body .standings-table .sortable-active .sort-caret,
+html[data-ui="pixel-light"] body .standings-table .tie-mini-title,
+html[data-ui="pixel-light"] body .tile:hover .tile-more {
+  color: var(--px-gold-deep);
+}
+
+/* 深金填充配浅字：保证徽章、金条、胜平负里的数字都能看清 */
+html[data-ui="pixel-light"] body .coach-badge.is-title,
+html[data-ui="pixel-light"] body .honor-sweep,
+html[data-ui="pixel-light"] body .award-champ-tag {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .coach-badge.is-title .coach-badge-icon {
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .coach-badge.is-title .coach-badge-icon .px-icon {
+  filter: none;
+}
+
+html[data-ui="pixel-light"] body .arc-wdl-seg.draw {
+  background-color: var(--px-gold-deep);
+}
+
+html[data-ui="pixel-light"] body .arc-wdl-seg.loss {
+  background-color: var(--px-red-deep);
+  color: var(--px-ink);
+}
+
+/* 银、铜图标原本用提亮滤镜，浅底上会糊成一片，改成压暗 */
+html[data-ui="pixel-light"] body .coach-badge.is-silver .coach-badge-icon .px-icon,
+html[data-ui="pixel-light"] body .honor-minor-icon.is-silver .px-icon,
+html[data-ui="pixel-light"] body .arc-rank-medal.is-2 .px-icon,
+html[data-ui="pixel-light"] body .arc-rank.is-2 .px-icon {
+  filter: grayscale(1) brightness(0.72) contrast(1.2);
+}
+
+html[data-ui="pixel-light"] body .coach-badge.is-bronze .coach-badge-icon .px-icon,
+html[data-ui="pixel-light"] body .honor-minor-icon.is-bronze .px-icon,
+html[data-ui="pixel-light"] body .arc-rank-medal.is-3 .px-icon,
+html[data-ui="pixel-light"] body .arc-rank.is-3 .px-icon {
+  filter: sepia(0.9) saturate(1.6) hue-rotate(-10deg) brightness(0.72);
+}
+
+/* 深色纪念头像板里，小字换成亮金才浮得出来 */
+html[data-ui="pixel-light"] body .coach-portrait-label {
+  color: var(--px-gold);
+}
+
+/* 赛前情报的图标、折叠折角在浅底上也压深一档 */
+html[data-ui="pixel-light"] body .preview-note-icon {
+  color: var(--px-gold-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-note.is-info .preview-note-icon {
+  color: var(--px-green-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-note.is-cold .preview-note-icon {
+  color: var(--px-red-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-fold-caret {
+  border-color: var(--px-gold-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-trend.is-hot,
+html[data-ui="pixel-light"] body .preview-trend.is-warm {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .preview-trend.is-cold,
+html[data-ui="pixel-light"] body .preview-trend.is-ice {
+  color: var(--px-red-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-streak-pill.is-win,
+html[data-ui="pixel-light"] body .preview-streak-pill.is-unbeaten,
+html[data-ui="pixel-light"] body .preview-player-chip.is-goal {
+  color: var(--px-green-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-streak-pill.is-loss,
+html[data-ui="pixel-light"] body .preview-streak-pill.is-winless {
+  color: var(--px-red-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-player-chip.is-mvp {
+  color: var(--px-gold-deep);
+}
+
+html[data-ui="pixel-light"] body .preview-player-chip.is-assist {
+  color: #2f5a77;
+}
+
+/* 浅色主题里，金底小标签的浅字对比不足；统一换成深金底，字保持浅色 */
+html[data-ui="pixel-light"] body .award-winner-index,
+html[data-ui="pixel-light"] body .h2h-ordinal,
+html[data-ui="pixel-light"] body .next-kickoff,
+html[data-ui="pixel-light"] body .progress-badge,
+html[data-ui="pixel-light"] body .roster-badge.is-away,
+html[data-ui="pixel-light"] body .round-next,
+html[data-ui="pixel-light"] body .season-badge.ongoing,
+html[data-ui="pixel-light"] body .world-hero-count,
+html[data-ui="pixel-light"] body .world-strip-enter,
+html[data-ui="pixel-light"] body .standings-table .tie-toggle.is-open,
+html[data-ui="pixel-light"] body .standings-table .rank-medal-gold,
+html[data-ui="pixel-light"] body .leaderboard-table .rank-medal-gold,
+html[data-ui="pixel-light"] body .team-detail .card-chip-yellow {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .mini-fix-round {
+  background: #2f5a77;
+}
+
+/* =========================================================================
+   收尾对比度：深色主题里「亮金/亮绿字压深色底」的组合，换到浅底后
+   要么把字压深，要么把底压深，避免在米色纸面上发虚。
+   ========================================================================= */
+
+/* 浅底上的金色文字：统一换成深金（表头、小标签、金额、图例等） */
+html[data-ui="pixel-light"] body .panel h4,
+html[data-ui="pixel-light"] body .kicker,
+html[data-ui="pixel-light"] body th,
+html[data-ui="pixel-light"] body .standings-table thead th,
+html[data-ui="pixel-light"] body .leaderboard-table thead th,
+html[data-ui="pixel-light"] body .player-log-panel .match-log thead th,
+html[data-ui="pixel-light"] body .standings-table .tie-pair-table th,
+html[data-ui="pixel-light"] body .news-view .odds-terminal-bar,
+html[data-ui="pixel-light"] body .news-view .news-odds h3,
+html[data-ui="pixel-light"] body .news-view .odds-subtitle,
+html[data-ui="pixel-light"] body .news-view .odds-table th,
+html[data-ui="pixel-light"] body .news-view .rank-matrix th,
+html[data-ui="pixel-light"] body .hud-title,
+html[data-ui="pixel-light"] body .brand h1,
+html[data-ui="pixel-light"] body .back-button:hover,
+html[data-ui="pixel-light"] body .world-hero h2,
+html[data-ui="pixel-light"] body .world-hero-enter:hover,
+html[data-ui="pixel-light"] body .setup-tip strong,
+html[data-ui="pixel-light"] body .awards-hero-kicker,
+html[data-ui="pixel-light"] body .podium-card .award-amount,
+html[data-ui="pixel-light"] body .podium-card.gold h3,
+html[data-ui="pixel-light"] body .awards-locked > h2,
+html[data-ui="pixel-light"] body .award-prize-chip,
+html[data-ui="pixel-light"] body .season-summary::after,
+html[data-ui="pixel-light"] body .mini-vs,
+html[data-ui="pixel-light"] body .round-index,
+html[data-ui="pixel-light"] body .vs-sep,
+html[data-ui="pixel-light"] body .match-form-venue,
+html[data-ui="pixel-light"] body .match-form-vs,
+html[data-ui="pixel-light"] body .report-venue,
+html[data-ui="pixel-light"] body .report-score-num,
+html[data-ui="pixel-light"] body .report-result,
+html[data-ui="pixel-light"] body .h2h-sum-draw,
+html[data-ui="pixel-light"] body .standings-table .tie-toggle:hover,
+html[data-ui="pixel-light"] body .leaders-rename-entry:hover,
+html[data-ui="pixel-light"] body .leaders-rename-entry:focus-visible,
+html[data-ui="pixel-light"] body .team-profile-stamp,
+html[data-ui="pixel-light"] body .form-panel .form-summary-points,
+html[data-ui="pixel-light"] body .team-detail .outcome-key.draw,
+html[data-ui="pixel-light"] body .team-detail .season-panel[open] > summary,
+html[data-ui="pixel-light"] body .team-detail .season-body h4,
+html[data-ui="pixel-light"] body .team-detail .discipline-badge.risk,
+html[data-ui="pixel-light"] body .rank-top-1 .rank-num,
+html[data-ui="pixel-light"] body .badge-warn,
+html[data-ui="pixel-light"] body .standings-table .badge-warn,
+html[data-ui="pixel-light"] body .player-log-panel .match-log .card-yellow,
+html[data-ui="pixel-light"] body .player-hero-jersey {
+  color: var(--px-gold-deep);
+}
+
+/* 浅底上的绿/红/蓝文字：同样换成深一档的对应色 */
+html[data-ui="pixel-light"] body .next-venue,
+html[data-ui="pixel-light"] body .match-status.is-done,
+html[data-ui="pixel-light"] body .h2h-sum-home,
+html[data-ui="pixel-light"] body .standings-table .goals-for,
+html[data-ui="pixel-light"] body .standings-table .gd-positive,
+html[data-ui="pixel-light"] body .standings-table .tie-edge-cell,
+html[data-ui="pixel-light"] body .team-detail .outcome-key.win,
+html[data-ui="pixel-light"] body .player-hero .hero-stat.is-goals .stat-value,
+html[data-ui="pixel-light"] body .player-log-panel .match-log .stat-hot {
+  color: var(--px-green-deep);
+}
+
+html[data-ui="pixel-light"] body .error,
+html[data-ui="pixel-light"] body .h2h-sum-away,
+html[data-ui="pixel-light"] body .standings-table .goals-against,
+html[data-ui="pixel-light"] body .standings-table .gd-negative,
+html[data-ui="pixel-light"] body .team-detail .outcome-key.loss,
+html[data-ui="pixel-light"] body .player-log-panel .match-log .card-red,
+html[data-ui="pixel-light"] body .report-event.is-red-card .report-event-count,
+html[data-ui="pixel-light"] body .match-delete-icon {
+  color: var(--px-red-deep);
+}
+
+html[data-ui="pixel-light"] body .standings-table .owner-tag,
+html[data-ui="pixel-light"] body .standings-table .tie-toggle,
+html[data-ui="pixel-light"] body .next-venue.is-away,
+html[data-ui="pixel-light"] body .player-hero .hero-stat.is-assists .stat-value {
+  color: #2f5a77;
+}
+
+/* 金底 + 浅字：底色压成深金，字保持浅色（按钮、比分走势、状态徽章等） */
+html[data-ui="pixel-light"] body .button.primary,
+html[data-ui="pixel-light"] body .start-button,
+html[data-ui="pixel-light"] body .coach-pick.active,
+html[data-ui="pixel-light"] body .game-nav-item.is-active,
+html[data-ui="pixel-light"] body .standings-tab.is-active,
+html[data-ui="pixel-light"] body .segment.is-active,
+html[data-ui="pixel-light"] body .points-chip-leader,
+html[data-ui="pixel-light"] body .standings-table .points-chip-leader,
+html[data-ui="pixel-light"] body .leaderboard-table .points-chip-leader,
+html[data-ui="pixel-light"] body .form-pill.draw,
+html[data-ui="pixel-light"] body .form-panel .form-summary-pill.draw,
+html[data-ui="pixel-light"] body .outcome-cell.draw,
+html[data-ui="pixel-light"] body .outcome-seg.draw,
+html[data-ui="pixel-light"] body .tile-next:hover .next-cta,
+html[data-ui="pixel-light"] body .round-group.is-next .round-index,
+html[data-ui="pixel-light"] body .report-status,
+html[data-ui="pixel-light"] body .player-log-panel .match-log .result-pill.warning,
+html[data-ui="pixel-light"] body .tile.tile-leaders .mini-row .mini-idx.is-leader,
+html[data-ui="pixel-light"] body .tile .tile-body .mini-row .mini-idx.is-leader {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .button.primary:hover,
+html[data-ui="pixel-light"] body .tile-next:hover .next-cta:hover {
+  background: #77500f;
+}
+
+/* 开始按钮的第二行小字原本是深金压金底；改深金底后换回浅色 */
+html[data-ui="pixel-light"] body .start-button-sub {
+  color: #f6ead0;
+}
+
+/* 银牌底是浅灰蓝，深色主题的浅字在这里几乎看不见 */
+html[data-ui="pixel-light"] body .standings-table .rank-medal-silver,
+html[data-ui="pixel-light"] body .leaderboard-table .rank-medal-silver {
+  color: #3f4a50;
+}
+
+/* 金色图标在米色底上也压深一档，避免发虚 */
+html[data-ui="pixel-light"] body .panel-icon,
+html[data-ui="pixel-light"] body .tile-icon,
+html[data-ui="pixel-light"] body .match-section-icon,
+html[data-ui="pixel-light"] body .match-panel-icon,
+html[data-ui="pixel-light"] body .report-panel-icon,
+html[data-ui="pixel-light"] body .report-mvp-icon,
+html[data-ui="pixel-light"] body .h2h-chip-icon,
+html[data-ui="pixel-light"] body .preview-subhead-icon,
+html[data-ui="pixel-light"] body .preview-player-icon,
+html[data-ui="pixel-light"] body .award-prize-icon,
+html[data-ui="pixel-light"] body .award-expand-icon,
+html[data-ui="pixel-light"] body .fact-icon,
+html[data-ui="pixel-light"] body .season-tape-icon,
+html[data-ui="pixel-light"] body .leaderboard-icon,
+html[data-ui="pixel-light"] body .form-panel h3 .px-icon,
+html[data-ui="pixel-light"] body .leaders-rename-entry .px-icon,
+html[data-ui="pixel-light"] body .setup-tag .px-icon,
+html[data-ui="pixel-light"] body .setup-summary-item .px-icon,
+html[data-ui="pixel-light"] body .tip-icon,
+html[data-ui="pixel-light"] body .team-detail .season-panel > summary .px-icon,
+html[data-ui="pixel-light"] body .team-detail .season-panel > summary .tx-icon,
+html[data-ui="pixel-light"] body .news-view .news-odds .empty-state-icon,
+html[data-ui="pixel-light"] body .empty-state-icon {
+  color: var(--px-gold-deep);
+}
+
+/* 比分录入的大数字：浅底上同样用深金，聚焦时再变回深色字 */
+html[data-ui="pixel-light"] body :is(#app, .modal) :is(.match-score-grid input) {
+  color: var(--px-gold-deep);
+}
+
+/* 这几处在更深的米灰底上，深金仍略浅，再压一档 */
+html[data-ui="pixel-light"] body .round-index,
+html[data-ui="pixel-light"] body .mini-vs,
+html[data-ui="pixel-light"] body .news-view .odds-terminal-bar,
+html[data-ui="pixel-light"] body .match-status.is-pending {
+  color: var(--px-gold-dark);
+}
+
+/* 待开赛的战报状态、已展开的同分开关保持原来的语义色，不被上面的通用规则带走 */
+html[data-ui="pixel-light"] body .report-status.is-pending {
+  background: #e9dfc7;
+  color: var(--px-muted);
+}
+
+html[data-ui="pixel-light"] body .standings-table .tie-toggle.is-open,
+html[data-ui="pixel-light"] body .standings-table .tie-toggle.is-open:hover {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] body .news-view .rank-matrix th.is-podium {
+  color: var(--px-cream);
+}
+
+/* 悬停后的浅金底上，亮金会发灰，再压一档到深棕金 */
+html[data-ui="pixel-light"] body .back-button:hover {
+  color: var(--px-gold-dark);
+}
+
+/* 文本选中沿用了深色主题的金底浅字，浅色主题下把底压深 */
+html[data-ui="pixel-light"] ::selection {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+html[data-ui="pixel-light"] ::-moz-selection {
+  background: var(--px-gold-deep);
+  color: var(--px-ink);
+}
+
+/* 浅金 / 米金悬停底上的金棕文字：再压深一档，避免 3.97～4.20 的发虚 */
+html[data-ui="pixel-light"] body .world-hero-enter:hover,
+html[data-ui="pixel-light"] body .leaders-rename-entry:hover,
+html[data-ui="pixel-light"] body .leaders-rename-entry:focus-visible {
+  color: var(--px-gold-dark);
+}
+
+/* 可排序表头的文字在内部 button 上，得直接压 button 的颜色 */
+html[data-ui="pixel-light"] body .standings-table .sortable-th:hover .sort-button {
+  color: var(--px-gold-dark);
+}
+
+/* 交锋记录悬停时赢家名字的金棕在米金底上略浅，单独压深 */
+html[data-ui="pixel-light"] body .h2h-meeting.is-clickable:hover .h2h-team.h2h-win {
+  color: var(--px-gold-dark);
+}
+
+/* 深色纪念头像板上的 7px 小字：亮金再提亮一点，稳住 4.5:1 */
+html[data-ui="pixel-light"] body .coach-portrait-label {
+  color: #b57c22;
 }

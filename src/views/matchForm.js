@@ -220,7 +220,7 @@ export function openMatchForm(match, { onSave, onCancel, knownPlayers, suspensio
             el('span', { text: `停赛提醒：${suspensions.map((item) => `${item.name}（${item.team}，还需 ${item.pendingSuspension} 场）`).join('、')}` }),
           ])
         : null,
-      renderMatchPreview(preview),
+      renderMatchPreview(preview, { foldable: true }),
       h2h ? renderHeadToHead(h2h, onMatchClick) : null,
       el('div', { className: 'match-form-events' }, [
         sectionHead('whistle', '比赛事件', 'MATCH EVENTS'),

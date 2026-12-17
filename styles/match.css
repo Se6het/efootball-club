@@ -992,14 +992,37 @@ body .preview-note {
 
 body .preview-note.is-hot {
   border-left-color: var(--px-gold);
+  background: linear-gradient(90deg, rgba(242, 206, 118, 0.12), var(--px-panel-3));
 }
 
 body .preview-note.is-cold {
   border-left-color: var(--px-red);
+  background: linear-gradient(90deg, rgba(216, 91, 88, 0.12), var(--px-panel-3));
 }
 
 body .preview-note.is-info {
   border-left-color: var(--px-pitch);
+  background: var(--px-panel-3);
+}
+
+/* 折叠标题：深夜像素里用金色折角，浅色像素同样适用 */
+body .preview-fold {
+  border-top-color: var(--px-line-soft);
+}
+
+body .preview-fold-head:hover .preview-subhead-text,
+body .preview-fold-head:hover .preview-fold-note {
+  color: var(--px-gold);
+}
+
+body .preview-fold-note {
+  font-family: var(--px-font-cn);
+  font-size: 10px;
+  color: var(--px-muted);
+}
+
+body .preview-fold-caret {
+  border-color: var(--px-gold);
 }
 
 body .preview-note-icon {

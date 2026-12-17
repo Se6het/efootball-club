@@ -153,33 +153,85 @@ function previewNote(note) {
   ]);
 }
 
+function previewFold({ key, icon, title, tag, note, body }) {
+  return el('details', { className: `preview-fold is-${key}` }, [
+    el('summary', { className: 'preview-fold-head' }, [
+      previewSubhead(icon, title, tag),
+      note ? el('span', { className: 'preview-fold-note', text: note }) : null,
+      el('span', { className: 'preview-fold-caret', 'aria-hidden': 'true' }),
+    ]),
+    el('div', { className: 'preview-fold-body' }, [body]),
+  ]);
+}
+
 // 赛前情报：近期状态、状态球员和情报速递，放在近期战绩与历史交锋之间。
-export function renderMatchPreview(preview) {
+// options.foldable 为 true 时（比分录入弹窗），三段各自折叠，默认收起。
+export function renderMatchPreview(preview, options = {}) {
   if (!preview || !preview.hasData) {
     return null;
   }
   const homePlayers = preview.players?.home ?? [];
   const awayPlayers = preview.players?.away ?? [];
-  return el('div', { className: 'preview-panel' }, [
+  const foldable = Boolean(options.foldable);
+
+  const teamsNode = el('div', { className: 'preview-teams' }, [
+    previewTeamCard(preview.home),
+    previewTeamCard(preview.away),
+  ]);
+  const playersNode = homePlayers.length || awayPlayers.length
+    ? el('div', { className: 'preview-players' }, [
+        foldable ? null : previewSubhead('jersey', '状态球员', 'IN FORM'),
+        el('div', { className: 'preview-player-grid' }, [
+          playerColumn(preview.home, homePlayers),
+          playerColumn(preview.away, awayPlayers),
+        ]),
+      ])
+    : null;
+  const notesNode = preview.notes.length
+    ? el('div', { className: 'preview-notes' }, [
+        foldable ? null : previewSubhead('star', '情报速递', 'INTEL'),
+        el('div', { className: 'preview-note-list' }, preview.notes.map(previewNote)),
+      ])
+    : null;
+
+  const formWindow = Math.max(preview.home.form.length, preview.away.form.length);
+  const playerCount = homePlayers.length + awayPlayers.length;
+
+  return el('div', { className: foldable ? 'preview-panel is-foldable' : 'preview-panel' }, [
     sectionHead('chart', '赛前情报', 'PRE-MATCH BRIEF'),
-    el('div', { className: 'preview-teams' }, [
-      previewTeamCard(preview.home),
-      previewTeamCard(preview.away),
-    ]),
-    homePlayers.length || awayPlayers.length
-      ? el('div', { className: 'preview-players' }, [
-          previewSubhead('jersey', '状态球员', 'IN FORM'),
-          el('div', { className: 'preview-player-grid' }, [
-            playerColumn(preview.home, homePlayers),
-            playerColumn(preview.away, awayPlayers),
-          ]),
-        ])
+    foldable
+      ? previewFold({
+          key: 'teams',
+          icon: 'whistle',
+          title: '近期状态',
+          tag: 'FORM',
+          note: formWindow > 0 ? `近 ${formWindow} 场` : null,
+          body: teamsNode,
+        })
+      : teamsNode,
+    playersNode
+      ? foldable
+        ? previewFold({
+            key: 'players',
+            icon: 'jersey',
+            title: '状态球员',
+            tag: 'IN FORM',
+            note: `${playerCount} 人`,
+            body: playersNode,
+          })
+        : playersNode
       : null,
-    preview.notes.length
-      ? el('div', { className: 'preview-notes' }, [
-          previewSubhead('star', '情报速递', 'INTEL'),
-          el('div', { className: 'preview-note-list' }, preview.notes.map(previewNote)),
-        ])
+    notesNode
+      ? foldable
+        ? previewFold({
+            key: 'notes',
+            icon: 'star',
+            title: '情报速递',
+            tag: 'INTEL',
+            note: `${preview.notes.length} 条`,
+            body: notesNode,
+          })
+        : notesNode
       : null,
   ]);
 }

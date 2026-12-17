@@ -74,7 +74,7 @@ describe('computeOdds', () => {
     }
   });
 
-  it('uses archived seasons as a strength prior before the season starts', () => {
+  it('does not turn archived team results into a strength bias', () => {
     const unplayed = [
       fixture(1, 1, '甲队', '乙队', 0, 0, false),
       fixture(2, 1, '丙队', '丁队', 0, 0, false),
@@ -83,17 +83,52 @@ describe('computeOdds', () => {
       fixture(5, 3, '甲队', '丙队', 0, 0, false),
       fixture(6, 3, '乙队', '丁队', 0, 0, false),
     ];
-    const history = [{
+    // 同一个「一家独大」的旧赛季，只把强队和弱队的名字对调：本赛季的赔率必须一模一样。
+    const archive = (strongTeam, weakTeam) => [{
+      complete: true,
       standings: [
-        { team: '丁队', played: 6, goalsFor: 18, goalsAgainst: 2 },
-        { team: '乙队', played: 6, goalsFor: 6, goalsAgainst: 6 },
-        { team: '甲队', played: 6, goalsFor: 6, goalsAgainst: 6 },
-        { team: '丙队', played: 6, goalsFor: 2, goalsAgainst: 18 },
+        { team: strongTeam, played: 6, points: 18, goalsFor: 18, goalsAgainst: 2, goalDifference: 16 },
+        { team: '乙队', played: 6, points: 10, goalsFor: 9, goalsAgainst: 7, goalDifference: 2 },
+        { team: '甲队', played: 6, points: 7, goalsFor: 7, goalsAgainst: 9, goalDifference: -2 },
+        { team: weakTeam, played: 6, points: 0, goalsFor: 2, goalsAgainst: 18, goalDifference: -16 },
       ],
     }];
-    const base = computeOdds({ config, matches: unplayed, iterations: 300, seed: 7 });
-    const withHistory = computeOdds({ config, matches: unplayed, iterations: 300, seed: 7, history });
-    expect(oddFor(withHistory, '丁队', 'championProb')).toBeGreaterThan(oddFor(base, '丁队', 'championProb'));
+    const strongDing = computeOdds({
+      config, matches: unplayed, iterations: 300, seed: 7, history: archive('丁队', '丙队'),
+    });
+    const strongBing = computeOdds({
+      config, matches: unplayed, iterations: 300, seed: 7, history: archive('丙队', '丁队'),
+    });
+    expect(oddFor(strongBing, '丁队', 'championProb')).toBe(oddFor(strongDing, '丁队', 'championProb'));
+    expect(oddFor(strongBing, '丙队', 'championProb')).toBe(oddFor(strongDing, '丙队', 'championProb'));
+    expect(oddFor(strongDing, '丁队', 'championOdd')).toBe(oddFor(strongBing, '丁队', 'championOdd'));
+  });
+
+  it('keeps trailing teams alive when archived seasons were tight comeback stories', () => {
+    // 往届冠军一骑绝尘：模拟应该更相信本赛季的强弱。
+    const runaway = [{
+      complete: true,
+      standings: [
+        { team: '甲队', played: 6, points: 18, goalsFor: 18, goalsAgainst: 2, goalDifference: 16 },
+        { team: '乙队', played: 6, points: 8, goalsFor: 8, goalsAgainst: 8, goalDifference: 0 },
+        { team: '丙队', played: 6, points: 6, goalsFor: 6, goalsAgainst: 9, goalDifference: -3 },
+        { team: '丁队', played: 6, points: 2, goalsFor: 2, goalsAgainst: 15, goalDifference: -13 },
+      ],
+    }];
+    // 往届冠亚军咬到最后、净胜球之王丢冠：典型的逆风翻盘剧本，落后球队该保留更多机会。
+    const drama = [{
+      complete: true,
+      standings: [
+        { team: '甲队', played: 6, points: 12, goalsFor: 12, goalsAgainst: 9, goalDifference: 3 },
+        { team: '乙队', played: 6, points: 11, goalsFor: 11, goalsAgainst: 8, goalDifference: 3 },
+        { team: '丙队', played: 6, points: 10, goalsFor: 15, goalsAgainst: 7, goalDifference: 8 },
+        { team: '丁队', played: 6, points: 8, goalsFor: 9, goalsAgainst: 11, goalDifference: -2 },
+      ],
+    }];
+    const calm = computeOdds({ config, matches: contestedSeason(), iterations: 800, seed: 19, history: runaway });
+    const chaotic = computeOdds({ config, matches: contestedSeason(), iterations: 800, seed: 19, history: drama });
+    expect(oddFor(chaotic, '甲队', 'championProb')).toBeLessThan(oddFor(calm, '甲队', 'championProb'));
+    expect(oddFor(chaotic, '丙队', 'championProb')).toBeGreaterThan(oddFor(calm, '丙队', 'championProb'));
   });
 
   it('produces championship probabilities that sum to one', () => {

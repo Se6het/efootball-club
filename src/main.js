@@ -663,7 +663,7 @@ function renderLeague() {
   });
   const ownerByTeam = buildOwnerMap(state.config);
   const news = computeNews({ config: state.config, matches: state.matches, leaders });
-  // 用足球世界里的历史赛季给赔率一个跨赛季先验，赛季初也能开出合理的强弱。
+  // 往届档案只用来判断这个联赛有多容易逆风翻盘，不给任何球队加历史印象分。
   const history = loadWorld().seasons;
   const odds = computeOdds({ config: state.config, matches: state.matches, history });
   const playedCount = state.matches.filter((match) => match.isPlayed).length;

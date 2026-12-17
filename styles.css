@@ -1778,6 +1778,75 @@ tbody tr.row-medal-bronze {
   color: var(--muted);
 }
 
+/* 比分录入弹窗里的三段赛前情报可折叠，默认收起。 */
+.preview-fold {
+  border-top: 1px dashed var(--border);
+}
+
+.preview-fold:first-of-type {
+  border-top: 0;
+}
+
+.preview-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 7px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.preview-fold-head::-webkit-details-marker {
+  display: none;
+}
+
+.preview-fold-head .preview-subhead {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+.preview-fold-head:hover .preview-subhead-text,
+.preview-fold-head:hover .preview-fold-note {
+  color: var(--primary);
+}
+
+.preview-fold-head:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.preview-fold-note {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.preview-fold-caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.preview-fold[open] .preview-fold-caret {
+  transform: rotate(-135deg);
+}
+
+.preview-fold-body {
+  padding: 2px 0 12px;
+}
+
+.preview-fold-body .preview-teams,
+.preview-fold-body .preview-players,
+.preview-fold-body .preview-notes {
+  margin-top: 0;
+}
+
 .preview-player-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

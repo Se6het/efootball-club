@@ -9,6 +9,10 @@
 //   4. 球员奖项：把模拟出来的进球/助攻按球员的历史份额分配给队内球员，
 //      金球奖（MVP 场次最多）按参与度加权抽签；最后统计谁的赛季总数最高。
 //
+// 往届档案只提供「联赛整体的戏份」：往届冠亚军咬得越紧、净胜球最好的球队越常丢冠，
+// 就说明这是一个容易逆风翻盘的联赛，模拟里的不确定性和均势收缩都相应放大。
+// 绝不把某支球队的旧成绩折算成它本赛季的强弱——换一批队名，赔率应该完全一样。
+//
 // 场上没有剩余比赛（赛季结束）时，模拟会退化成"当前排名即结果"，概率为 1/0，
 // 此时赔率约等于 1.01，并且 finished=true，界面会提示已封盘。
 
@@ -84,46 +88,51 @@ function pickWeighted(weights, rng) {
   return weights.length - 1;
 }
 
-// 跨赛季先验：足球世界的存档只保留积分榜，但每队的场次/进失球足够估计长期攻防。
-// 把历史场均进失球换算成相对联赛均值的系数，场次越多越可信。
-function buildHistoryStrength(history) {
+// 往届档案只用来读「联赛整体」的两件事：
+//   1. 联赛的进球节奏（没有本赛季数据时的兜底场均），
+//   2. 冠军成色：冠亚军分差越小、净胜球之王越常丢冠，说明这个联赛越容易出现逆风翻盘。
+// 结果里的 factor 会同时放大模拟扰动和均势收缩，让落后球队保留更多可能性。
+function buildHistoryProfile(history) {
   const seasons = Array.isArray(history) ? history : [];
-  const totals = new Map();
-  for (const season of seasons) {
-    const rows = Array.isArray(season?.standings) ? season.standings : [];
-    for (const row of rows) {
-      const team = nameOf(row?.team);
-      if (!team) continue;
-      const entry = totals.get(team) ?? { played: 0, goalsFor: 0, goalsAgainst: 0 };
-      entry.played += num(row.played);
-      entry.goalsFor += num(row.goalsFor);
-      entry.goalsAgainst += num(row.goalsAgainst);
-      totals.set(team, entry);
-    }
-  }
-
   let goals = 0;
   let teamGames = 0;
-  for (const entry of totals.values()) {
-    goals += entry.goalsFor;
-    teamGames += entry.played;
-  }
-  const leagueAvg = teamGames > 0 ? goals / teamGames : 0;
-  if (!(leagueAvg > 0)) return null;
+  const cues = [];
 
-  const ratios = new Map();
-  for (const [team, entry] of totals) {
-    // 场次太少的历史（比如只打过两轮）不拿来做先验。
-    if (entry.played < 4) continue;
-    const attack = entry.goalsFor / entry.played / leagueAvg;
-    const defence = entry.goalsAgainst / entry.played / leagueAvg;
-    const confidence = entry.played / (entry.played + 8);
-    ratios.set(team, {
-      attack: clamp(1 + (attack - 1) * confidence, 0.5, 2.5),
-      defence: clamp(1 + (defence - 1) * confidence, 0.5, 2.5),
-    });
+  for (const season of seasons) {
+    const rows = (Array.isArray(season?.standings) ? season.standings : [])
+      .filter((row) => nameOf(row?.team) && num(row?.played) > 0);
+
+    for (const row of rows) {
+      goals += num(row.goalsFor);
+      teamGames += num(row.played);
+    }
+
+    // 只有完整归档的赛季才能拿来讲「冠军故事」，半程存档的排名不算数。
+    if (season?.complete !== true || rows.length < 2) continue;
+
+    const ranked = [...rows].sort((left, right) =>
+      num(right.points) - num(left.points) ||
+      num(right.goalDifference) - num(left.goalDifference) ||
+      nameOf(left.team).localeCompare(nameOf(right.team), 'zh-Hans-CN'));
+    const champion = ranked[0];
+    const runnerUp = ranked[1];
+    const games = Math.max(1, Math.min(num(champion.played), num(runnerUp.played)));
+    const gapPerGame = Math.max(0, (num(champion.points) - num(runnerUp.points)) / games);
+    const bestDifference = Math.max(...rows.map((row) => num(row.goalDifference)));
+    // 冠军一路领跑、净胜球也最好 = 波澜不惊；冠亚军缠斗到最后一轮，
+    // 或者净胜球最好的球队没拿到冠军，都是「逆风翻盘」的典型剧本。
+    const comeback = bestDifference > num(champion.goalDifference) || gapPerGame <= 0.35;
+    cues.push({ tight: clamp(1 - gapPerGame / 1.2, 0, 1), comeback: comeback ? 1 : 0 });
   }
-  return ratios.size > 0 ? ratios : null;
+
+  const tempo = teamGames > 0 ? goals / teamGames : null;
+  if (cues.length === 0) return { tempo, factor: 1 };
+
+  const tightness = cues.reduce((sum, cue) => sum + cue.tight, 0) / cues.length;
+  const comebackRate = cues.reduce((sum, cue) => sum + cue.comeback, 0) / cues.length;
+  // 0.9 = 往届冠军一骑绝尘；1.4 = 往届翻盘戏特别多。没有档案时保持 1.0 的原模型。
+  const factor = clamp(0.9 + 0.3 * tightness + 0.25 * comebackRate, 0.9, 1.4);
+  return { tempo, factor };
 }
 
 // 每队的攻防原始数据 + 最近 3 场加权状态。
@@ -150,14 +159,12 @@ function buildTeamForm(played, teams) {
 }
 
 // 把原始数据揉成每队的进攻/防守系数（1.0 = 联赛平均）。
-// history 是跨赛季先验：本赛季还没打够时，收缩的目标从「联赛均值」换成球队的历史水平。
-function buildStrength(stats, teams, leagueAvg, history = null) {
+function buildStrength(stats, teams, leagueAvg) {
   const strength = new Map();
 
   for (const team of teams) {
     const entry = stats.get(team) ?? { played: 0, goalsFor: 0, goalsAgainst: 0, recent: [] };
     const recent = entry.recent.slice(-3);
-    const prior = history?.get(team);
 
     // 最近场次按 1:1.75:2.5 加权（越近越重，但别让最后一场压过一切）。
     let weightSum = 0;
@@ -179,10 +186,10 @@ function buildStrength(stats, teams, leagueAvg, history = null) {
     let attack = 0.70 * rawFor + 0.30 * recentForPerGame;
     let defence = 0.70 * rawAgainst + 0.30 * recentAgainstPerGame;
 
-    // 向先验收缩：打得越少越保守；有跨赛季战绩的球队退回自己的历史水平，而不是一刀切的均值。
+    // 向联赛均值收缩：打得越少越保守，只看本赛季，不给任何球队历史加成。
     const shrink = entry.played / (entry.played + 3);
-    attack = shrink * attack + (1 - shrink) * leagueAvg * (prior?.attack ?? 1);
-    defence = shrink * defence + (1 - shrink) * leagueAvg * (prior?.defence ?? 1);
+    attack = shrink * attack + (1 - shrink) * leagueAvg;
+    defence = shrink * defence + (1 - shrink) * leagueAvg;
 
     strength.set(team, {
       attack: clamp(attack / leagueAvg, 0.3, 3.2),
@@ -258,13 +265,14 @@ function toPercent(probability, decimals = 1) {
 // 把模拟概率朝「均势先验」收缩：同一市场里还活着的项先取个平均当 prior，
 // 再按该项的「剩余赛程比例」把概率往 prior 拉。剩余为 0（赛季结束）就原样返回，
 // 概率为 0 的项保持 0（不挂价），因此不会凭空造出可能性。
-function softenProbabilities(rows, fractionOf) {
+// strength 由往届翻盘系数放大时，落后球队会被拉得更靠近均势。
+function softenProbabilities(rows, fractionOf, strength = SOFTEN_STRENGTH) {
   const alive = rows.filter((row) => row.p > 0);
   const total = alive.reduce((sum, row) => sum + row.p, 0);
   const prior = alive.length > 0 ? total / alive.length : 0;
   const out = new Map();
   for (const row of alive) {
-    const pseudo = SOFTEN_STRENGTH * clamp(fractionOf(row), 0, 1);
+    const pseudo = strength * clamp(fractionOf(row), 0, 1);
     out.set(row.key, (row.p + prior * pseudo) / (1 + pseudo));
   }
   // 各队剩余场次不等时（轮空），上式的加权平均不保和——等比缩回去，
@@ -288,12 +296,17 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
   }
 
   const finished = remaining.length === 0;
-  const totalMatches = all.length;
   const totalGoals = played.reduce((sum, match) => sum + num(match.homeGoals) + num(match.awayGoals), 0);
-  const leagueAvg = totalMatches > 0 && played.length > 0 ? totalGoals / played.length / 2 : 1.35;
+  const profile = buildHistoryProfile(history);
+  const leagueAvg = played.length > 0
+    ? totalGoals / played.length / 2
+    : (profile.tempo > 0 ? profile.tempo : 1.35);
+  // 往届翻盘戏越多，本赛季的扰动和均势收缩就越强，落后球队不至于被提前判死。
+  const soften = SOFTEN_STRENGTH * profile.factor;
+  const noise = STRENGTH_NOISE * profile.factor;
 
   const baseStats = buildTeamForm(played, teams);
-  const baseStrength = buildStrength(baseStats, teams, leagueAvg, buildHistoryStrength(history));
+  const baseStrength = buildStrength(baseStats, teams, leagueAvg);
   const adv = homeAdvantage(played);
   const pools = buildPlayerPools(played, teams);
   const rng = createRng(seed);
@@ -372,7 +385,7 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
       const base = baseStrength.get(team);
       // 还剩下多少赛程，状态就有多大浮动空间：赛季初几乎一切皆有可能，
       // 赛季末数据已经足够说明问题，扰动自然收窄。
-      const uncertainty = STRENGTH_NOISE * (0.45 + 0.55 * fractionOf(team));
+      const uncertainty = noise * (0.45 + 0.55 * fractionOf(team));
       const attackNoise = Math.exp(uncertainty * gaussian(rng) - (uncertainty * uncertainty) / 2);
       const defenceNoise = Math.exp(uncertainty * gaussian(rng) - (uncertainty * uncertainty) / 2);
       strength.set(team, {
@@ -483,25 +496,30 @@ export function computeOdds({ config, matches, history = null, iterations = DEFA
 
   const championProbByTeam = softenProbabilities(
     teams.map((team) => ({ key: team, p: (championCount.get(team) ?? 0) / runs })),
-    (row) => fractionOf(row.key)
+    (row) => fractionOf(row.key),
+    soften
   );
   const top3ProbByTeam = softenProbabilities(
     teams.map((team) => ({ key: team, p: (top3Count.get(team) ?? 0) / runs })),
-    (row) => fractionOf(row.key)
+    (row) => fractionOf(row.key),
+    soften
   );
 
   const playerKeys = [...playerBase.keys()];
   const bootProbByPlayer = softenProbabilities(
     playerKeys.map((key) => ({ key, p: (bootCount.get(key) ?? 0) / runs })),
-    (row) => fractionOf(row.key.split('::')[0])
+    (row) => fractionOf(row.key.split('::')[0]),
+    soften
   );
   const assistProbByPlayer = softenProbabilities(
     playerKeys.map((key) => ({ key, p: (assistCount.get(key) ?? 0) / runs })),
-    (row) => fractionOf(row.key.split('::')[0])
+    (row) => fractionOf(row.key.split('::')[0]),
+    soften
   );
   const fmvpProbByPlayer = softenProbabilities(
     playerKeys.map((key) => ({ key, p: (fmvpCount.get(key) ?? 0) / runs })),
-    (row) => fractionOf(row.key.split('::')[0])
+    (row) => fractionOf(row.key.split('::')[0]),
+    soften
   );
 
   const teamRows = teams
