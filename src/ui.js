@@ -95,8 +95,9 @@ function teamBadge(team) {
   const fallback = mark === '⚽'
     ? el('span', { className: 'team-crest-mark is-generic', 'aria-hidden': 'true' }, [pixelIcon('shield', { size: 14 })])
     : el('span', { className: 'team-crest-mark', text: mark });
-  // 像素主题用本地生成的像素队徽；常规主题沿用原来的外部队徽地址。
-  const usePixelCrest = document.documentElement?.dataset?.ui === 'pixel';
+  // 像素主题（含浅色像素）用本地生成的像素队徽；常规主题沿用原来的外部队徽地址。
+  const ui = document.documentElement?.dataset?.ui;
+  const usePixelCrest = ui === 'pixel' || ui === 'pixel-light';
   const localUrl = usePixelCrest ? pixelCrestUrl(team) : '';
   const url = localUrl || teamCrestUrl(team);
   const inner = url

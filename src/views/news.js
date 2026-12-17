@@ -61,6 +61,7 @@ function headlineCard(entry, index = 0) {
       el('span', { className: 'news-title-text', text: entry.title }),
     ]),
     el('p', { className: 'news-card-detail muted', text: entry.detail }),
+    el('p', { className: 'news-card-take', text: entry.take }),
     difficultyBar(entry),
     index === 0 ? leadArt() : null,
   ]);
@@ -73,6 +74,7 @@ function storyRow(entry) {
     el('span', { className: 'news-row-main' }, [
       el('span', { className: 'news-row-title', text: entry.title }),
       el('span', { className: 'news-row-detail muted', text: entry.detail }),
+      el('span', { className: 'news-row-take', text: entry.take }),
     ]),
     el('span', { className: 'news-row-cat muted', text: NEWS_CATEGORIES[entry.category] ?? '看点' }),
   ]);
@@ -100,15 +102,26 @@ function storyGroups(items) {
   return groups;
 }
 
+// 每组默认收起：点小组标题才展开该队的新闻，方便直接翻到赔率。
 function storyGroup({ label, team, items }) {
-  return el('section', { className: 'news-group' }, [
-    el('div', { className: 'news-group-head' }, [
+  return el('details', { className: 'news-group' }, [
+    el('summary', { className: 'news-group-head' }, [
       team ? teamBadge(team) : null,
       el('span', { text: label }),
       el('span', { className: 'news-group-count', text: `${items.length} 条` }),
+      el('span', { className: 'news-group-chevron', 'aria-hidden': 'true' }),
     ]),
     el('ul', { className: 'news-list' }, items.map(storyRow)),
   ]);
+}
+
+// 「全部展开 / 全部收起」：一次点开或收起当前页所有球队分组。
+function toggleGroups(button) {
+  const panel = button.closest('.news-more');
+  const groups = panel ? [...panel.querySelectorAll('.news-group')] : [];
+  const expand = groups.some((group) => !group.open);
+  for (const group of groups) group.open = expand;
+  button.textContent = expand ? '全部收起' : '全部展开';
 }
 
 // 报头：PIXEL SPORTS DAILY / 像素体育日报。日期与赛季不做伪造：只用传入的
@@ -168,7 +181,15 @@ function headlineSection(items, playedCount) {
       el('div', { className: 'panel news-more' }, [
         el('div', { className: 'panel-head' }, [
           el('h3', { text: '更多看点' }),
-          el('span', { className: 'muted news-count', text: `${more.length} 条` }),
+          el('div', { className: 'news-more-tools' }, [
+            el('span', { className: 'muted news-count', text: `${more.length} 条` }),
+            el('button', {
+              className: 'news-more-toggle',
+              type: 'button',
+              text: '全部展开',
+              onClick: (event) => toggleGroups(event.currentTarget),
+            }),
+          ]),
         ]),
         ...storyGroups(more).map(storyGroup),
       ])
@@ -205,6 +226,50 @@ function teamOddsTable(rows) {
         oddCell(row.top3Odd, row.top3Percent),
         el('td', { className: 'num-cell muted', text: `${row.points} 分 · 剩 ${row.remaining} 场` }),
       ]))),
+    ]),
+  ]);
+}
+
+// 最终排名概率矩阵：行是球队，列是名次，格子颜色越亮概率越高。
+function rankMatrix(rows, iterations) {
+  const teams = (rows ?? []).filter((row) => Array.isArray(row.rankPercents) && row.rankPercents.length > 1);
+  if (teams.length < 2) return null;
+  const columns = teams[0].rankPercents.length;
+
+  const head = el('thead', {}, [
+    el('tr', {}, [
+      el('th', { className: 'rank-matrix-team', text: '球队' }),
+      ...Array.from({ length: columns }, (unused, index) => el('th', {
+        className: index < 3 ? 'rank-matrix-col is-podium' : 'rank-matrix-col',
+        text: String(index + 1),
+      })),
+    ]),
+  ]);
+
+  const body = teams.map((row) => {
+    const best = Math.max(...row.rankPercents, 0.1);
+    return el('tr', {}, [
+      el('td', { className: 'rank-matrix-team' }, [teamCell(row.team)]),
+      ...row.rankPercents.map((percent) => {
+        if (!(percent > 0)) {
+          return el('td', { className: 'rank-matrix-cell is-empty', text: '—' });
+        }
+        const heat = 5 + 47 * Math.sqrt(percent / best);
+        return el('td', {
+          className: 'rank-matrix-cell',
+          style: `--heat:${Math.round(heat)}%`,
+        }, [el('span', { className: 'rank-matrix-value', text: `${percent.toFixed(1)}%` })]);
+      }),
+    ]);
+  });
+
+  return el('div', { className: 'rank-matrix-block' }, [
+    el('div', { className: 'rank-matrix-head' }, [
+      el('h4', { className: 'odds-subtitle', text: '最终排名分布' }),
+      el('span', { className: 'rank-matrix-note muted', text: `模拟 ${iterations} 次 · 每行合计 100%` }),
+    ]),
+    el('div', { className: 'rank-matrix-wrap' }, [
+      el('table', { className: 'rank-matrix' }, [head, el('tbody', {}, body)]),
     ]),
   ]);
 }
@@ -274,6 +339,7 @@ function oddsSection(odds) {
       ]),
       el('h4', { className: 'odds-subtitle', text: '冠军 / 前三' }),
       teamOddsTable(odds.teams),
+      rankMatrix(odds.teams, odds.iterations),
       el('h4', { className: 'odds-subtitle', text: '球员奖项' }),
       playerRows.length > 0
         ? playerOddsTable(playerRows)

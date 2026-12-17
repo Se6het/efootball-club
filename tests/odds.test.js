@@ -64,6 +64,38 @@ describe('computeOdds', () => {
     expect(odds.players).toEqual([]);
   });
 
+  it('gives each team a full rank distribution that sums to one', () => {
+    const odds = computeOdds({ config, matches: season(), iterations });
+    for (const row of odds.teams) {
+      expect(row.rankPercents).toHaveLength(odds.teams.length);
+      const sum = row.rankPercents.reduce((total, value) => total + value, 0);
+      expect(sum).toBeGreaterThan(99);
+      expect(sum).toBeLessThan(101);
+    }
+  });
+
+  it('uses archived seasons as a strength prior before the season starts', () => {
+    const unplayed = [
+      fixture(1, 1, '甲队', '乙队', 0, 0, false),
+      fixture(2, 1, '丙队', '丁队', 0, 0, false),
+      fixture(3, 2, '甲队', '丁队', 0, 0, false),
+      fixture(4, 2, '乙队', '丙队', 0, 0, false),
+      fixture(5, 3, '甲队', '丙队', 0, 0, false),
+      fixture(6, 3, '乙队', '丁队', 0, 0, false),
+    ];
+    const history = [{
+      standings: [
+        { team: '丁队', played: 6, goalsFor: 18, goalsAgainst: 2 },
+        { team: '乙队', played: 6, goalsFor: 6, goalsAgainst: 6 },
+        { team: '甲队', played: 6, goalsFor: 6, goalsAgainst: 6 },
+        { team: '丙队', played: 6, goalsFor: 2, goalsAgainst: 18 },
+      ],
+    }];
+    const base = computeOdds({ config, matches: unplayed, iterations: 300, seed: 7 });
+    const withHistory = computeOdds({ config, matches: unplayed, iterations: 300, seed: 7, history });
+    expect(oddFor(withHistory, '丁队', 'championProb')).toBeGreaterThan(oddFor(base, '丁队', 'championProb'));
+  });
+
   it('produces championship probabilities that sum to one', () => {
     const odds = computeOdds({ config, matches: season(), iterations });
     expect(odds.available).toBe(true);

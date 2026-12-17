@@ -753,3 +753,187 @@ html[data-ui="classic"] .leaderboard-table .player-link {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* --- 录入比分弹窗：中间比分区固定宽度，避免大号比分输入框把左右队名挤到队徽上 --- */
+html[data-ui="classic"] .match-form-center {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-ui="classic"] .match-score-grid {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 0;
+}
+
+html[data-ui="classic"] .match-score-grid input {
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-ui="classic"] .match-form-side .team-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ui="classic"] .match-form-side .team-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-ui="classic"] .match-form-side.is-away .team-name {
+  justify-content: flex-end;
+}
+
+@media (min-width: 641px) {
+  html[data-ui="classic"] .match-form-versus {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 260px) minmax(0, 1fr);
+  }
+}
+
+/* --- 球员榜：射手 / 助攻 / MVP 三块小榜，各显示前 5 --- */
+html[data-ui="classic"] .tile-leaders .tile-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+
+html[data-ui="classic"] .leader-mini {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 第三块榜独占下一行，三块并排时不至于把名字挤得太窄 */
+html[data-ui="classic"] .leader-mini:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+html[data-ui="classic"] .leader-mini-head {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tile-accent);
+  padding: 0 0 7px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-ui="classic"] .leader-mini-empty {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 小榜的行是按名次重新排的，沿用旧的按行号染色会错位，这里统一校正 */
+html[data-ui="classic"] .tile-leaders .mini-row .mini-idx {
+  color: var(--muted);
+  background: var(--panel-alt);
+}
+
+html[data-ui="classic"] .tile-leaders .mini-row .mini-idx.is-leader {
+  color: #6b4b00;
+  background: linear-gradient(135deg, #f7d774, #e0a92b);
+}
+
+@media (max-width: 640px) {
+  html[data-ui="classic"] .tile-leaders .tile-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  html[data-ui="classic"] .leader-mini:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+/* --- 赔率里的最终排名概率矩阵：常规模式恢复浅色表格与蓝色热力块 --- */
+html[data-ui="classic"] .rank-matrix-block {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+html[data-ui="classic"] .rank-matrix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html[data-ui="classic"] .rank-matrix-note {
+  font-size: 12px;
+}
+
+html[data-ui="classic"] .rank-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+html[data-ui="classic"] .rank-matrix {
+  min-width: 560px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html[data-ui="classic"] .rank-matrix th {
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+html[data-ui="classic"] .rank-matrix th.rank-matrix-team {
+  text-align: left;
+}
+
+html[data-ui="classic"] .rank-matrix th.rank-matrix-col {
+  width: 44px;
+}
+
+html[data-ui="classic"] .rank-matrix th.is-podium {
+  color: var(--primary);
+  background: var(--primary-weak);
+}
+
+html[data-ui="classic"] .rank-matrix td {
+  padding: 0;
+  vertical-align: middle;
+}
+
+html[data-ui="classic"] .rank-matrix td.rank-matrix-team {
+  padding: 8px 10px;
+}
+
+html[data-ui="classic"] .rank-matrix td.rank-matrix-team .team-crest {
+  --s: 18px;
+}
+
+html[data-ui="classic"] .rank-matrix-cell {
+  text-align: center;
+  background: color-mix(in srgb, var(--primary) var(--heat, 0%), transparent);
+}
+
+html[data-ui="classic"] .rank-matrix-value {
+  display: block;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="classic"] .rank-matrix-cell.is-empty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+html[data-ui="classic"] .rank-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}

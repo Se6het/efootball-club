@@ -20,13 +20,14 @@
     <link rel="stylesheet" href="./styles/standings.css" data-pixel-theme />
     <link rel="stylesheet" href="./styles/news.css" data-pixel-theme />
     <link rel="stylesheet" href="./styles/awards.css" data-pixel-theme />
+    <link rel="stylesheet" href="./styles/theme-light.css" data-pixel-theme />
     <link rel="stylesheet" href="./styles/typography.css" />
     <link rel="stylesheet" href="./styles/classic.css" />
     <script>
       // 在首屏绘制前恢复上次的风格，避免像素/常规两套 CSS 同时生效造成闪烁。
       try {
         var savedUi = localStorage.getItem('efootball-ui:theme');
-        var ui = savedUi === 'pixel' ? 'pixel' : 'classic';
+        var ui = savedUi === 'pixel' || savedUi === 'pixel-light' ? savedUi : 'classic';
         document.documentElement.dataset.ui = ui;
         if (ui === 'classic') {
           document.querySelectorAll('link[data-pixel-theme]').forEach(function (link) { link.disabled = true; });

@@ -74,6 +74,48 @@ function pickWeighted(weights, rng) {
   return weights.length - 1;
 }
 
+// 跨赛季先验：足球世界的存档只保留积分榜，但每队的场次/进失球足够估计长期攻防。
+// 把历史场均进失球换算成相对联赛均值的系数，场次越多越可信。
+function buildHistoryStrength(history) {
+  const seasons = Array.isArray(history) ? history : [];
+  const totals = new Map();
+  for (const season of seasons) {
+    const rows = Array.isArray(season?.standings) ? season.standings : [];
+    for (const row of rows) {
+      const team = nameOf(row?.team);
+      if (!team) continue;
+      const entry = totals.get(team) ?? { played: 0, goalsFor: 0, goalsAgainst: 0 };
+      entry.played += num(row.played);
+      entry.goalsFor += num(row.goalsFor);
+      entry.goalsAgainst += num(row.goalsAgainst);
+      totals.set(team, entry);
+    }
+  }
+
+  let goals = 0;
+  let teamGames = 0;
+  for (const entry of totals.values()) {
+    goals += entry.goalsFor;
+    teamGames += entry.played;
+  }
+  const leagueAvg = teamGames > 0 ? goals / teamGames : 0;
+  if (!(leagueAvg > 0)) return null;
+
+  const ratios = new Map();
+  for (const [team, entry] of totals) {
+    // 场次太少的历史（比如只打过两轮）不拿来做先验。
+    if (entry.played < 4) continue;
+    const attack = entry.goalsFor / entry.played / leagueAvg;
+    const defence = entry.goalsAgainst / entry.played / leagueAvg;
+    const confidence = entry.played / (entry.played + 8);
+    ratios.set(team, {
+      attack: clamp(1 + (attack - 1) * confidence, 0.5, 2.5),
+      defence: clamp(1 + (defence - 1) * confidence, 0.5, 2.5),
+    });
+  }
+  return ratios.size > 0 ? ratios : null;
+}
+
 // 每队的攻防原始数据 + 最近 3 场加权状态。
 function buildTeamForm(played, teams) {
   const stats = new Map();
@@ -98,12 +140,14 @@ function buildTeamForm(played, teams) {
 }
 
 // 把原始数据揉成每队的进攻/防守系数（1.0 = 联赛平均）。
-function buildStrength(stats, teams, leagueAvg) {
+// history 是跨赛季先验：本赛季还没打够时，收缩的目标从「联赛均值」换成球队的历史水平。
+function buildStrength(stats, teams, leagueAvg, history = null) {
   const strength = new Map();
 
   for (const team of teams) {
     const entry = stats.get(team) ?? { played: 0, goalsFor: 0, goalsAgainst: 0, recent: [] };
     const recent = entry.recent.slice(-3);
+    const prior = history?.get(team);
 
     // 最近场次按 1:1.75:2.5 加权（越近越重，但别让最后一场压过一切）。
     let weightSum = 0;
@@ -125,10 +169,10 @@ function buildStrength(stats, teams, leagueAvg) {
     let attack = 0.70 * rawFor + 0.30 * recentForPerGame;
     let defence = 0.70 * rawAgainst + 0.30 * recentAgainstPerGame;
 
-    // 向联赛均值收缩：打得越少越保守。
+    // 向先验收缩：打得越少越保守；有跨赛季战绩的球队退回自己的历史水平，而不是一刀切的均值。
     const shrink = entry.played / (entry.played + 3);
-    attack = shrink * attack + (1 - shrink) * leagueAvg;
-    defence = shrink * defence + (1 - shrink) * leagueAvg;
+    attack = shrink * attack + (1 - shrink) * leagueAvg * (prior?.attack ?? 1);
+    defence = shrink * defence + (1 - shrink) * leagueAvg * (prior?.defence ?? 1);
 
     strength.set(team, {
       attack: clamp(attack / leagueAvg, 0.3, 3.2),
@@ -222,7 +266,7 @@ function softenProbabilities(rows, fractionOf) {
   return out;
 }
 
-export function computeOdds({ config, matches, iterations = DEFAULT_ITERATIONS, seed = DEFAULT_SEED } = {}) {
+export function computeOdds({ config, matches, history = null, iterations = DEFAULT_ITERATIONS, seed = DEFAULT_SEED } = {}) {
   const teams = teamsOf(config);
   const all = Array.isArray(matches) ? matches : [];
   const played = all.filter((match) => match?.isPlayed);
@@ -238,7 +282,7 @@ export function computeOdds({ config, matches, iterations = DEFAULT_ITERATIONS, 
   const leagueAvg = totalMatches > 0 && played.length > 0 ? totalGoals / played.length / 2 : 1.35;
 
   const baseStats = buildTeamForm(played, teams);
-  const baseStrength = buildStrength(baseStats, teams, leagueAvg);
+  const baseStrength = buildStrength(baseStats, teams, leagueAvg, buildHistoryStrength(history));
   const adv = homeAdvantage(played);
   const pools = buildPlayerPools(played, teams);
   const rng = createRng(seed);
@@ -280,12 +324,14 @@ export function computeOdds({ config, matches, iterations = DEFAULT_ITERATIONS, 
 
   const championCount = new Map();
   const top3Count = new Map();
+  const rankCount = new Map();
   const bootCount = new Map();
   const assistCount = new Map();
   const fmvpCount = new Map();
   for (const team of teams) {
     championCount.set(team, 0);
     top3Count.set(team, 0);
+    rankCount.set(team, new Array(teams.length).fill(0));
   }
 
   const runs = Number.isFinite(iterations) ? Math.max(1, Math.floor(iterations)) : DEFAULT_ITERATIONS;
@@ -372,9 +418,11 @@ export function computeOdds({ config, matches, iterations = DEFAULT_ITERATIONS, 
 
     const order = rankTeams(config, simMatches);
     championCount.set(order[0].team, (championCount.get(order[0].team) ?? 0) + 1);
-    for (const row of order.slice(0, 3)) {
-      top3Count.set(row.team, (top3Count.get(row.team) ?? 0) + 1);
-    }
+    order.forEach((row, index) => {
+      if (index < 3) top3Count.set(row.team, (top3Count.get(row.team) ?? 0) + 1);
+      const dist = rankCount.get(row.team);
+      if (dist && index < dist.length) dist[index] += 1;
+    });
 
     // 球员奖项：一季结束看谁的总数最高。
     let bestBoot = null;
@@ -451,6 +499,8 @@ export function computeOdds({ config, matches, iterations = DEFAULT_ITERATIONS, 
         top3Percent: toPercent(top3Prob),
         championOdd: toOdds(championProb, oddFloor),
         top3Odd: toOdds(top3Prob, oddFloor),
+        // 每队落在第 1..N 名的概率：最终排名概率矩阵的一行。
+        rankPercents: (rankCount.get(team) ?? []).map((count) => toPercent(count / runs)),
         points: basePoints.get(team) ?? 0,
         played: playedByTeam.get(team) ?? 0,
         remaining: remainingByTeam.get(team) ?? 0,

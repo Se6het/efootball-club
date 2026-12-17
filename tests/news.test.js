@@ -61,6 +61,10 @@ describe('computeNews guard rails', () => {
       expect(typeof entry.icon).toBe('string');
       expect(entry.title).not.toMatch(/undefined|NaN/);
       expect(entry.detail).not.toMatch(/undefined|NaN/);
+      // 每条看点都配一句媒体口吻的点评。
+      expect(typeof entry.take).toBe('string');
+      expect(entry.take.length).toBeGreaterThan(0);
+      expect(entry.take).not.toMatch(/undefined|NaN/);
       expect(Number.isFinite(entry.metric)).toBe(true);
       // 界面上要靠这两个字段挂队徽、排新旧。
       expect(Array.isArray(entry.teams)).toBe(true);

@@ -104,7 +104,7 @@ body .tile-standings {
 }
 
 body .tile-leaders {
-  grid-column: span 7;
+  grid-column: 1 / -1;
 }
 
 /* 每只格子上方一道主题色，像游戏里的功能磁贴 */
@@ -534,6 +534,71 @@ body .mini-unit {
   color: var(--px-muted);
 }
 
+/* --- 球员榜磁贴：射手 / 助攻 / MVP 三块小榜并排 --- */
+body .tile-leaders .tile-body {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 18px;
+  align-items: start;
+}
+
+body .leader-mini {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+body .leader-mini:nth-child(2),
+body .leader-mini:nth-child(3) {
+  padding-left: 18px;
+  border-left: 2px solid var(--px-line-soft);
+}
+
+body .leader-mini-head {
+  font-family: var(--px-font-cn);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--px-gold);
+  padding: 0 2px 6px;
+  margin-bottom: 2px;
+  border-bottom: 2px solid var(--px-line-soft);
+}
+
+body .leader-mini-empty {
+  padding: 10px 2px;
+  font-size: 12px;
+  color: var(--px-muted);
+}
+
+/* 三列窄榜里把名次方块收紧，并压掉旧的按行号排的奖牌色 */
+body .tile.tile-leaders .mini-row {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 7px;
+  padding: 5px 2px;
+}
+
+body .tile.tile-leaders .mini-row .mini-idx {
+  width: 20px;
+  height: 20px;
+  font-size: 8px;
+  background: #0b141a;
+  color: var(--px-muted);
+}
+
+body .tile.tile-leaders .mini-row .mini-idx.is-leader {
+  background: var(--px-gold);
+  color: var(--px-ink);
+  box-shadow: inset 0 -2px 0 var(--px-gold-deep);
+}
+
+body .tile.tile-leaders .mini-player {
+  font-size: 12px;
+}
+
+body .tile.tile-leaders .mini-team {
+  font-size: 10px;
+}
+
 /* --- 看板响应式 --- */
 @media (max-width: 1100px) {
   body .tile-next,
@@ -544,13 +609,30 @@ body .mini-unit {
   }
 
   body .tile-schedule,
-  body .tile-standings,
-  body .tile-leaders {
+  body .tile-standings {
     grid-column: span 6;
+  }
+
+  body .tile-leaders {
+    grid-column: 1 / -1;
   }
 
   body .tile-news .tile-body {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  body .tile-leaders .tile-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .leader-mini:nth-child(2),
+  body .leader-mini:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 2px solid var(--px-line-soft);
+    padding-top: 8px;
   }
 }
 

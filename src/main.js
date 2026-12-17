@@ -649,7 +649,9 @@ function renderLeague() {
   });
   const ownerByTeam = buildOwnerMap(state.config);
   const news = computeNews({ config: state.config, matches: state.matches, leaders });
-  const odds = computeOdds({ config: state.config, matches: state.matches });
+  // 用足球世界里的历史赛季给赔率一个跨赛季先验，赛季初也能开出合理的强弱。
+  const history = loadWorld().seasons;
+  const odds = computeOdds({ config: state.config, matches: state.matches, history });
   const playedCount = state.matches.filter((match) => match.isPlayed).length;
 
   clear(app);

@@ -260,6 +260,25 @@ body .news-view .news-card-detail {
   color: var(--news-ink-soft);
 }
 
+/* 媒体嘴替：像报纸的编者按，左侧一道等级色竖线 */
+body .news-view .news-card-take {
+  margin: 0;
+  padding: 5px 0 0 10px;
+  border-left: 3px solid var(--tier-color, var(--news-ink-soft));
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--news-ink-soft);
+}
+
+body .news-view .news-row-take {
+  margin-top: 3px;
+  padding: 2px 0 0 8px;
+  border-left: 2px solid var(--tier-color, var(--news-ink-soft));
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--news-ink-soft);
+}
+
 body .news-view .news-cat {
   flex: 0 0 auto;
   padding: 2px 7px 1px;
@@ -308,11 +327,12 @@ body .news-view .news-difficulty-fill {
 body .news-view .news-card.is-lead {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1.55fr) minmax(200px, 0.85fr);
-  grid-template-rows: auto auto auto auto;
+  grid-template-rows: auto auto auto auto auto;
   grid-template-areas:
     "top    art"
     "title  art"
     "detail art"
+    "take   art"
     "diff   art";
   align-items: start;
   gap: 10px 24px;
@@ -323,6 +343,7 @@ body .news-view .news-card.is-lead {
 body .news-view .news-card.is-lead .news-card-top { grid-area: top; }
 body .news-view .news-card.is-lead .news-card-title { grid-area: title; }
 body .news-view .news-card.is-lead .news-card-detail { grid-area: detail; align-self: start; }
+body .news-view .news-card.is-lead .news-card-take { grid-area: take; align-self: start; }
 body .news-view .news-card.is-lead .news-difficulty { grid-area: diff; align-self: end; }
 body .news-view .news-card.is-lead .news-lead-art { grid-area: art; align-self: start; }
 
@@ -532,6 +553,31 @@ body .news-view .news-more .panel-head h3::before {
 body .news-view .news-more .news-count {
   font-size: 11.5px;
   color: var(--news-ink-soft);
+}
+
+body .news-view .news-more-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body .news-view .news-more-toggle {
+  padding: 2px 9px;
+  border: 2px solid var(--news-ink);
+  background: transparent;
+  font-family: var(--px-font-cn);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--news-ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(18, 26, 32, 0.25);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+body .news-view .news-more-toggle:hover {
+  background: var(--news-ink);
+  color: var(--news-paper);
 }
 
 body .news-view .news-group {
@@ -880,6 +926,121 @@ body .news-view .player-team {
   color: var(--px-muted);
 }
 
+/* --- 最终排名概率矩阵：名次为列，概率用金色热力块铺底 --- */
+body .news-view .rank-matrix-block {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+body .news-view .rank-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body .news-view .rank-matrix-head .odds-subtitle {
+  flex: 1 1 auto;
+}
+
+body .news-view .rank-matrix-note {
+  font-family: var(--px-font-en);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--px-muted);
+  white-space: nowrap;
+}
+
+body .news-view .rank-matrix-wrap {
+  min-width: 0;
+  overflow-x: auto;
+  border: 2px solid var(--px-line);
+  background: #0b151b;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+body .news-view .rank-matrix {
+  min-width: 560px;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--px-font-cn);
+}
+
+body .news-view .rank-matrix th {
+  padding: 7px 8px;
+  background: #14222c;
+  border-bottom: 2px solid var(--px-gold-dark);
+  font-family: var(--px-font-en);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--px-gold);
+}
+
+body .news-view .rank-matrix th.rank-matrix-team {
+  font-family: var(--px-font-cn);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+
+body .news-view .rank-matrix th.rank-matrix-col {
+  width: 46px;
+}
+
+body .news-view .rank-matrix th.is-podium {
+  color: var(--px-cream);
+  background: #1c2f3a;
+  box-shadow: inset 0 -3px 0 var(--px-gold-deep);
+}
+
+body .news-view .rank-matrix td {
+  padding: 0;
+  border-bottom: 1px solid var(--px-line-soft);
+  vertical-align: middle;
+}
+
+body .news-view .rank-matrix td.rank-matrix-team {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+body .news-view .rank-matrix td.rank-matrix-team .team-name {
+  font-size: 12px;
+  gap: 6px;
+}
+
+body .news-view .rank-matrix td.rank-matrix-team .team-crest {
+  --s: 18px;
+}
+
+body .news-view .rank-matrix-cell {
+  text-align: center;
+  background: color-mix(in srgb, var(--primary) var(--heat, 0%), transparent);
+}
+
+body .news-view .rank-matrix-value {
+  display: block;
+  padding: 6px 4px;
+  font-family: var(--px-font-en);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--px-cream);
+  font-variant-numeric: tabular-nums;
+}
+
+body .news-view .rank-matrix-cell.is-empty {
+  font-family: var(--px-font-en);
+  font-size: 10px;
+  color: var(--px-muted);
+}
+
+body .news-view .rank-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 body .news-view .news-odds .empty-state {
   border-color: var(--px-gold-dark);
   background: rgba(242, 206, 118, 0.05);
@@ -928,6 +1089,7 @@ body .news-view .news-odds .empty-state-hint {
       "art"
       "title"
       "detail"
+      "take"
       "diff";
     gap: 10px;
     padding: 16px;

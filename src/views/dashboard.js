@@ -99,22 +99,34 @@ function standingsBody(rankedTeams) {
   ]));
 }
 
+// 单块小榜：标题 + 前五名，三个榜共用同一套行样式。
+function leaderBoard(title, list, unit, valueOf, emptyText) {
+  const top = (Array.isArray(list) ? list : []).slice(0, 5);
+  return el('span', { className: 'leader-mini' }, [
+    el('span', { className: 'leader-mini-head', text: title }),
+    ...(top.length
+      ? top.map((player, index) => el('span', { className: 'mini-row' }, [
+          el('span', { className: index === 0 ? 'mini-idx is-leader' : 'mini-idx', text: String(index + 1) }),
+          el('span', { className: 'mini-main' }, [
+            el('span', { className: 'mini-player', text: player.name }),
+            el('span', { className: 'mini-team', text: `· ${player.team}` }),
+          ]),
+          el('span', { className: 'mini-val' }, [
+            String(valueOf(player) ?? 0),
+            el('span', { className: 'mini-unit', text: ` ${unit}` }),
+          ]),
+        ]))
+      : [el('span', { className: 'leader-mini-empty', text: emptyText })]),
+  ]);
+}
+
+// 球员榜磁贴：射手、助攻、MVP 三块榜并排，各显示前 5，点进去再看完整榜。
 function leadersBody(leaders) {
-  const top = (leaders?.scorerList ?? []).slice(0, 5);
-  if (!top.length) {
-    return [el('span', { className: 'muted', text: '暂无进球记录' })];
-  }
-  return top.map((player, index) => el('span', { className: 'mini-row' }, [
-    el('span', { className: index === 0 ? 'mini-idx is-leader' : 'mini-idx', text: String(index + 1) }),
-    el('span', { className: 'mini-main' }, [
-      el('span', { className: 'mini-player', text: player.name }),
-      el('span', { className: 'mini-team', text: `· ${player.team}` }),
-    ]),
-    el('span', { className: 'mini-val' }, [
-      String(player.goals ?? 0),
-      el('span', { className: 'mini-unit', text: ' 球' }),
-    ]),
-  ]));
+  return [
+    leaderBoard('射手榜', leaders?.scorerList, '球', (player) => player.goals, '暂无进球记录'),
+    leaderBoard('助攻榜', leaders?.assistList, '助', (player) => player.assists, '暂无助攻记录'),
+    leaderBoard('MVP榜', leaders?.mvpList, '次', (player) => player.count, '暂无 MVP 记录'),
+  ];
 }
 
 // 新闻格子横跨整行、摆在最上面：里面塞几条头条摘要，一眼能扫到。

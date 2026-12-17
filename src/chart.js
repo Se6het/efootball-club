@@ -37,7 +37,8 @@ const DONUT_OTHER_COLOR = { classic: '#9aa4b8', pixel: '#91A3AF' };
 
 function donutTheme() {
   if (typeof document === 'undefined') return 'classic';
-  return document.documentElement?.dataset?.ui === 'pixel' ? 'pixel' : 'classic';
+  const ui = document.documentElement?.dataset?.ui;
+  return ui === 'pixel' || ui === 'pixel-light' ? 'pixel' : 'classic';
 }
 
 // 占比环形图：左侧圆环 + 右侧图例（label · 数值 · 百分比）。
