@@ -11,6 +11,7 @@
 import { computePlayerStats } from './leaders.js';
 import { rankTeams } from './standings.js';
 import { buildNewsStory } from './newsStory.js';
+import { collectRecordItems } from './newsRecords.js';
 
 export const TIER_ORDER = Object.freeze(['legend', 'epic', 'rare', 'common']);
 
@@ -29,6 +30,7 @@ export const NEWS_CATEGORIES = Object.freeze({
   h2h: '交锋',
   stat: '数据',
   quirk: '趣闻',
+  record: '纪录',
   report: '战报',
 });
 
@@ -38,6 +40,10 @@ const NEWS_WINDOW = 3;
 // 同一名球员最多贡献几条；同一支球队（分区）最多 8 条，总量不设上限。
 const MAX_PER_PLAYER = 2;
 const MAX_PER_TEAM = 8;
+// 「纪录」类每次最多露面 12 条，保证看点新鲜但不喧宾夺主。
+const MAX_RECORDS = 12;
+// 其中给「只输给谁 / 只赢过谁」的招牌纪录留 6 个位子，它们是最容易让人会心一笑的一类。
+const MAX_SIGNATURE_RECORDS = 6;
 
 function num(value) {
   const n = Number(value);
@@ -1383,22 +1389,31 @@ function rankItems(items) {
 
 // 每个「分区」最多留 limit 条：单队专属按球队算，交锋类（同时挂两队）合成一个「交锋」分区。
 // 联赛级（不挂任何球队）不设限，条数本来就少。
+// 纪录先让位：主线新闻先占名额，纪录只补剩下的空位，避免把球员和球队的要闻挤出首页。
+// 「只输给谁 / 只赢过谁」这类招牌纪录优先于其他纪录拿空位，它们是最有记忆点的一类。
 function capPerGroup(items, limit) {
   const counts = new Map();
-  const kept = [];
-  for (const entry of items) {
-    const owned = (entry.teams ?? []).filter(Boolean);
-    const key = owned.length === 0 ? null : owned.length === 1 ? owned[0] : '交锋';
-    if (!key) {
-      kept.push(entry);
-      continue;
+  const keep = new Set();
+  const pass = (match) => {
+    for (const entry of items) {
+      if (!match(entry)) continue;
+      const owned = (entry.teams ?? []).filter(Boolean);
+      if (owned.length === 0) {
+        keep.add(entry);
+        continue;
+      }
+      const key = owned.length === 1 ? owned[0] : '交锋';
+      const used = counts.get(key) ?? 0;
+      if (used >= limit) continue;
+      counts.set(key, used + 1);
+      keep.add(entry);
     }
-    const used = counts.get(key) ?? 0;
-    if (used >= limit) continue;
-    counts.set(key, used + 1);
-    kept.push(entry);
-  }
-  return kept;
+  };
+  const isRecord = (entry) => entry.category === 'record';
+  pass((entry) => !isRecord(entry));
+  pass((entry) => isRecord(entry) && entry.id.startsWith('record-only-'));
+  pass((entry) => isRecord(entry) && !entry.id.startsWith('record-only-'));
+  return items.filter((entry) => keep.has(entry));
 }
 
 // 主入口：返回按主次排好的看点列表（太久以前的旧闻会被丢掉）。
@@ -1413,12 +1428,31 @@ export function computeNews({ config, matches, leaders } = {}) {
     ...statItems(played),
     ...quirkItems(played, config ?? {}),
     ...reportItems(played),
+    ...collectRecordItems({ config: config ?? {}, played }).map((entry) => item(entry)),
   ];
 
   const latestRound = Math.max(...played.map(roundOf));
   const fresh = items.filter((entry) => latestRound - entry.round < NEWS_WINDOW);
 
-  return capPerGroup(rankItems(fresh), MAX_PER_TEAM);
+  // 纪录是调味料，不是主菜：按排名保留最好的若干条，避免几十条「换个角度」把战报挤出首页。
+  // 招牌纪录先占固定的位子，剩下的名额再按排名分给其他纪录。
+  const ranked = rankItems(fresh);
+  const signatureIds = new Set(
+    ranked
+      .filter((entry) => entry.category === 'record' && entry.id.startsWith('record-only-'))
+      .slice(0, MAX_SIGNATURE_RECORDS)
+      .map((entry) => entry.id)
+  );
+  let recordBudget = MAX_RECORDS - signatureIds.size;
+  const curated = ranked.filter((entry) => {
+    if (entry.category !== 'record') return true;
+    if (signatureIds.has(entry.id)) return true;
+    if (recordBudget <= 0) return false;
+    recordBudget -= 1;
+    return true;
+  });
+
+  return capPerGroup(curated, MAX_PER_TEAM);
 }
 
 // 头条 / 更多看点的切分：头条取前 headCount 条。

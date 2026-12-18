@@ -13,6 +13,7 @@ export default defineConfig({
         'src/store.js',
         'src/awards.js',
         'src/news.js',
+        'src/newsRecords.js',
         'src/newsStory.js',
         'src/odds.js',
         'src/preview.js',
