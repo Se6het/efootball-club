@@ -236,8 +236,29 @@ describe('view smoke tests', () => {
       upcoming: computeUpcomingFixtures(matches, '皇家马德里'),
     });
     const text = textOf(view);
-    expect(text).toContain('近期战绩');
+    expect(text).toContain('已赛战绩');
     expect(text).toContain('未来赛程');
+  });
+
+  it('moves every played match into the top form panel and expands beyond five', () => {
+    const played = Array.from({ length: 8 }, (_, index) =>
+      fixture(`p-${index + 1}`, index + 1, index + 1, '皇家马德里', '巴塞罗那', 2, 0, true)
+    );
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(played, '皇家马德里'), () => {}, {
+      season: computeTeamForm(played, '皇家马德里', 0),
+      upcoming: [],
+    });
+
+    const list = view.querySelector('.form-list');
+    const toggle = view.querySelector('.fixture-toggle');
+    expect(textOf(view)).toContain('已赛 8 场');
+    expect(list.classList.contains('is-collapsed')).toBe(true);
+    expect(list.querySelectorAll('.form-row').length).toBe(8);
+    expect(toggle).not.toBeNull();
+    expect(textOf(toggle)).toBe('展开全部');
+    toggle.click();
+    expect(list.classList.contains('is-expanded')).toBe(true);
+    expect(textOf(toggle)).toBe('收起');
   });
 
   it('groups recent form and fixtures into one vertical two-column strip', () => {
@@ -300,7 +321,7 @@ describe('view smoke tests', () => {
       upcoming: computeUpcomingFixtures(rest, '皇家马德里', 0),
     });
     const list = view.querySelector('.upcoming-list');
-    const toggle = view.querySelector('.upcoming-toggle');
+    const toggle = view.querySelector('.fixture-toggle');
     expect(textOf(view)).toContain('剩余 8 场');
     expect(list).not.toBeNull();
     expect(list.classList.contains('is-collapsed')).toBe(true);
@@ -315,7 +336,7 @@ describe('view smoke tests', () => {
     toggle.click();
     expect(list.classList.contains('is-collapsed')).toBe(true);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(textOf(toggle)).toBe('展开整个赛季');
+    expect(textOf(toggle)).toBe('展开全部');
   });
 
   it('hides the season expansion toggle when the preview covers all fixtures', () => {
@@ -326,7 +347,7 @@ describe('view smoke tests', () => {
       form: [],
       upcoming: computeUpcomingFixtures(rest, '皇家马德里', 0),
     });
-    expect(view.querySelector('.upcoming-toggle')).toBeNull();
+    expect(view.querySelector('.fixture-toggle')).toBeNull();
     expect(textOf(view)).toContain('剩余 5 场');
   });
 
@@ -707,7 +728,8 @@ describe('team detail season & discipline panels', () => {
     expect(text).not.toContain('[object ');
     expect(text).toContain('赛季胜负分布');
     expect(text).toContain('进阶数据');
-    expect(text).toContain('赛季全部比赛');
+    // 整季比赛已移到上方「已赛战绩」，折叠区不再重复列表。
+    expect(text).toContain('已赛战绩');
 
     // 100% 堆叠条 + 图例 + 逐场色块
     expect(view.querySelector('.outcome-bar')).not.toBeNull();

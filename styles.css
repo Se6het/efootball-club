@@ -2025,7 +2025,7 @@ tbody tr.row-medal-bronze {
   }
 }
 
-/* ---------- 球队详情：近期战绩 + 未来赛程 ---------- */
+/* ---------- 球队详情：已赛战绩 + 未来赛程 ---------- */
 
 .form-panel h3,
 .upcoming-panel h3 {
@@ -2105,10 +2105,6 @@ tbody tr.row-medal-bronze {
   font-variant-numeric: tabular-nums;
 }
 
-.upcoming-panel {
-  opacity: 0.94;
-}
-
 /* ---------- 宽版队内数据：横向铺开，三张榜单并排，少往下划 ---------- */
 
 .modal.modal-team {
@@ -2171,18 +2167,18 @@ tbody tr.row-medal-bronze {
   color: var(--muted);
 }
 
-.upcoming-title {
+.fixture-title {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.upcoming-remaining {
+.fixture-remaining {
   margin-left: auto;
 }
 
-.upcoming-toggle {
+.fixture-toggle {
   padding: 3px 11px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -2195,8 +2191,8 @@ tbody tr.row-medal-bronze {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.upcoming-toggle:hover,
-.upcoming-toggle:focus-visible {
+.fixture-toggle:hover,
+.fixture-toggle:focus-visible {
   border-color: var(--primary);
   background: var(--primary-weak);
   outline: none;
@@ -2219,6 +2215,10 @@ tbody tr.row-medal-bronze {
 .team-detail .form-row,
 .team-detail .upcoming-row {
   row-gap: 0;
+}
+
+.team-detail .form-list.is-collapsed > .form-row:nth-last-child(n+6) {
+  display: none;
 }
 
 .team-detail .upcoming-list.is-collapsed > .upcoming-row:nth-child(n+6) {

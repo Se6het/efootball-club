@@ -135,22 +135,58 @@ function seasonStats(season = []) {
   ));
 }
 
-function renderRecentForm(form = [], onMatchClick = null) {
-  if (form.length === 0) {
+const LIST_PREVIEW = 5;
+
+// 战绩 / 赛程共用的展开按钮：默认只露 5 条，展开后看整季。
+function listToggle(list) {
+  const toggle = el('button', {
+    className: 'fixture-toggle',
+    type: 'button',
+    'aria-expanded': 'false',
+    text: '展开全部',
+    onClick: () => {
+      const expanded = list.classList.toggle('is-expanded');
+      list.classList.toggle('is-collapsed', !expanded);
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggle.textContent = expanded ? '收起' : '展开全部';
+    },
+  });
+  return toggle;
+}
+
+// 已赛战绩：整季所有打完的比赛都放进来，默认预览最近 5 场，其余可展开。
+function renderRecentForm(played = [], onMatchClick = null) {
+  const total = played.length;
+  if (total === 0) {
     return el('div', { className: 'panel form-panel' }, [
-      el('h3', {}, [panelIcon('chart'), el('span', { text: '近期战绩' })]),
+      el('h3', { className: 'fixture-title' }, [
+        panelIcon('chart'),
+        el('span', { text: '已赛战绩' }),
+        el('span', { className: 'round-count fixture-remaining', text: '已赛 0 场' }),
+      ]),
       el('p', { className: 'muted', text: '该队还没有已完成的比赛' }),
     ]);
   }
 
+  const expandable = total > LIST_PREVIEW;
+  const list = expandable
+    ? el('ul', { className: 'form-list is-collapsed' }, formRows(played, onMatchClick))
+    : el('ul', { className: 'form-list' }, formRows(played, onMatchClick));
+  const toggle = expandable ? listToggle(list) : null;
+
   return el('div', { className: 'panel form-panel' }, [
-    el('h3', {}, [panelIcon('chart'), el('span', { text: `近期战绩（最近 ${form.length} 场）` })]),
-    formSummary(summarizeForm(form), '近期'),
-    el('ul', { className: 'form-list' }, formRows(form, onMatchClick)),
+    el('h3', { className: 'fixture-title' }, [
+      panelIcon('chart'),
+      el('span', { text: '已赛战绩' }),
+      el('span', { className: 'round-count fixture-remaining', text: `已赛 ${total} 场` }),
+      toggle,
+    ]),
+    formSummary(summarizeForm(played), '赛季'),
+    list,
   ]);
 }
 
-// 球队详情里的「整个赛季」折叠区：排名走势 + 赛季胜负可视化 + 进阶数据 + 全部比赛。
+// 球队详情里的「整个赛季」折叠区：排名走势 + 赛季胜负可视化 + 进阶数据。
 function renderSeasonPanel(season = [], progression = [], totalTeams = 0, onMatchClick = null) {
   const body = [
     el('h4', { text: '排名走势' }),
@@ -165,8 +201,6 @@ function renderSeasonPanel(season = [], progression = [], totalTeams = 0, onMatc
       outcomeStrip(season, onMatchClick),
       el('h4', { text: '进阶数据' }),
       seasonStats(season),
-      el('h4', { text: '赛季全部比赛' }),
-      el('ul', { className: 'form-list' }, formRows(season, onMatchClick)),
     );
   } else {
     body.push(el('p', { className: 'muted', text: '该队还没有已完成的比赛' }));
@@ -254,26 +288,13 @@ function renderUpcoming(upcoming = []) {
     ? el('ul', { className: 'upcoming-list is-collapsed' }, upcoming.map(upcomingRow))
     : el('ul', { className: 'upcoming-list' }, upcoming.map(upcomingRow));
 
-  const toggle = expandable
-    ? el('button', {
-        className: 'upcoming-toggle',
-        type: 'button',
-        'aria-expanded': 'false',
-        text: '展开整个赛季',
-        onClick: () => {
-          const expanded = list.classList.toggle('is-expanded');
-          list.classList.toggle('is-collapsed', !expanded);
-          toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-          toggle.textContent = expanded ? '收起' : '展开整个赛季';
-        },
-      })
-    : null;
+  const toggle = expandable ? listToggle(list) : null;
 
   return el('div', { className: 'panel upcoming-panel' }, [
-    el('h3', { className: 'upcoming-title' }, [
+    el('h3', { className: 'fixture-title' }, [
       panelIcon('calendar'),
       el('span', { text: '未来赛程' }),
-      el('span', { className: 'round-count upcoming-remaining', text: total ? `剩余 ${total} 场` : '赛程结束' }),
+      el('span', { className: 'round-count fixture-remaining', text: total ? `剩余 ${total} 场` : '赛程结束' }),
       toggle,
     ]),
     total
@@ -307,6 +328,9 @@ function profileStats(season = [], progression = []) {
 }
 
 export function renderTeamDetailView(team, leaders, onPlayerClick, options = {}) {
+  // 已赛战绩展示整季所有打完的比赛，season 缺省时退回仅有的 form 数据。
+  const played = (options.season ?? []).length > 0 ? options.season : options.form ?? [];
+
   return el('div', { className: 'team-detail' }, [
     el('div', { className: 'panel team-detail-head team-profile-card' }, [
       el('div', { className: 'team-profile-top' }, [
@@ -317,7 +341,7 @@ export function renderTeamDetailView(team, leaders, onPlayerClick, options = {})
       profileStats(options.season ?? [], options.progression ?? []),
     ]),
     el('div', { className: 'team-detail-fixtures' }, [
-      renderRecentForm(options.form ?? [], options.onMatchClick ?? null),
+      renderRecentForm(played, options.onMatchClick ?? null),
       renderUpcoming(options.upcoming ?? []),
     ]),
     el('div', { className: 'team-detail-boards' }, [

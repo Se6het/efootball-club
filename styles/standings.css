@@ -841,7 +841,7 @@ body .team-detail .upcoming-panel h3 {
   font-size: 17px;
 }
 
-body .team-detail .upcoming-toggle {
+body .team-detail .fixture-toggle {
   padding: 2px 9px;
   border: 2px solid var(--px-line-dark);
   border-radius: 0;
@@ -853,8 +853,8 @@ body .team-detail .upcoming-toggle {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
 }
 
-body .team-detail .upcoming-toggle:hover,
-body .team-detail .upcoming-toggle:focus-visible {
+body .team-detail .fixture-toggle:hover,
+body .team-detail .fixture-toggle:focus-visible {
   border-color: var(--px-gold-dark);
   background: #16232d;
   color: var(--px-gold);
