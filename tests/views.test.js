@@ -240,6 +240,45 @@ describe('view smoke tests', () => {
     expect(text).toContain('未来赛程');
   });
 
+  it('puts the three team boards in one row with four columns each', () => {
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(matches, '皇家马德里'), () => {}, {
+      form: computeTeamForm(matches, '皇家马德里'),
+      upcoming: computeUpcomingFixtures(matches, '皇家马德里'),
+    });
+
+    const boards = view.querySelector('.team-detail-boards');
+    expect(boards).not.toBeNull();
+    const panels = boards.querySelectorAll('.leaderboard-panel');
+    expect(panels.length).toBe(3);
+    // 三张榜 × 4 列：宽版弹窗里并排时不靠横向滚动。
+    expect(boards.querySelectorAll('th').length).toBe(12);
+    expect(textOf(boards)).toContain('进球');
+    expect(textOf(boards)).toContain('助攻');
+    expect(textOf(boards)).toContain('平均分');
+  });
+
+  it('shows the season snapshot beside the club name in the wide card', () => {
+    const progression = computeRankProgression(
+      { teamsA: ['皇家马德里'], teamsB: ['巴塞罗那'] },
+      matches,
+      '皇家马德里'
+    );
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(matches, '皇家马德里'), () => {}, {
+      form: computeTeamForm(matches, '皇家马德里'),
+      season: computeTeamForm(matches, '皇家马德里', 0),
+      progression,
+      totalTeams: 2,
+    });
+
+    const stats = view.querySelector('.team-profile-stats');
+    expect(stats).not.toBeNull();
+    expect(stats.querySelectorAll('.team-profile-stat').length).toBe(4);
+    expect(textOf(stats)).toContain('场次');
+    expect(textOf(stats)).toContain('积分');
+    expect(textOf(stats)).toContain('排名');
+    expect(textOf(stats)).toContain('进球');
+  });
+
   it('previews five fixtures and expands the whole remaining season', () => {
     const rest = Array.from({ length: 8 }, (_, index) =>
       fixture(`u-${index + 1}`, index + 1, index + 1, '皇家马德里', '巴塞罗那', 0, 0, false)

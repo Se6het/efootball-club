@@ -707,6 +707,28 @@ body .team-profile-stamp {
   white-space: nowrap;
 }
 
+/* 档案卡右侧的赛季速览 */
+body .team-profile-stat-value {
+  color: var(--px-gold);
+  font-family: var(--px-font-en);
+  font-size: 18px;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+body .team-profile-stat-label {
+  color: var(--px-muted);
+  font-family: var(--px-font-cn);
+}
+
+body .team-profile-stat {
+  border-left: 2px solid var(--px-line-dark);
+  padding: 4px 12px;
+}
+
+body .team-profile-stat:first-child {
+  border-left: 0;
+}
+
 /* 近期战绩面板 */
 body .form-panel {
   padding: 14px 16px;
@@ -837,6 +859,41 @@ body .team-detail .upcoming-toggle:focus-visible {
   background: #16232d;
   color: var(--px-gold);
   outline: none;
+}
+
+/* 三张队内榜单并排：像素表格收进窄栏，保持列距不横向滚动。 */
+body .team-detail-boards {
+  gap: 12px;
+}
+
+body .team-detail .leaderboard-panel {
+  padding-bottom: 8px;
+}
+
+body .team-detail .leaderboard-panel h2 {
+  gap: 6px;
+  padding: 9px 10px 7px;
+  font-size: 15px;
+}
+
+body .team-detail .leaderboard-tag {
+  display: none;
+}
+
+body .team-detail .leaderboard-table {
+  min-width: 0;
+}
+
+body .team-detail .leaderboard-table thead th {
+  padding: 6px 6px;
+}
+
+body .team-detail .leaderboard-table tbody td {
+  padding: 5px 6px;
+}
+
+body .team-detail .leaderboard-table .rank-num {
+  min-width: 22px;
 }
 
 /* 进阶数据磁贴：大号像素数字 */

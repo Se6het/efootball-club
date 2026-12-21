@@ -4,13 +4,12 @@ import { summarizeForm } from '../form.js';
 import { renderDonutChart, renderRankChart } from '../chart.js';
 import { pixelIcon } from '../pixel.js';
 
+// 宽版弹窗里三张榜单并排，各留 4 列就够看，过多的交叉数据会把表挤爆。
 const SCORER_COLUMNS = [
   { key: 'rank', label: '排名' },
   { key: 'name', label: '球员' },
   { key: 'goals', label: '进球', animate: true },
   { key: 'assists', label: '助攻', animate: true },
-  { key: 'mvpCount', label: 'MVP 场次', animate: true },
-  { key: 'averageScore', label: 'MVP 平均分', format: (value) => (Number.isFinite(value) ? value.toFixed(2) : '0.00') },
 ];
 
 const ASSIST_COLUMNS = [
@@ -18,17 +17,13 @@ const ASSIST_COLUMNS = [
   { key: 'name', label: '球员' },
   { key: 'assists', label: '助攻', animate: true },
   { key: 'goals', label: '进球', animate: true },
-  { key: 'mvpCount', label: 'MVP 场次', animate: true },
-  { key: 'averageScore', label: 'MVP 平均分', format: (value) => (Number.isFinite(value) ? value.toFixed(2) : '0.00') },
 ];
 
 const MVP_COLUMNS = [
   { key: 'rank', label: '排名' },
   { key: 'name', label: '球员' },
   { key: 'count', label: 'MVP 场次', animate: true },
-  { key: 'averageScore', label: 'MVP 平均分', format: (value) => (Number.isFinite(value) ? value.toFixed(2) : '0.00') },
-  { key: 'goals', label: '进球', animate: true },
-  { key: 'assists', label: '助攻', animate: true },
+  { key: 'averageScore', label: '平均分', format: (value) => (Number.isFinite(value) ? value.toFixed(2) : '0.00') },
 ];
 
 // 折叠区/面板标题的像素图标：固定 14px，金色描点。
@@ -287,6 +282,30 @@ function renderUpcoming(upcoming = []) {
   ]);
 }
 
+// 宽版档案卡右侧的赛季速览：场次 / 积分 / 排名 / 进球，一眼看清处境。
+function profileStats(season = [], progression = []) {
+  if (season.length === 0) {
+    return null;
+  }
+
+  const last = progression[progression.length - 1];
+  const points = last ? last.points : season.reduce((sum, item) => sum + (item.result === '胜' ? 3 : item.result === '平' ? 1 : 0), 0);
+  const goalsFor = season.reduce((sum, item) => sum + item.forGoals, 0);
+  const tiles = [
+    [String(season.length), '场次'],
+    [String(points), '积分'],
+    [last ? `第 ${last.rank}` : '—', '排名'],
+    [String(goalsFor), '进球'],
+  ];
+
+  return el('div', { className: 'team-profile-stats' }, tiles.map(([value, label]) =>
+    el('div', { className: 'team-profile-stat' }, [
+      el('span', { className: 'team-profile-stat-value px-en', text: value }),
+      el('span', { className: 'team-profile-stat-label', text: label }),
+    ])
+  ));
+}
+
 export function renderTeamDetailView(team, leaders, onPlayerClick, options = {}) {
   return el('div', { className: 'team-detail' }, [
     el('div', { className: 'panel team-detail-head team-profile-card' }, [
@@ -295,12 +314,15 @@ export function renderTeamDetailView(team, leaders, onPlayerClick, options = {})
         el('span', { className: 'px-label team-profile-stamp', text: 'CLUB FILE' }),
       ]),
       el('p', { className: 'muted', text: '队内球员表现 · 近期状态 · 未来赛程' }),
+      profileStats(options.season ?? [], options.progression ?? []),
     ]),
     renderRecentForm(options.form ?? [], options.onMatchClick ?? null),
     renderUpcoming(options.upcoming ?? []),
-    renderList('队内射手榜', leaders.scorerList, '该队暂无进球', SCORER_COLUMNS, '录入比分后这里会出现队内射手榜', onPlayerClick, { icon: 'boot', emptyIcon: 'boot', primary: 'goals', tag: 'CLUB' }),
-    renderList('队内助攻榜', leaders.assistList, '该队暂无助攻', ASSIST_COLUMNS, '录入助攻后这里会出现队内助攻榜', onPlayerClick, { icon: 'net', emptyIcon: 'net', primary: 'assists', tag: 'CLUB' }),
-    renderList('队内 MVP 榜', leaders.mvpList ?? [], '该队暂无 MVP', MVP_COLUMNS, '录入比赛 MVP 后这里会出现队内 MVP 榜', onPlayerClick, { icon: 'star', emptyIcon: 'star', primary: 'count', tag: 'CLUB' }),
+    el('div', { className: 'team-detail-boards' }, [
+      renderList('队内射手榜', leaders.scorerList, '该队暂无进球', SCORER_COLUMNS, '录入比分后这里会出现队内射手榜', onPlayerClick, { icon: 'boot', emptyIcon: 'boot', primary: 'goals', tag: 'CLUB' }),
+      renderList('队内助攻榜', leaders.assistList, '该队暂无助攻', ASSIST_COLUMNS, '录入助攻后这里会出现队内助攻榜', onPlayerClick, { icon: 'net', emptyIcon: 'net', primary: 'assists', tag: 'CLUB' }),
+      renderList('队内 MVP 榜', leaders.mvpList ?? [], '该队暂无 MVP', MVP_COLUMNS, '录入比赛 MVP 后这里会出现队内 MVP 榜', onPlayerClick, { icon: 'star', emptyIcon: 'star', primary: 'count', tag: 'CLUB' }),
+    ]),
     renderSharePanel(leaders),
     renderSeasonPanel(options.season ?? [], options.progression ?? [], options.totalTeams ?? 0, options.onMatchClick ?? null),
     renderDisciplinePanel(options.discipline ?? []),
