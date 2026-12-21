@@ -240,6 +240,18 @@ describe('view smoke tests', () => {
     expect(text).toContain('未来赛程');
   });
 
+  it('groups recent form and fixtures into one vertical two-column strip', () => {
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(matches, '皇家马德里'), () => {}, {
+      form: computeTeamForm(matches, '皇家马德里'),
+      upcoming: computeUpcomingFixtures(matches, '皇家马德里'),
+    });
+
+    const strip = view.querySelector('.team-detail-fixtures');
+    expect(strip).not.toBeNull();
+    expect(strip.querySelector('.form-panel')).not.toBeNull();
+    expect(strip.querySelector('.upcoming-panel')).not.toBeNull();
+  });
+
   it('puts the three team boards in one row with four columns each', () => {
     const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(matches, '皇家马德里'), () => {}, {
       form: computeTeamForm(matches, '皇家马德里'),

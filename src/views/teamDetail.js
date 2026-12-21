@@ -316,8 +316,10 @@ export function renderTeamDetailView(team, leaders, onPlayerClick, options = {})
       el('p', { className: 'muted', text: '队内球员表现 · 近期状态 · 未来赛程' }),
       profileStats(options.season ?? [], options.progression ?? []),
     ]),
-    renderRecentForm(options.form ?? [], options.onMatchClick ?? null),
-    renderUpcoming(options.upcoming ?? []),
+    el('div', { className: 'team-detail-fixtures' }, [
+      renderRecentForm(options.form ?? [], options.onMatchClick ?? null),
+      renderUpcoming(options.upcoming ?? []),
+    ]),
     el('div', { className: 'team-detail-boards' }, [
       renderList('队内射手榜', leaders.scorerList, '该队暂无进球', SCORER_COLUMNS, '录入比分后这里会出现队内射手榜', onPlayerClick, { icon: 'boot', emptyIcon: 'boot', primary: 'goals', tag: 'CLUB' }),
       renderList('队内助攻榜', leaders.assistList, '该队暂无助攻', ASSIST_COLUMNS, '录入助攻后这里会出现队内助攻榜', onPlayerClick, { icon: 'net', emptyIcon: 'net', primary: 'assists', tag: 'CLUB' }),

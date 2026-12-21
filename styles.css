@@ -2202,73 +2202,23 @@ tbody tr.row-medal-bronze {
   outline: none;
 }
 
-/* 每条战绩 / 赛程都是一张窄卡片，按宽度自动铺开，不再拉成通栏长条。 */
+/* 战绩与未来赛程：左右两栏、逐场竖排，宽屏不浪费，也不用横向读赛程。 */
+.team-detail-fixtures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
 .team-detail .form-list,
 .team-detail .upcoming-list {
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
 }
 
 .team-detail .form-row,
 .team-detail .upcoming-row {
-  display: grid;
-  align-items: center;
-  column-gap: 7px;
-  row-gap: 3px;
-  padding: 9px 11px;
-}
-
-.team-detail .form-row {
-  grid-template-columns: auto auto auto minmax(0, 1fr);
-}
-
-.team-detail .form-row .form-round {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-}
-
-.team-detail .form-row .form-pill {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.team-detail .form-row .venue-tag {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.team-detail .form-row .form-score {
-  grid-column: 4;
-  grid-row: 1;
-  justify-self: end;
-}
-
-.team-detail .form-row .form-opponent {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  min-width: 0;
-}
-
-.team-detail .upcoming-row {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.team-detail .upcoming-row .upcoming-round {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-}
-
-.team-detail .upcoming-row .venue-tag {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.team-detail .upcoming-row .upcoming-opponent {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  min-width: 0;
+  row-gap: 0;
 }
 
 .team-detail .upcoming-list.is-collapsed > .upcoming-row:nth-child(n+6) {
@@ -2330,6 +2280,10 @@ tbody tr.row-medal-bronze {
 }
 
 @media (max-width: 980px) {
+  .team-detail-fixtures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .team-detail-boards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2350,11 +2304,6 @@ tbody tr.row-medal-bronze {
     margin-top: 10px;
     border-top: 1px solid var(--border);
     padding-top: 8px;
-  }
-
-  .team-detail .form-list,
-  .team-detail .upcoming-list {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
 
   .team-detail-boards {
