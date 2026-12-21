@@ -244,9 +244,10 @@ function openEditor(match) {
 function openTeamDetail(team) {
   pushModal({
     ariaLabel: `${team} 队内数据`,
+    className: 'modal-team',
     content: () => renderTeamDetailView(team, computeTeamLeaders(state.matches, team), openPlayerDetail, {
       form: computeTeamForm(state.matches, team, 5),
-      upcoming: computeUpcomingFixtures(state.matches, team, 5),
+      upcoming: computeUpcomingFixtures(state.matches, team, 0),
       season: computeTeamForm(state.matches, team, 0),
       progression: computeRankProgression(state.config, state.matches, team),
       totalTeams: state.config.teamsA.length + state.config.teamsB.length,

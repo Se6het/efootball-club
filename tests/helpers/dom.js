@@ -35,10 +35,36 @@ function createElement(tag) {
     _text: '',
     listeners: {},
     classList: {
-      add() {},
-      remove() {},
-      contains() {
-        return false;
+      _names() {
+        return String(node.className ?? '').split(/\s+/).filter(Boolean);
+      },
+      _write(names) {
+        node.className = names.join(' ');
+      },
+      add(...names) {
+        const list = this._names();
+        for (const name of names) {
+          if (!list.includes(name)) list.push(name);
+        }
+        this._write(list);
+      },
+      remove(...names) {
+        const list = this._names();
+        for (const name of names) {
+          const index = list.indexOf(name);
+          if (index >= 0) list.splice(index, 1);
+        }
+        this._write(list);
+      },
+      contains(name) {
+        return this._names().includes(name);
+      },
+      toggle(name, force) {
+        const has = this.contains(name);
+        const should = force === undefined ? !has : Boolean(force);
+        if (should && !has) this.add(name);
+        if (!should && has) this.remove(name);
+        return should;
       },
     },
     setAttribute(key, value) {

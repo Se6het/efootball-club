@@ -242,17 +242,47 @@ function renderDisciplinePanel(discipline = []) {
   ]);
 }
 
+const UPCOMING_PREVIEW = 5;
+
+function upcomingRow(item) {
+  return el('li', { className: 'upcoming-row', title: `第 ${item.round} 轮 ${item.isHome ? '主场' : '客场'} 对 ${item.opponent}` }, [
+    el('span', { className: 'upcoming-round', text: `第 ${item.round} 轮` }),
+    el('span', { className: 'venue-tag', text: item.isHome ? '主' : '客' }),
+    el('span', { className: 'upcoming-opponent' }, [teamCell(item.opponent)]),
+  ]);
+}
+
 function renderUpcoming(upcoming = []) {
+  const total = upcoming.length;
+  const expandable = total > UPCOMING_PREVIEW;
+  const list = expandable
+    ? el('ul', { className: 'upcoming-list is-collapsed' }, upcoming.map(upcomingRow))
+    : el('ul', { className: 'upcoming-list' }, upcoming.map(upcomingRow));
+
+  const toggle = expandable
+    ? el('button', {
+        className: 'upcoming-toggle',
+        type: 'button',
+        'aria-expanded': 'false',
+        text: '展开整个赛季',
+        onClick: () => {
+          const expanded = list.classList.toggle('is-expanded');
+          list.classList.toggle('is-collapsed', !expanded);
+          toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          toggle.textContent = expanded ? '收起' : '展开整个赛季';
+        },
+      })
+    : null;
+
   return el('div', { className: 'panel upcoming-panel' }, [
-    el('h3', {}, [panelIcon('calendar'), el('span', { text: '未来赛程' })]),
-    upcoming.length
-      ? el('ul', { className: 'upcoming-list' }, upcoming.map((item) =>
-          el('li', { className: 'upcoming-row' }, [
-            el('span', { className: 'upcoming-round', text: `第 ${item.round} 轮` }),
-            el('span', { className: 'venue-tag', text: item.isHome ? '主' : '客' }),
-            el('span', { className: 'upcoming-opponent' }, [teamCell(item.opponent)]),
-          ])
-        ))
+    el('h3', { className: 'upcoming-title' }, [
+      panelIcon('calendar'),
+      el('span', { text: '未来赛程' }),
+      el('span', { className: 'round-count upcoming-remaining', text: total ? `剩余 ${total} 场` : '赛程结束' }),
+      toggle,
+    ]),
+    total
+      ? list
       : el('p', { className: 'muted', text: '该队本赛季剩余赛程已全部结束' }),
   ]);
 }

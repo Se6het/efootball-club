@@ -240,6 +240,45 @@ describe('view smoke tests', () => {
     expect(text).toContain('未来赛程');
   });
 
+  it('previews five fixtures and expands the whole remaining season', () => {
+    const rest = Array.from({ length: 8 }, (_, index) =>
+      fixture(`u-${index + 1}`, index + 1, index + 1, '皇家马德里', '巴塞罗那', 0, 0, false)
+    );
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(rest, '皇家马德里'), () => {}, {
+      form: [],
+      upcoming: computeUpcomingFixtures(rest, '皇家马德里', 0),
+    });
+    const list = view.querySelector('.upcoming-list');
+    const toggle = view.querySelector('.upcoming-toggle');
+    expect(textOf(view)).toContain('剩余 8 场');
+    expect(list).not.toBeNull();
+    expect(list.classList.contains('is-collapsed')).toBe(true);
+    expect(list.querySelectorAll('.upcoming-row').length).toBe(8);
+    expect(toggle).not.toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    toggle.click();
+    expect(list.classList.contains('is-expanded')).toBe(true);
+    expect(list.classList.contains('is-collapsed')).toBe(false);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(textOf(toggle)).toBe('收起');
+    toggle.click();
+    expect(list.classList.contains('is-collapsed')).toBe(true);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(textOf(toggle)).toBe('展开整个赛季');
+  });
+
+  it('hides the season expansion toggle when the preview covers all fixtures', () => {
+    const rest = Array.from({ length: 5 }, (_, index) =>
+      fixture(`u-${index + 1}`, index + 1, index + 1, '皇家马德里', '巴塞罗那', 0, 0, false)
+    );
+    const view = renderTeamDetailView('皇家马德里', computeTeamLeaders(rest, '皇家马德里'), () => {}, {
+      form: [],
+      upcoming: computeUpcomingFixtures(rest, '皇家马德里', 0),
+    });
+    expect(view.querySelector('.upcoming-toggle')).toBeNull();
+    expect(textOf(view)).toContain('剩余 5 场');
+  });
+
   it('renders the player detail with every played match', () => {
     const detail = computePlayerDetail(matches, '张三', '皇家马德里');
     const text = textOf(renderPlayerDetailView(detail));

@@ -785,7 +785,7 @@ body .team-detail .form-row.is-clickable:hover {
 
 body .team-detail .form-list,
 body .team-detail .upcoming-list {
-  gap: 5px;
+  gap: 6px 10px;
 }
 
 body .team-detail .form-score {
@@ -817,6 +817,26 @@ body .team-detail .upcoming-panel h3 {
   border-bottom: 2px solid var(--px-line-dark);
   color: var(--px-cream);
   font-size: 17px;
+}
+
+body .team-detail .upcoming-toggle {
+  padding: 2px 9px;
+  border: 2px solid var(--px-line-dark);
+  border-radius: 0;
+  background: #0b141a;
+  color: var(--px-gold);
+  font-family: var(--px-font-cn);
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+body .team-detail .upcoming-toggle:hover,
+body .team-detail .upcoming-toggle:focus-visible {
+  border-color: var(--px-gold-dark);
+  background: #16232d;
+  color: var(--px-gold);
+  outline: none;
 }
 
 /* 进阶数据磁贴：大号像素数字 */

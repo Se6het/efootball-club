@@ -2109,6 +2109,102 @@ tbody tr.row-medal-bronze {
   opacity: 0.94;
 }
 
+/* ---------- 宽版队内数据：赛程与战绩铺成格子，一眼看更多 ---------- */
+
+.modal.modal-team {
+  width: min(1120px, 100%);
+}
+
+.team-detail {
+  padding: 18px 20px;
+}
+
+.upcoming-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.upcoming-remaining {
+  margin-left: auto;
+}
+
+.upcoming-toggle {
+  padding: 3px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.upcoming-toggle:hover,
+.upcoming-toggle:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-weak);
+  outline: none;
+}
+
+.team-detail .form-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+/* 单数场次时最后一条铺满整行，不留半格空位。 */
+.team-detail .form-list > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.team-detail .upcoming-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.team-detail .upcoming-list.is-collapsed > .upcoming-row:nth-child(n+6) {
+  display: none;
+}
+
+.team-detail .upcoming-list.is-expanded {
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+}
+
+.team-detail .upcoming-list:not(.is-expanded) > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.team-detail .upcoming-opponent .team-name {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.team-detail .upcoming-opponent .team-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .team-detail {
+    padding: 16px;
+  }
+
+  .team-detail .form-list,
+  .team-detail .upcoming-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-detail .form-list > :last-child:nth-child(odd),
+  .team-detail .upcoming-list:not(.is-expanded) > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
 /* ---------- 球员明细 ---------- */
 
 .venue-tag {
