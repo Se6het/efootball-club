@@ -1,0 +1,6737 @@
+/* =========================================================================
+   Theme: newspaper — Football Gazette / 复古足球报刊
+   Scoped entirely to <html data-ui="newspaper">. Built on the classic
+   layout base (styles.css) with its own typography, rules, borders and
+   newspaper furniture; never inherits the pixel theme's stylesheets.
+   ========================================================================= */
+
+html[data-ui="newspaper"] .app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+html[data-ui="newspaper"] .app-shell > *,
+html[data-ui="newspaper"] .detail-view,
+html[data-ui="newspaper"] .detail-view > .panel,
+html[data-ui="newspaper"] .news-view,
+html[data-ui="newspaper"] .news-hero,
+html[data-ui="newspaper"] .news-headlines,
+html[data-ui="newspaper"] .news-headlines > * {
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .detail-view {
+  display: block;
+}
+
+html[data-ui="newspaper"] .news-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-ui="newspaper"] .page-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .page-topbar-spacer {
+  flex: 1;
+}
+
+html[data-ui="newspaper"] .ui-theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .ui-theme-option {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .ui-theme-option:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .ui-theme-option.is-active {
+  background: var(--panel);
+  color: var(--primary);
+  font-weight: 700;
+  cursor: default;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .ui-theme-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* --- 顶栏 / 菜单：回到原版的浅色卡片语言 --- */
+html[data-ui="newspaper"] .game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .game-hud::before {
+  display: none;
+}
+
+html[data-ui="newspaper"] .hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+html[data-ui="newspaper"] .hud-emblem {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), #5b86f0);
+  box-shadow: var(--shadow-sm);
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .hud-emblem .px-icon {
+  width: 28px;
+  height: 28px;
+}
+
+html[data-ui="newspaper"] .hud-wordmark {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .hud-title {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--text);
+  text-shadow: none;
+  white-space: normal;
+}
+
+html[data-ui="newspaper"] .hud-sub {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: normal;
+}
+
+html[data-ui="newspaper"] .hud-status {
+  display: none;
+}
+
+html[data-ui="newspaper"] .hud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+html[data-ui="newspaper"] .hud-actions .button {
+  padding: 8px 12px;
+}
+
+html[data-ui="newspaper"] .game-nav {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 8px;
+  padding: 12px 0 0;
+  margin-top: 2px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+}
+
+html[data-ui="newspaper"] .game-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-alt);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .game-nav-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  background: var(--primary-weak);
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .game-nav-item.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .game-nav-item.is-active .px-icon {
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+html[data-ui="newspaper"] .game-nav-item.is-active::after {
+  display: none;
+}
+
+html[data-ui="newspaper"] .hud-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .progress-kicker {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+html[data-ui="newspaper"] .progress-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  clip-path: none;
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .progress-track {
+  border: 0;
+  box-shadow: none;
+  background: var(--panel-alt);
+}
+
+html[data-ui="newspaper"] .progress-track::after {
+  display: none;
+}
+
+html[data-ui="newspaper"] .progress-fill {
+  background: linear-gradient(90deg, var(--primary), #5b86f0);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .progress-fill.done {
+  background: linear-gradient(90deg, #f2c14e, #d99a1b);
+}
+
+html[data-ui="newspaper"] .progress-badge,
+html[data-ui="newspaper"] .progress-badge.finished {
+  border: 0;
+  border-radius: 999px;
+  background: var(--success);
+  color: #fff;
+  box-shadow: none;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .progress-badge.finished {
+  background: linear-gradient(90deg, #f2c14e, #d99a1b);
+}
+
+html[data-ui="newspaper"] .world-strip,
+html[data-ui="newspaper"] .world-hero {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  clip-path: none;
+}
+
+/* --- 设置页：去掉像素主题专属的大厅装饰，回到左右两块表单 --- */
+html[data-ui="newspaper"] .setup-shell {
+  display: grid;
+  gap: 18px;
+}
+
+html[data-ui="newspaper"] .setup-hero,
+html[data-ui="newspaper"] .setup-summary,
+html[data-ui="newspaper"] .setup-help-foot,
+html[data-ui="newspaper"] .start-button-sub,
+html[data-ui="newspaper"] .coach-slot-head,
+html[data-ui="newspaper"] .roster-badge,
+html[data-ui="newspaper"] .roster-icon,
+html[data-ui="newspaper"] .roster-count,
+html[data-ui="newspaper"] .tip-icon,
+html[data-ui="newspaper"] .px-label {
+  display: none;
+}
+
+html[data-ui="newspaper"] .setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .coach-slot {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  padding: 10px;
+}
+
+html[data-ui="newspaper"] .roster-head {
+  display: block;
+  padding: 0;
+  margin: 0 0 10px;
+  background: none;
+  border: 0;
+}
+
+html[data-ui="newspaper"] .roster-head h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .roster-panel {
+  background: var(--panel);
+  padding: 16px;
+}
+
+html[data-ui="newspaper"] .roster-field {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+html[data-ui="newspaper"] .setup-help {
+  position: static;
+}
+
+html[data-ui="newspaper"] .setup-tip {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  padding: 10px 12px;
+}
+
+html[data-ui="newspaper"] .start-button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .start-button-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+html[data-ui="newspaper"] .start-button-main .px-icon {
+  display: none;
+}
+
+/* --- 总览：只保留原有卡片，不显示像素快报/对战舞台的附加装饰 --- */
+html[data-ui="newspaper"] .wire-masthead,
+html[data-ui="newspaper"] .next-kickoff,
+html[data-ui="newspaper"] .next-venue-line,
+html[data-ui="newspaper"] .tile-next .next-cta {
+  display: none;
+}
+
+/* 下一场详情页的「录入比分」是功能按钮，常规模式下必须保留 */
+html[data-ui="newspaper"] .next-panel .next-cta,
+html[data-ui="newspaper"] .next-toolbar .next-cta {
+  display: inline-flex;
+  align-items: center;
+}
+
+html[data-ui="newspaper"] .tile-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .tile-next .tile-body {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+}
+
+html[data-ui="newspaper"] .mini-versus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .mini-vs {
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--muted);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  animation: none;
+  padding: 0;
+}
+
+html[data-ui="newspaper"] .tile .tile-body {
+  gap: 8px;
+}
+
+/* --- 赛程：轮次标题交给原版样式，隐藏重复的英文轮次与小标签 --- */
+html[data-ui="newspaper"] .round-index,
+html[data-ui="newspaper"] .round-next,
+html[data-ui="newspaper"] .match-section-tag,
+html[data-ui="newspaper"] .match-section-icon,
+html[data-ui="newspaper"] .preview-subhead-tag,
+html[data-ui="newspaper"] .next-team-tag,
+html[data-ui="newspaper"] .leaderboard-tag,
+html[data-ui="newspaper"] .standings-board-label,
+html[data-ui="newspaper"] .standings-board-meta {
+  display: none;
+}
+
+html[data-ui="newspaper"] .round-group {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .round-group > summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-alt);
+}
+
+html[data-ui="newspaper"] .round-group.is-next {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .round-group.is-next > summary {
+  background: var(--primary-weak);
+}
+
+html[data-ui="newspaper"] .round-title {
+  color: var(--text);
+  font-size: 18px;
+}
+
+html[data-ui="newspaper"] .schedule-action-icon,
+html[data-ui="newspaper"] .match-status .px-icon {
+  display: none;
+}
+
+html[data-ui="newspaper"] .schedule-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 下一场 / 战报 / 录入：保留原版浅色卡片、表格和输入控件 --- */
+html[data-ui="newspaper"] .next-panel,
+html[data-ui="newspaper"] .match-form-head,
+html[data-ui="newspaper"] .match-form-events {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .next-versus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+html[data-ui="newspaper"] .next-team-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .next-cta-icon,
+html[data-ui="newspaper"] .alert-suspension-icon,
+html[data-ui="newspaper"] .match-add-icon,
+html[data-ui="newspaper"] .match-delete-icon,
+html[data-ui="newspaper"] .match-save-icon,
+html[data-ui="newspaper"] .match-cancel-icon,
+html[data-ui="newspaper"] .report-mvp-icon,
+html[data-ui="newspaper"] .report-panel-icon,
+html[data-ui="newspaper"] .award-prize-icon,
+html[data-ui="newspaper"] .awards-hero-scorer-icon,
+html[data-ui="newspaper"] .season-champ-icon,
+html[data-ui="newspaper"] .season-tape-icon,
+html[data-ui="newspaper"] .award-expand-icon,
+html[data-ui="newspaper"] .award-rank-badge {
+  display: none;
+}
+
+html[data-ui="newspaper"] .match-form-versus {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-alt);
+}
+
+html[data-ui="newspaper"] .match-form-vs {
+  font-family: inherit;
+  color: var(--muted);
+}
+
+html[data-ui="newspaper"] .score-input,
+html[data-ui="newspaper"] .match-score-grid input {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+html[data-ui="newspaper"] .score-field > span {
+  color: var(--muted);
+}
+
+html[data-ui="newspaper"] .match-entry-row {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+}
+
+html[data-ui="newspaper"] .match-save-button,
+html[data-ui="newspaper"] .match-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 新闻：回到浅色的新闻卡片与赔率表，隐藏报刊头与像素插画 --- */
+html[data-ui="newspaper"] .news-masthead,
+html[data-ui="newspaper"] .news-lead-art,
+html[data-ui="newspaper"] .odds-terminal-label,
+html[data-ui="newspaper"] .odds-terminal-led {
+  display: none;
+}
+
+html[data-ui="newspaper"] .news-view {
+  gap: 18px;
+}
+
+html[data-ui="newspaper"] .news-hero {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .news-hero .news-card,
+html[data-ui="newspaper"] .news-hero .news-row {
+  background: var(--panel);
+}
+
+html[data-ui="newspaper"] .news-head-en {
+  display: none;
+}
+
+html[data-ui="newspaper"] .news-odds,
+html[data-ui="newspaper"] .odds-terminal-bar,
+html[data-ui="newspaper"] .odds-terminal-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ui="newspaper"] .odds-terminal-bar,
+html[data-ui="newspaper"] .odds-terminal-body {
+  display: block;
+  width: auto;
+}
+
+html[data-ui="newspaper"] .news-odds {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+/* --- 颁奖 / 档案：恢复浅色卡片与原有折叠结构 --- */
+html[data-ui="newspaper"] .awards-stage,
+html[data-ui="newspaper"] .archive-shell {
+  color: var(--text);
+}
+
+html[data-ui="newspaper"] .awards-hero {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui="newspaper"] .podium-card,
+html[data-ui="newspaper"] .award-card {
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .arc-log-mark-icon,
+html[data-ui="newspaper"] .px-icon {
+  opacity: 0.9;
+}
+
+/* --- 复用组件：像素主题的附加样式全部交还原版 --- */
+html[data-ui="newspaper"] .px-en {
+  font-family: inherit;
+}
+
+html[data-ui="newspaper"] .team-crest {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .team-crest-img {
+  image-rendering: auto;
+}
+
+html[data-ui="newspaper"] .modal,
+html[data-ui="newspaper"] .toast {
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .modal::before {
+  display: none;
+}
+
+html[data-ui="newspaper"] .modal-close {
+  border: 0;
+  border-radius: 8px;
+  background: var(--danger);
+}
+
+html[data-ui="newspaper"] .modal-close .px-icon {
+  display: none;
+}
+
+html[data-ui="newspaper"] .modal-close::before {
+  content: "✕";
+  color: #fff;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  html[data-ui="newspaper"] .setup-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  html[data-ui="newspaper"] .hud-progress-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-ui="newspaper"] .game-hud {
+    border-radius: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    min-width: 0;
+    width: 100%;
+  }
+
+  html[data-ui="newspaper"] .hud-brand {
+    flex: 1 1 auto;
+  }
+
+  html[data-ui="newspaper"] .hud-actions {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  html[data-ui="newspaper"] .game-nav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    flex-basis: auto;
+    height: auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  html[data-ui="newspaper"] .game-nav-item {
+    flex: 0 0 auto;
+  }
+}
+
+/* 常规模式不混用像素图标：隐藏像素图标与像素徽标，只留文字与原版控件。 */
+html[data-ui="newspaper"] .px-icon,
+html[data-ui="newspaper"] .hud-emblem,
+html[data-ui="newspaper"] .tile-icon,
+html[data-ui="newspaper"] .panel-icon,
+html[data-ui="newspaper"] .empty-state-icon,
+html[data-ui="newspaper"] .setup-tag,
+html[data-ui="newspaper"] .coach-portrait,
+html[data-ui="newspaper"] .match-section-icon,
+html[data-ui="newspaper"] .next-team-tag,
+html[data-ui="newspaper"] .match-status .px-icon,
+html[data-ui="newspaper"] .news-icon,
+html[data-ui="newspaper"] .news-row-icon,
+html[data-ui="newspaper"] .h2h-chip-icon,
+html[data-ui="newspaper"] .h2h-highlights-title .px-icon,
+html[data-ui="newspaper"] .preview-subhead-icon,
+html[data-ui="newspaper"] .preview-player-icon,
+html[data-ui="newspaper"] .preview-note-icon {
+  display: none;
+}
+
+
+/* 常规模式也用两列球员榜，姓名保持横向排布 */
+html[data-ui="newspaper"] .leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .leaderboard-table td:nth-child(2),
+html[data-ui="newspaper"] .leaderboard-table th:nth-child(2) {
+  min-width: 112px;
+}
+
+html[data-ui="newspaper"] .leaderboard-table .player-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 1800px) {
+  html[data-ui="newspaper"] .leaders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  html[data-ui="newspaper"] .leaders-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- 录入比分弹窗：中间比分区固定宽度，避免大号比分输入框把左右队名挤到队徽上 --- */
+html[data-ui="newspaper"] .match-form-center {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .match-score-grid {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 0;
+}
+
+html[data-ui="newspaper"] .match-score-grid input {
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .match-form-side .team-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ui="newspaper"] .match-form-side .team-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .match-form-side.is-away .team-name {
+  justify-content: flex-end;
+}
+
+@media (min-width: 641px) {
+  html[data-ui="newspaper"] .match-form-versus {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 260px) minmax(0, 1fr);
+  }
+}
+
+/* --- 球员榜：射手 / 助攻 / MVP 三块小榜，各显示前 5 --- */
+html[data-ui="newspaper"] .tile-leaders .tile-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .leader-mini {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 第三块榜独占下一行，三块并排时不至于把名字挤得太窄 */
+html[data-ui="newspaper"] .leader-mini:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+html[data-ui="newspaper"] .leader-mini-head {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tile-accent);
+  padding: 0 0 7px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-ui="newspaper"] .leader-mini-empty {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 小榜的行是按名次重新排的，沿用旧的按行号染色会错位，这里统一校正 */
+html[data-ui="newspaper"] .tile-leaders .mini-row .mini-idx {
+  color: var(--muted);
+  background: var(--panel-alt);
+}
+
+html[data-ui="newspaper"] .tile-leaders .mini-row .mini-idx.is-leader {
+  color: #6b4b00;
+  background: linear-gradient(135deg, #f7d774, #e0a92b);
+}
+
+@media (max-width: 640px) {
+  html[data-ui="newspaper"] .tile-leaders .tile-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  html[data-ui="newspaper"] .leader-mini:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+/* --- 赔率里的最终排名概率矩阵：常规模式恢复浅色表格与蓝色热力块 --- */
+html[data-ui="newspaper"] .rank-matrix-block {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+html[data-ui="newspaper"] .rank-matrix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html[data-ui="newspaper"] .rank-matrix-note {
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .rank-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+html[data-ui="newspaper"] .rank-matrix {
+  min-width: 560px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html[data-ui="newspaper"] .rank-matrix th {
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .rank-matrix th.rank-matrix-team {
+  text-align: left;
+}
+
+html[data-ui="newspaper"] .rank-matrix th.rank-matrix-col {
+  width: 44px;
+}
+
+html[data-ui="newspaper"] .rank-matrix th.is-podium {
+  color: var(--primary);
+  background: var(--primary-weak);
+}
+
+html[data-ui="newspaper"] .rank-matrix td {
+  padding: 0;
+  vertical-align: middle;
+}
+
+html[data-ui="newspaper"] .rank-matrix td.rank-matrix-team {
+  padding: 8px 10px;
+}
+
+html[data-ui="newspaper"] .rank-matrix td.rank-matrix-team .team-crest {
+  --s: 18px;
+}
+
+html[data-ui="newspaper"] .rank-matrix-cell {
+  text-align: center;
+  background: color-mix(in srgb, var(--primary) var(--heat, 0%), transparent);
+}
+
+html[data-ui="newspaper"] .rank-matrix-value {
+  display: block;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="newspaper"] .rank-matrix-cell.is-empty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+html[data-ui="newspaper"] .rank-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================================================
+   Newspaper theme — tokens, paper ground, typography
+   ========================================================================= */
+
+html[data-ui="newspaper"] {
+  color-scheme: light;
+
+  --np-bg: #f4ebd8;
+  --np-card: #fbf6ea;
+  --np-card-2: #efe3c8;
+  --np-ink: #1e1a16;
+  --np-muted: #5e5548;
+  --np-rule: #8b7e6a;
+  --np-rule-ink: #1e1a16;
+  --np-accent: #8b1e1e;
+  --np-accent-soft: #f0e0d3;
+  --np-win: #2f5d3a;
+  --np-draw: #8a6d3b;
+  --np-loss: #7a2e2e;
+  --np-bronze: #9c7a4a;
+  --np-gold: #b08a4a;
+  --np-soft: rgba(30, 26, 22, 0.08);
+  --np-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --np-serif-cn: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "Songti TC", serif;
+  --np-serif-en: Georgia, "Times New Roman", "Noto Serif", "Liberation Serif", serif;
+  --np-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+
+  /* Remap the original site variables so styles.css inherits the paper palette. */
+  --bg: var(--np-bg);
+  --bg-soft: var(--np-card-2);
+  --panel: var(--np-card);
+  --panel-alt: var(--np-bg);
+  --text: var(--np-ink);
+  --muted: var(--np-muted);
+  --border: var(--np-rule);
+  --primary: var(--np-accent);
+  --primary-weak: var(--np-accent-soft);
+  --accent-2: var(--np-win);
+  --danger: var(--np-loss);
+  --success: var(--np-win);
+  --warning: var(--np-draw);
+  --shadow-sm: 0 1px 0 rgba(30, 26, 22, 0.16);
+  --shadow: 0 2px 0 rgba(30, 26, 22, 0.18);
+}
+
+html[data-ui="newspaper"] body {
+  margin: 0;
+  color: var(--np-ink);
+  font-family: var(--np-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  background-color: var(--np-bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(30, 26, 22, 0.022) 0, rgba(30, 26, 22, 0.022) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(30, 26, 22, 0.016) 0, rgba(30, 26, 22, 0.016) 1px, transparent 1px, transparent 5px),
+    radial-gradient(1100px 480px at 50% -12%, rgba(255, 252, 240, 0.7), transparent 68%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: auto;
+  text-rendering: geometricPrecision;
+}
+
+html[data-ui="newspaper"] ::selection {
+  background: var(--np-accent);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] #app {
+  width: min(1480px, calc(100vw - 36px));
+  margin: 0 auto;
+  padding: 18px 0 52px;
+}
+
+html[data-ui="newspaper"] a {
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] button,
+html[data-ui="newspaper"] input,
+html[data-ui="newspaper"] select,
+html[data-ui="newspaper"] textarea {
+  font-family: inherit;
+}
+
+html[data-ui="newspaper"] .app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* no pixel glyphs / emoji decorations in the newspaper edition */
+html[data-ui="newspaper"] .px-icon,
+html[data-ui="newspaper"] .tile-icon,
+html[data-ui="newspaper"] .panel-icon,
+html[data-ui="newspaper"] .empty-state-icon,
+html[data-ui="newspaper"] .tile-icon,
+html[data-ui="newspaper"] .world-strip-emoji,
+html[data-ui="newspaper"] .news-icon,
+html[data-ui="newspaper"] .news-row-icon,
+html[data-ui="newspaper"] .news-masthead-icon,
+html[data-ui="newspaper"] .news-lead-art,
+html[data-ui="newspaper"] .h2h-chip-icon,
+html[data-ui="newspaper"] .h2h-highlights-title .px-icon,
+html[data-ui="newspaper"] .match-section-icon,
+html[data-ui="newspaper"] .match-panel-icon,
+html[data-ui="newspaper"] .next-team-tag,
+html[data-ui="newspaper"] .schedule-action-icon,
+html[data-ui="newspaper"] .match-status .px-icon,
+html[data-ui="newspaper"] .next-cta-icon,
+html[data-ui="newspaper"] .alert-suspension-icon,
+html[data-ui="newspaper"] .match-add-icon,
+html[data-ui="newspaper"] .match-delete-icon,
+html[data-ui="newspaper"] .match-save-icon,
+html[data-ui="newspaper"] .report-mvp-icon,
+html[data-ui="newspaper"] .report-panel-icon,
+html[data-ui="newspaper"] .award-prize-icon,
+html[data-ui="newspaper"] .awards-hero-scorer-icon,
+html[data-ui="newspaper"] .season-champ-icon,
+html[data-ui="newspaper"] .season-tape-icon,
+html[data-ui="newspaper"] .award-expand-icon,
+html[data-ui="newspaper"] .award-rank-badge,
+html[data-ui="newspaper"] .award-panel-icon,
+html[data-ui="newspaper"] .awards-hero-trophy,
+html[data-ui="newspaper"] .awards-hero-medal,
+html[data-ui="newspaper"] .award-podium-medal,
+html[data-ui="newspaper"] .runner-medal,
+html[data-ui="newspaper"] .leaderboard-icon,
+html[data-ui="newspaper"] .match-section-icon,
+html[data-ui="newspaper"] .coach-portrait,
+html[data-ui="newspaper"] .coach-badge-icon,
+html[data-ui="newspaper"] .honor-cup,
+html[data-ui="newspaper"] .honor-minor-icon,
+html[data-ui="newspaper"] .club-honor-icon,
+html[data-ui="newspaper"] .arc-rank-icon,
+html[data-ui="newspaper"] .arc-rank-medal-icon,
+html[data-ui="newspaper"] .arc-log-mark-icon,
+html[data-ui="newspaper"] .season-chip-icon,
+html[data-ui="newspaper"] .player-hero-jersey,
+html[data-ui="newspaper"] .fact-icon,
+html[data-ui="newspaper"] .world-hero-logo,
+html[data-ui="newspaper"] .setup-hero-emblem,
+html[data-ui="newspaper"] .tip-icon,
+html[data-ui="newspaper"] .roster-icon,
+html[data-ui="newspaper"] .roster-badge,
+html[data-ui="newspaper"] .roster-count,
+html[data-ui="newspaper"] .coach-slot-head,
+html[data-ui="newspaper"] .setup-tag,
+html[data-ui="newspaper"] .setup-hero-meta,
+html[data-ui="newspaper"] .next-kickoff,
+html[data-ui="newspaper"] .next-venue-line,
+html[data-ui="newspaper"] .tile-next .next-cta,
+html[data-ui="newspaper"] .setup-help-foot,
+html[data-ui="newspaper"] .start-button-sub,
+html[data-ui="newspaper"] .news-head-en,
+html[data-ui="newspaper"] .news-masthead-kicker,
+html[data-ui="newspaper"] .odds-terminal-label,
+html[data-ui="newspaper"] .odds-terminal-led,
+html[data-ui="newspaper"] .wire-masthead,
+html[data-ui="newspaper"] .next-kickoff,
+html[data-ui="newspaper"] .next-venue-line {
+  display: none;
+}
+
+/* keep functional labels visible; hide only decorative pixel labels */
+html[data-ui="newspaper"] .px-label {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--np-muted);
+}
+
+/* =========================================================================
+   Newspaper furniture & common components
+   ========================================================================= */
+
+html[data-ui="newspaper"] .panel,
+html[data-ui="newspaper"] .row-card,
+html[data-ui="newspaper"] .progress-card,
+html[data-ui="newspaper"] .world-strip,
+html[data-ui="newspaper"] .world-hero,
+html[data-ui="newspaper"] .modal,
+html[data-ui="newspaper"] .toast,
+html[data-ui="newspaper"] .team-profile-card,
+html[data-ui="newspaper"] .player-file-card {
+  background: var(--np-card);
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  filter: none;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .panel {
+  padding: 18px 20px;
+}
+
+html[data-ui="newspaper"] .panel h1,
+html[data-ui="newspaper"] .panel h2,
+html[data-ui="newspaper"] .panel h3,
+html[data-ui="newspaper"] .panel h4 {
+  font-family: var(--np-serif-cn);
+  color: var(--np-ink);
+  letter-spacing: 0.02em;
+}
+
+html[data-ui="newspaper"] .panel h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--np-ink);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .panel h3 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--np-rule);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .panel h4 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .muted {
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .error {
+  color: var(--np-loss);
+  border-left: 3px solid var(--np-loss);
+  padding-left: 8px;
+  font-size: 14px;
+}
+
+html[data-ui="newspaper"] .success { color: var(--np-win); }
+html[data-ui="newspaper"] .warning { color: var(--np-draw); }
+
+/* buttons */
+html[data-ui="newspaper"] .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  padding: 8px 14px;
+  background: var(--np-card);
+  color: var(--np-ink);
+  font-family: var(--np-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  clip-path: none;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+html[data-ui="newspaper"] .button:hover {
+  background: var(--np-card-2);
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .button:active {
+  transform: none;
+  background: var(--np-ink);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .button:focus-visible,
+html[data-ui="newspaper"] .back-button:focus-visible,
+html[data-ui="newspaper"] .ui-theme-option:focus-visible,
+html[data-ui="newspaper"] .paper-index-item:focus-visible,
+html[data-ui="newspaper"] .tile:focus-visible,
+html[data-ui="newspaper"] .sort-button:focus-visible,
+html[data-ui="newspaper"] .coach-pick:focus-visible,
+html[data-ui="newspaper"] .segment:focus-visible {
+  outline: 2px solid var(--np-accent);
+  outline-offset: 2px;
+}
+
+html[data-ui="newspaper"] .button.primary,
+html[data-ui="newspaper"] .start-button {
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-card);
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .button.primary:hover {
+  background: #6f1717;
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .button.ghost {
+  background: transparent;
+  border-color: var(--np-rule);
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .button.ghost:hover {
+  border-color: var(--np-accent);
+  color: var(--np-accent);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .button.danger {
+  border-color: var(--np-loss);
+  color: var(--np-loss);
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .button.danger:hover {
+  background: var(--np-loss);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .button:disabled,
+html[data-ui="newspaper"] .button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+html[data-ui="newspaper"] .button.small {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  padding: 7px 12px;
+  background: var(--np-card);
+  color: var(--np-ink);
+  font-family: var(--np-sans);
+  font-size: 13px;
+  box-shadow: none;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+html[data-ui="newspaper"] .back-button:hover {
+  background: var(--np-ink);
+  color: var(--np-card);
+  transform: none;
+  box-shadow: none;
+}
+
+/* forms */
+html[data-ui="newspaper"] .field,
+html[data-ui="newspaper"] .field-stack {
+  display: grid;
+  gap: 5px;
+}
+
+html[data-ui="newspaper"] .field > span,
+html[data-ui="newspaper"] .field label > span,
+html[data-ui="newspaper"] .field label,
+html[data-ui="newspaper"] .field-grid label,
+html[data-ui="newspaper"] label.field > span {
+  color: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+html[data-ui="newspaper"] input,
+html[data-ui="newspaper"] select,
+html[data-ui="newspaper"] textarea {
+  width: 100%;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  padding: 8px 10px;
+  background: var(--np-card);
+  color: var(--np-ink);
+  font-family: var(--np-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: none;
+  caret-color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] input:focus,
+html[data-ui="newspaper"] select:focus,
+html[data-ui="newspaper"] textarea:focus {
+  outline: 2px solid var(--np-accent);
+  outline-offset: 0;
+  border-color: var(--np-accent);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] input::placeholder,
+html[data-ui="newspaper"] textarea::placeholder {
+  color: #918574;
+}
+
+html[data-ui="newspaper"] input[type="number"] {
+  font-family: var(--np-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="newspaper"] select {
+  appearance: auto;
+  padding-right: 8px;
+}
+
+html[data-ui="newspaper"] .field-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html[data-ui="newspaper"] .grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* tables — statistical gazette */
+html[data-ui="newspaper"] .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--np-rule);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--np-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="newspaper"] th {
+  background: var(--np-card-2);
+  color: var(--np-ink);
+  border-top: 2px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-ink);
+  padding: 8px 10px;
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] td {
+  border-bottom: 1px solid rgba(139, 126, 106, 0.5);
+  padding: 7px 10px;
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+html[data-ui="newspaper"] tbody tr:nth-child(even) {
+  background: rgba(239, 227, 200, 0.28);
+}
+
+html[data-ui="newspaper"] tbody tr:hover {
+  background: rgba(239, 227, 200, 0.7);
+}
+
+html[data-ui="newspaper"] tbody tr[class*="row-bg-"] {
+  background-color: transparent;
+  background-image: none;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] tbody tr[class*="row-bg-"]:hover {
+  background-color: rgba(239, 227, 200, 0.7);
+  background-image: none;
+}
+
+html[data-ui="newspaper"] tbody tr[class*="row-bg-"] td {
+  color: var(--np-ink);
+  border-bottom-color: rgba(139, 126, 106, 0.5);
+}
+
+html[data-ui="newspaper"] .num-cell,
+html[data-ui="newspaper"] .points-chip,
+html[data-ui="newspaper"] .mini-val,
+html[data-ui="newspaper"] .report-score-num,
+html[data-ui="newspaper"] .match-no,
+html[data-ui="newspaper"] .px-en,
+html[data-ui="newspaper"] .arc-tile-value,
+html[data-ui="newspaper"] .stat-value,
+html[data-ui="newspaper"] .hero-stat .stat-value {
+  font-family: var(--np-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .points-chip {
+  display: inline-block;
+  min-width: 30px;
+  padding: 1px 5px;
+  border: 1px solid var(--np-rule);
+  background: var(--np-card);
+  color: var(--np-ink);
+  text-align: center;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .points-chip-leader {
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .rank-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  font-family: var(--np-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .rank-num-medal {
+  border: 1px solid currentColor;
+  color: var(--np-accent);
+  background: var(--np-card-2);
+}
+
+html[data-ui="newspaper"] .rank-top-1 { box-shadow: inset 3px 0 0 var(--np-accent); }
+html[data-ui="newspaper"] .rank-top-2 { box-shadow: inset 3px 0 0 var(--np-bronze); }
+html[data-ui="newspaper"] .rank-top-3 { box-shadow: inset 3px 0 0 var(--np-draw); }
+
+html[data-ui="newspaper"] .sortable-th { padding: 0; }
+html[data-ui="newspaper"] .sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .sortable-active { background: #e6d6bb; }
+html[data-ui="newspaper"] .sort-caret { color: var(--np-accent); font-size: 10px; }
+
+/* pills, tags & badges */
+html[data-ui="newspaper"] .badge,
+html[data-ui="newspaper"] .form-pill,
+html[data-ui="newspaper"] .result-pill,
+html[data-ui="newspaper"] .suspension-pill,
+html[data-ui="newspaper"] .owner-tag,
+html[data-ui="newspaper"] .venue-tag,
+html[data-ui="newspaper"] .season-badge,
+html[data-ui="newspaper"] .odds-status,
+html[data-ui="newspaper"] .discipline-badge,
+html[data-ui="newspaper"] .card-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  padding: 1px 6px;
+  background: var(--np-card);
+  color: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .form-pill,
+html[data-ui="newspaper"] .result-pill,
+html[data-ui="newspaper"] .outcome-cell {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .form-pill.win,
+html[data-ui="newspaper"] .result-pill.success,
+html[data-ui="newspaper"] .outcome-cell.win {
+  background: var(--np-win);
+  border-color: var(--np-win);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .form-pill.draw,
+html[data-ui="newspaper"] .outcome-cell.draw {
+  background: var(--np-draw);
+  border-color: var(--np-draw);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .form-pill.loss,
+html[data-ui="newspaper"] .result-pill.error,
+html[data-ui="newspaper"] .outcome-cell.loss {
+  background: var(--np-loss);
+  border-color: var(--np-loss);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .badge-warn {
+  border-color: var(--np-accent);
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .team-crest {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .team-crest-img {
+  image-rendering: auto;
+}
+
+html[data-ui="newspaper"] .team-crest-mark {
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: max(10px, calc(var(--s) * 0.4));
+}
+
+html[data-ui="newspaper"] .team-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .team-owner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-ui="newspaper"] .owner-tag {
+  color: var(--np-muted);
+  border-color: transparent;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 11px;
+}
+
+/* empty states, modal, toast */
+html[data-ui="newspaper"] .empty-state {
+  border: 1px dashed var(--np-rule);
+  background: rgba(251, 246, 234, 0.65);
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--np-muted);
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .empty-state-title {
+  font-family: var(--np-serif-cn);
+  font-size: 18px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .empty-state-hint {
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .modal-backdrop {
+  background: rgba(30, 26, 22, 0.62);
+  backdrop-filter: none;
+}
+
+html[data-ui="newspaper"] .modal {
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  background: var(--np-card);
+  box-shadow: 4px 4px 0 rgba(30, 26, 22, 0.35);
+  padding: 18px 20px;
+  color: var(--np-ink);
+  max-width: min(1100px, calc(100vw - 28px));
+}
+
+html[data-ui="newspaper"] .modal::before { display: none; }
+
+html[data-ui="newspaper"] .modal-close {
+  display: inline-grid;
+  place-items: center;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-ink);
+  box-shadow: none;
+  font-size: 16px;
+}
+
+html[data-ui="newspaper"] .modal-close::before {
+  content: "×";
+  font-family: var(--np-serif-en);
+  font-size: 22px;
+  line-height: 1;
+}
+
+html[data-ui="newspaper"] .modal-close .px-icon { display: none; }
+
+html[data-ui="newspaper"] .modal-close:hover {
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .toast {
+  border: 1px solid var(--np-ink);
+  border-left: 5px solid var(--np-win);
+  background: var(--np-card);
+  color: var(--np-ink);
+  box-shadow: 3px 3px 0 rgba(30, 26, 22, 0.3);
+  font-family: var(--np-sans);
+  font-size: 14px;
+}
+
+html[data-ui="newspaper"] .toast-error { border-left-color: var(--np-loss); }
+
+/* charts */
+html[data-ui="newspaper"] .rank-chart {
+  background: var(--np-card);
+  border: 1px solid var(--np-rule);
+  padding: 8px;
+}
+
+html[data-ui="newspaper"] .chart-line { stroke: var(--np-accent); stroke-width: 2; }
+html[data-ui="newspaper"] .chart-grid { stroke: var(--np-rule); stroke-dasharray: 3 3; opacity: 0.55; }
+html[data-ui="newspaper"] .chart-axis-label {
+  fill: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 10px;
+}
+html[data-ui="newspaper"] .chart-dot { fill: var(--np-win); stroke: var(--np-ink); stroke-width: 1; }
+html[data-ui="newspaper"] .chart-dot-leader { fill: var(--np-accent); }
+html[data-ui="newspaper"] .donut-total,
+html[data-ui="newspaper"] .donut-total-label {
+  fill: var(--np-ink);
+  font-family: var(--np-sans);
+  font-weight: 700;
+}
+html[data-ui="newspaper"] .chart-empty {
+  border: 1px dashed var(--np-rule);
+  padding: 16px;
+  text-align: center;
+  color: var(--np-muted);
+}
+
+/* =========================================================================
+   Masthead, section index and theme selector
+   ========================================================================= */
+
+html[data-ui="newspaper"] .paper-header {
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  border-bottom: 4px double var(--np-ink);
+  background: var(--np-bg);
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .paper-masthead {
+  padding: 10px 22px 0;
+}
+
+html[data-ui="newspaper"] .paper-masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 18px;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid var(--np-rule);
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .paper-masthead-issue {
+  font-family: var(--np-sans);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .paper-masthead-main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 12px;
+}
+
+html[data-ui="newspaper"] .paper-masthead-title {
+  grid-column: 2;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .paper-masthead-title h1 {
+  margin: 0;
+  font-family: var(--np-serif-en);
+  font-size: clamp(34px, 5.2vw, 66px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--np-ink);
+  text-shadow: none;
+}
+
+html[data-ui="newspaper"] .paper-masthead-cn {
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.52em;
+  margin-right: -0.52em;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .paper-masthead-meta {
+  grid-column: 3;
+  justify-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .paper-masthead-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+html[data-ui="newspaper"] .paper-masthead-count {
+  font-family: var(--np-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .paper-header .banner-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .paper-header .banner-toolbar .button {
+  padding: 4px 10px;
+  border-color: var(--np-rule);
+  background: transparent;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .paper-header .banner-toolbar .button:hover {
+  border-color: var(--np-accent);
+  color: var(--np-accent);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .paper-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-top: 1px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-ink);
+  padding: 0 8px;
+}
+
+html[data-ui="newspaper"] .paper-index-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-right: 1px solid var(--np-rule);
+  background: transparent;
+  color: var(--np-ink);
+  padding: 9px 16px;
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .paper-index-item:last-child { border-right: 0; }
+
+html[data-ui="newspaper"] .paper-index-item:hover {
+  color: var(--np-accent);
+  background: rgba(139, 30, 30, 0.05);
+}
+
+html[data-ui="newspaper"] .paper-index-item.is-active {
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .paper-index-item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  border-bottom: 2px solid var(--np-accent);
+}
+
+html[data-ui="newspaper"] .paper-index-archive {
+  margin-left: auto;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* theme selector — built on the shared .ui-theme-picker / .ui-theme-option markup */
+html[data-ui="newspaper"] .ui-theme-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  box-shadow: none;
+  max-width: 100%;
+}
+
+html[data-ui="newspaper"] .ui-theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-right: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-muted);
+  padding: 5px 9px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .ui-theme-option:last-child { border-right: 0; }
+
+html[data-ui="newspaper"] .ui-theme-option:hover {
+  color: var(--np-ink);
+  background: var(--np-card-2);
+}
+
+html[data-ui="newspaper"] .ui-theme-option.is-active {
+  background: var(--np-ink);
+  color: var(--np-card);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .ui-theme-option:focus-visible {
+  outline: 2px solid var(--np-accent);
+  outline-offset: -3px;
+}
+
+/* =========================================================================
+   Season strip & archive entry
+   ========================================================================= */
+
+html[data-ui="newspaper"] .progress-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 10px 16px;
+  border: 1px solid var(--np-rule);
+  background: var(--np-bg);
+  color: var(--np-ink);
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .progress-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+html[data-ui="newspaper"] .progress-kicker {
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .progress-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-left: auto;
+}
+
+html[data-ui="newspaper"] .progress-nums .done {
+  font-family: var(--np-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .progress-nums .total {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .progress-track {
+  flex: 1 1 180px;
+  height: 6px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+html[data-ui="newspaper"] .progress-track::after { display: none; }
+
+html[data-ui="newspaper"] .progress-fill {
+  height: 100%;
+  background: var(--np-accent);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .progress-fill.done { background: var(--np-win); }
+
+html[data-ui="newspaper"] .progress-badge,
+html[data-ui="newspaper"] .progress-badge.finished {
+  border: 1px solid var(--np-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-accent);
+  padding: 2px 8px;
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .world-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--np-rule);
+  border-left: 5px solid var(--np-accent);
+  background: var(--np-card);
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .world-strip-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .world-strip-main > div { min-width: 0; }
+
+html[data-ui="newspaper"] .world-strip-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border: 1px solid var(--np-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-accent);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .paper-stamp {
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+}
+
+html[data-ui="newspaper"] .world-strip-title {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .world-strip-sub {
+  margin: 0;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .world-strip-enter,
+html[data-ui="newspaper"] .world-hero-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-ink);
+  padding: 7px 13px;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+  clip-path: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .world-strip-enter:hover,
+html[data-ui="newspaper"] .world-hero-enter:hover {
+  background: var(--np-ink);
+  color: var(--np-card);
+}
+
+html[data-ui="newspaper"] .world-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--np-rule);
+  border-left: 5px solid var(--np-accent);
+  background: var(--np-card);
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .world-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .world-hero-text { min-width: 0; }
+
+html[data-ui="newspaper"] .world-hero h2 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 21px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .world-hero-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .world-hero-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: var(--np-accent);
+  color: var(--np-card);
+  font-family: var(--np-mono);
+  font-size: 11px;
+}
+
+/* =========================================================================
+   Setup — paper registration form
+   ========================================================================= */
+
+html[data-ui="newspaper"] .setup-shell {
+  display: grid;
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .setup-hero {
+  display: block;
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  border-bottom: 4px double var(--np-ink);
+  background: var(--np-bg);
+  padding: 16px 22px 18px;
+  box-shadow: none;
+  clip-path: none;
+  overflow: visible;
+}
+
+html[data-ui="newspaper"] .setup-hero::before,
+html[data-ui="newspaper"] .setup-hero::after { display: none; }
+
+html[data-ui="newspaper"] .setup-hero-main {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .setup-kicker {
+  display: inline-block;
+  justify-self: center;
+  margin: 0 0 2px;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .setup-hero h1 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--np-ink);
+  text-shadow: none;
+  letter-spacing: 0.04em;
+}
+
+html[data-ui="newspaper"] .setup-hero-sub {
+  margin: 4px 0 0;
+  font-family: var(--np-sans);
+  font-size: 14px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .setup-grid > .panel:first-child { padding: 20px; }
+
+html[data-ui="newspaper"] .coach-slot {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+  padding: 10px;
+}
+
+html[data-ui="newspaper"] .roster-panel {
+  padding: 14px 16px;
+  border-color: var(--np-rule);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .roster-head {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--np-ink);
+  background: none;
+}
+
+html[data-ui="newspaper"] .roster-head h3 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 20px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .roster-panel .team-list { display: grid; gap: 8px; }
+
+html[data-ui="newspaper"] .roster-field {
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+html[data-ui="newspaper"] .roster-field:focus-within { border-left-color: var(--np-accent); }
+
+html[data-ui="newspaper"] .prize-panel {
+  border-color: var(--np-rule);
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .award-input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .coach-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+html[data-ui="newspaper"] .coach-pick {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-muted);
+  padding: 2px 8px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .coach-pick:hover { border-color: var(--np-accent); color: var(--np-accent); }
+html[data-ui="newspaper"] .coach-pick.active { background: var(--np-accent); border-color: var(--np-accent); color: var(--np-card); }
+
+html[data-ui="newspaper"] .setup-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .setup-summary-kicker {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .setup-summary-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--np-muted);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .setup-summary-item strong {
+  font-family: var(--np-mono);
+  font-size: 15px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .setup-help { position: static; padding: 20px; }
+html[data-ui="newspaper"] .setup-help h2 { font-size: 22px; }
+
+html[data-ui="newspaper"] .setup-tips { display: grid; gap: 8px; margin: 14px 0; }
+
+html[data-ui="newspaper"] .setup-tip {
+  display: block;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: none;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+html[data-ui="newspaper"] .setup-tip strong {
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .start-button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--np-accent);
+  color: var(--np-card);
+  border-color: var(--np-accent);
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .start-button-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--np-card);
+  font-family: var(--np-sans);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .page-topbar-spacer { flex: 1; }
+
+/* =========================================================================
+   Front page — dashboard as the football weekly
+   ========================================================================= */
+
+html[data-ui="newspaper"] .dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-ink);
+  box-shadow: none;
+  transition: none;
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .tile:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--np-accent);
+  background: #fdfaf2;
+}
+
+html[data-ui="newspaper"] .tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tile-accent, var(--np-accent));
+}
+
+html[data-ui="newspaper"] .tile-news { --tile-accent: var(--np-accent); grid-column: 1 / -1; }
+html[data-ui="newspaper"] .tile-next,
+html[data-ui="newspaper"] .tile-awards { --tile-accent: var(--np-ink); grid-column: span 7; }
+html[data-ui="newspaper"] .tile-schedule { --tile-accent: var(--np-win); grid-column: span 5; }
+html[data-ui="newspaper"] .tile-standings { --tile-accent: var(--np-draw); grid-column: span 5; }
+html[data-ui="newspaper"] .tile-leaders { --tile-accent: var(--np-bronze); grid-column: span 7; }
+
+html[data-ui="newspaper"] .tile-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 16px 9px;
+  border-bottom: 1px solid var(--np-ink);
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .tile-title {
+  flex: 1;
+  font-family: var(--np-serif-cn);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .tile-lead .tile-title { font-size: 24px; }
+
+html[data-ui="newspaper"] .tile-more {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .tile:hover .tile-more {
+  color: var(--np-accent);
+  transform: none;
+}
+
+html[data-ui="newspaper"] .tile-body {
+  display: grid;
+  gap: 9px;
+  padding: 12px 16px 14px;
+}
+
+html[data-ui="newspaper"] .tile-body > .muted {
+  padding: 14px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* front-page wire masthead */
+html[data-ui="newspaper"] .wire-masthead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--np-ink);
+  margin-bottom: 2px;
+}
+
+html[data-ui="newspaper"] .wire-name {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--np-ink);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .wire-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--np-rule);
+}
+
+html[data-ui="newspaper"] .wire-edition {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .tile-news .tile-body {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0 22px;
+  align-content: start;
+}
+
+html[data-ui="newspaper"] .mini-news {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .mini-news.lead {
+  grid-column: 1;
+  grid-row: span 3;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--np-ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .mini-news.lead .mini-news-title {
+  flex-basis: 100%;
+  white-space: normal;
+  font-family: var(--np-serif-cn);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .mini-news:not(.lead) {
+  grid-column: 2;
+}
+
+html[data-ui="newspaper"] .mini-news-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .tile-news .tile-body > .mini-news:first-of-type ~ .mini-news:not(.lead) {
+  border-bottom: 1px dotted var(--np-rule);
+}
+
+html[data-ui="newspaper"] .mini-news-crests {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html[data-ui="newspaper"] .mini-news-crests .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .mini-news.lead .mini-news-crests .team-crest { --s: 30px; }
+
+/* next match / champion card */
+html[data-ui="newspaper"] .next-kickoff {
+  display: inline-block;
+  justify-self: start;
+  padding: 1px 7px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+html[data-ui="newspaper"] .mini-versus,
+html[data-ui="newspaper"] .next-versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .tile-team {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .tile-team .team-crest { --s: 52px; }
+
+html[data-ui="newspaper"] .tile-team-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--np-serif-cn);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--np-ink);
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .mini-vs {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-muted);
+  font-family: var(--np-serif-en);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: none;
+  animation: none;
+}
+
+html[data-ui="newspaper"] .next-venue-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--np-muted);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .next-venue {
+  display: inline-block;
+  border: 1px solid var(--np-rule);
+  padding: 0 5px;
+  color: var(--np-win);
+  font-size: 11px;
+}
+
+html[data-ui="newspaper"] .next-venue.is-away { color: var(--np-accent); }
+
+html[data-ui="newspaper"] .tile-next .next-cta {
+  display: inline-block;
+  justify-self: end;
+  color: var(--np-accent);
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-ui="newspaper"] .mini-meta {
+  text-align: center;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .award-champ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html[data-ui="newspaper"] .award-champ .team-crest { --s: 44px; }
+
+html[data-ui="newspaper"] .award-champ-name {
+  font-family: var(--np-serif-cn);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .award-champ-tag {
+  padding: 1px 7px;
+  border: 1px solid var(--np-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* schedule list inside the front page */
+html[data-ui="newspaper"] .mini-fix {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .mini-fix:last-child { border-bottom: 0; }
+
+html[data-ui="newspaper"] .mini-fix-round {
+  font-family: var(--np-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .mini-fix-vs {
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .mini-fix-side {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+html[data-ui="newspaper"] .mini-fix-side.away { justify-content: flex-end; }
+
+html[data-ui="newspaper"] .mini-fix .team-crest { --s: 22px; }
+
+html[data-ui="newspaper"] .mini-fix .team-name {
+  font-size: 12px;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* mini standings / scorers */
+html[data-ui="newspaper"] .mini-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .mini-row:last-child { border-bottom: 0; }
+
+html[data-ui="newspaper"] .mini-idx {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-muted);
+  font-family: var(--np-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .tile-body .mini-row:nth-child(1) .mini-idx {
+  background: transparent;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .mini-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+html[data-ui="newspaper"] .mini-main .team-crest { --s: 22px; }
+
+html[data-ui="newspaper"] .mini-player { font-weight: 600; white-space: nowrap; }
+html[data-ui="newspaper"] .mini-team { color: var(--np-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+html[data-ui="newspaper"] .mini-val {
+  flex: 0 0 auto;
+  font-family: var(--np-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .mini-unit {
+  margin-left: 2px;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  color: var(--np-muted);
+}
+
+/* back bar */
+html[data-ui="newspaper"] .detail-view {
+  display: grid;
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .detail-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1180px) {
+  html[data-ui="newspaper"] .tile-next,
+  html[data-ui="newspaper"] .tile-awards { grid-column: 1 / -1; }
+  html[data-ui="newspaper"] .tile-schedule,
+  html[data-ui="newspaper"] .tile-standings,
+  html[data-ui="newspaper"] .tile-leaders { grid-column: span 6; }
+}
+
+@media (max-width: 760px) {
+  html[data-ui="newspaper"] .dashboard { grid-template-columns: 1fr; }
+  html[data-ui="newspaper"] .tile-news,
+  html[data-ui="newspaper"] .tile-next,
+  html[data-ui="newspaper"] .tile-awards,
+  html[data-ui="newspaper"] .tile-schedule,
+  html[data-ui="newspaper"] .tile-standings,
+  html[data-ui="newspaper"] .tile-leaders { grid-column: 1 / -1; }
+  html[data-ui="newspaper"] .tile-news .tile-body { grid-template-columns: 1fr; gap: 0; }
+  html[data-ui="newspaper"] .mini-news.lead,
+  html[data-ui="newspaper"] .mini-news:not(.lead) { grid-column: 1; grid-row: auto; }
+  html[data-ui="newspaper"] .mini-news.lead .mini-news-title { font-size: 19px; }
+  html[data-ui="newspaper"] .tile-team .team-crest { --s: 42px; }
+  html[data-ui="newspaper"] .tile-team-name { font-size: 16px; }
+}
+
+/* =========================================================================
+   Schedule notice — fixtures as printed announcements
+   ========================================================================= */
+
+html[data-ui="newspaper"] .schedule-rounds {
+  display: grid;
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .round-group {
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+html[data-ui="newspaper"] .round-group > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-card-2);
+  color: var(--np-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .round-group > summary::-webkit-details-marker { display: none; }
+
+html[data-ui="newspaper"] .round-group > summary::before {
+  content: "▸";
+  color: var(--np-accent);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .round-group[open] > summary::before { content: "▾"; }
+
+html[data-ui="newspaper"] .round-index {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .round-title {
+  font-family: var(--np-serif-cn);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .round-count {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .round-next {
+  display: inline-block;
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+html[data-ui="newspaper"] .round-group.is-next {
+  border-color: var(--np-accent);
+  box-shadow: inset 3px 0 0 var(--np-accent);
+}
+
+html[data-ui="newspaper"] .round-group.is-next > summary { background: var(--np-accent-soft); }
+
+html[data-ui="newspaper"] .round-group > .table-wrap {
+  border: 0;
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .schedule-row { cursor: pointer; }
+html[data-ui="newspaper"] .schedule-row:hover { background: rgba(239, 227, 200, 0.6); }
+
+html[data-ui="newspaper"] .schedule-row td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(139, 126, 106, 0.45);
+}
+
+html[data-ui="newspaper"] .schedule-row:last-child td { border-bottom: 0; }
+
+html[data-ui="newspaper"] .match-no { color: var(--np-muted); font-size: 12px; }
+
+html[data-ui="newspaper"] .schedule-score {
+  font-family: var(--np-mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .schedule-status-cell { white-space: nowrap; }
+
+html[data-ui="newspaper"] .match-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--np-rule);
+  font-family: var(--np-sans);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-ui="newspaper"] .match-status.is-done { color: var(--np-win); border-color: var(--np-win); }
+html[data-ui="newspaper"] .match-status.is-pending { color: var(--np-muted); }
+
+html[data-ui="newspaper"] .schedule-action {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .schedule-action-icon { display: none; }
+
+/* =========================================================================
+   Next match — match dossier
+   ========================================================================= */
+
+html[data-ui="newspaper"] .next-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .next-panel > h2 {
+  text-align: center;
+  border-bottom: 3px double var(--np-ink);
+  font-size: 26px;
+  letter-spacing: 0.12em;
+}
+
+html[data-ui="newspaper"] .next-match-card {
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+  padding: 20px;
+}
+
+html[data-ui="newspaper"] .next-match-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .next-team-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .next-team-side .team-name {
+  font-family: var(--np-serif-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--np-ink);
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .next-team-side .team-crest { --s: 46px; }
+
+html[data-ui="newspaper"] .vs-sep {
+  font-family: var(--np-serif-en);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--np-muted);
+  padding: 0 6px;
+}
+
+html[data-ui="newspaper"] .next-match-meta {
+  text-align: center;
+  margin: 10px 0 4px;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .alert-suspension {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--np-loss);
+  border-left: 4px solid var(--np-loss);
+  background: #f6e7df;
+  color: var(--np-loss);
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .next-form-band {
+  margin: 14px 0 4px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .match-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .match-section-title {
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .match-section-tag { display: none; }
+
+html[data-ui="newspaper"] .versus-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .versus-form-side {
+  padding: 10px 12px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .versus-form-label {
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+html[data-ui="newspaper"] .form-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+html[data-ui="newspaper"] .h2h-panel {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .h2h-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .h2h-head h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .h2h-ordinal {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-muted);
+  font-size: 11px;
+}
+
+html[data-ui="newspaper"] .h2h-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .h2h-summary strong {
+  font-family: var(--np-mono);
+  font-size: 17px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .h2h-sum-goals { margin-left: auto; color: var(--np-muted); }
+html[data-ui="newspaper"] .h2h-sum-label { color: var(--np-muted); font-size: 12px; }
+
+html[data-ui="newspaper"] .h2h-meetings { display: grid; gap: 0; }
+
+html[data-ui="newspaper"] .h2h-meeting {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+  cursor: default;
+}
+
+html[data-ui="newspaper"] .h2h-meeting.is-clickable { cursor: pointer; }
+html[data-ui="newspaper"] .h2h-meeting.is-clickable:hover { background: rgba(239, 227, 200, 0.5); }
+
+html[data-ui="newspaper"] .h2h-round { color: var(--np-muted); font-family: var(--np-mono); font-size: 11px; }
+html[data-ui="newspaper"] .h2h-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-ui="newspaper"] .h2h-team.h2h-win { font-weight: 700; color: var(--np-ink); }
+html[data-ui="newspaper"] .h2h-score { font-family: var(--np-mono); font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; }
+
+html[data-ui="newspaper"] .h2h-highlights {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .h2h-highlights-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .h2h-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html[data-ui="newspaper"] .h2h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-ink);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+html[data-ui="newspaper"] .h2h-chip-crests { display: inline-flex; gap: 3px; }
+html[data-ui="newspaper"] .h2h-chip-crests .team-crest { --s: 18px; }
+
+html[data-ui="newspaper"] .next-toolbar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--np-rule);
+  justify-content: flex-end;
+}
+
+html[data-ui="newspaper"] .next-cta {
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
+/* =========================================================================
+   Score entry — paper match sheet
+   ========================================================================= */
+
+html[data-ui="newspaper"] .match-form {
+  background: var(--np-card);
+  padding: 20px 22px;
+}
+
+html[data-ui="newspaper"] .match-form-head {
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .match-form-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .match-form-kicker .px-label {
+  display: inline-block;
+  color: var(--np-accent);
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+html[data-ui="newspaper"] .match-form-versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .match-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .match-form-side .team-crest { --s: 38px; }
+html[data-ui="newspaper"] .match-form-side .team-name { gap: 8px; }
+
+html[data-ui="newspaper"] .match-form-venue {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+html[data-ui="newspaper"] .match-form-center {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+html[data-ui="newspaper"] .match-form-vs {
+  font-family: var(--np-serif-en);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--np-muted);
+  letter-spacing: 0.08em;
+}
+
+html[data-ui="newspaper"] .match-score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .score-field {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .score-field > span {
+  color: var(--np-muted);
+  font-size: 11px;
+}
+
+html[data-ui="newspaper"] .score-input,
+html[data-ui="newspaper"] .match-score-grid input {
+  width: 74px;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-ink);
+  font-family: var(--np-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  padding: 4px 6px;
+}
+
+html[data-ui="newspaper"] .score-input:focus {
+  outline: 2px solid var(--np-accent);
+  outline-offset: 0;
+}
+
+html[data-ui="newspaper"] .match-form-events {
+  margin-top: 16px;
+}
+
+html[data-ui="newspaper"] .match-form-events > .match-section-head {
+  margin-bottom: 12px;
+}
+
+html[data-ui="newspaper"] .match-mvp-panel {
+  margin-bottom: 14px;
+  background: var(--np-bg);
+  border-color: var(--np-rule);
+}
+
+html[data-ui="newspaper"] .match-mvp-panel h3,
+html[data-ui="newspaper"] .match-entry-panel h3 {
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  border-bottom: 1px solid var(--np-ink);
+  padding-bottom: 6px;
+}
+
+html[data-ui="newspaper"] .match-events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .match-entry-panel {
+  background: var(--np-bg);
+  border-color: var(--np-rule);
+}
+
+html[data-ui="newspaper"] .match-entry-panel.is-home { border-top: 3px solid var(--np-win); }
+html[data-ui="newspaper"] .match-entry-panel.is-away { border-top: 3px solid var(--np-accent); }
+
+html[data-ui="newspaper"] .match-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+html[data-ui="newspaper"] .match-entry-row,
+html[data-ui="newspaper"] .match-card-row {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  padding: 10px;
+}
+
+html[data-ui="newspaper"] .match-entry-row .field-grid,
+html[data-ui="newspaper"] .match-card-row .field-grid {
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .match-entry-row .button,
+html[data-ui="newspaper"] .match-card-row .button {
+  margin-top: 6px;
+}
+
+html[data-ui="newspaper"] .match-entry-panel h4 {
+  margin: 14px 0 6px;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .match-add-button {
+  width: 100%;
+  border-style: dashed;
+  background: transparent;
+  color: var(--np-muted);
+  margin-bottom: 6px;
+}
+
+html[data-ui="newspaper"] .match-add-button:hover {
+  border-style: solid;
+  border-color: var(--np-accent);
+  color: var(--np-accent);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .match-delete-button {
+  border-color: transparent;
+  color: var(--np-loss);
+  padding: 3px 6px;
+}
+
+html[data-ui="newspaper"] .match-delete-button:hover {
+  background: #f6e7df;
+  border-color: var(--np-loss);
+  color: var(--np-loss);
+}
+
+html[data-ui="newspaper"] .match-form-toolbar {
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .match-save-button { padding: 9px 18px; }
+html[data-ui="newspaper"] .match-cancel-button { padding: 9px 16px; }
+
+html[data-ui="newspaper"] .match-alert {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--np-loss);
+  border-left: 4px solid var(--np-loss);
+  background: #f6e7df;
+  color: var(--np-loss);
+}
+
+/* =========================================================================
+   Match report — published match report
+   ========================================================================= */
+
+html[data-ui="newspaper"] .match-report {
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .report-head-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .report-kicker {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .report-status {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .report-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 10px;
+}
+
+html[data-ui="newspaper"] .report-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .report-venue {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  border: 1px solid var(--np-rule);
+  color: var(--np-muted);
+  font-family: var(--np-serif-cn);
+  font-size: 11px;
+}
+
+html[data-ui="newspaper"] .report-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .report-team .team-crest { --s: 42px; }
+
+html[data-ui="newspaper"] .report-team-name {
+  font-family: var(--np-serif-cn);
+  font-size: 20px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-ui="newspaper"] .report-score {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--np-mono);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .report-score.is-pending {
+  font-family: var(--np-serif-en);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .report-score-sep { color: var(--np-rule); font-size: 30px; }
+
+html[data-ui="newspaper"] .report-result {
+  margin: 0 0 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--np-rule);
+  border-bottom: 1px solid var(--np-rule);
+  text-align: center;
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .report-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+html[data-ui="newspaper"] .report-team-col {
+  border: 1px solid var(--np-rule);
+  background: var(--np-bg);
+  padding: 10px 12px;
+}
+
+html[data-ui="newspaper"] .report-team-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .report-team-col-head .team-crest { --s: 24px; }
+
+html[data-ui="newspaper"] .report-panel {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .report-panel-head {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  color: var(--np-accent);
+  font-family: var(--np-serif-cn);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .report-events {
+  display: grid;
+  gap: 3px;
+}
+
+html[data-ui="newspaper"] .report-event {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .report-event:last-child { border-bottom: 0; }
+html[data-ui="newspaper"] .report-event-count { font-family: var(--np-mono); font-size: 12px; color: var(--np-muted); white-space: nowrap; }
+html[data-ui="newspaper"] .report-empty { font-size: 12px; }
+
+html[data-ui="newspaper"] .report-mvp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-top: 3px double var(--np-ink);
+  border-bottom: 3px double var(--np-ink);
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .report-mvp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--np-serif-cn);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .report-mvp-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--np-serif-cn);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .report-mvp-score {
+  font-family: var(--np-mono);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+@media (max-width: 760px) {
+  html[data-ui="newspaper"] .next-match-teams { gap: 8px; }
+  html[data-ui="newspaper"] .next-team-side .team-name { font-size: 17px; gap: 7px; }
+  html[data-ui="newspaper"] .next-team-side .team-crest { --s: 34px; }
+  html[data-ui="newspaper"] .versus-form { grid-template-columns: 1fr; }
+  html[data-ui="newspaper"] .match-form-versus { grid-template-columns: 1fr; gap: 10px; }
+  html[data-ui="newspaper"] .match-form-side { justify-content: flex-start; }
+  html[data-ui="newspaper"] .match-form-side.is-away { justify-content: flex-end; }
+  html[data-ui="newspaper"] .match-events-grid { grid-template-columns: 1fr; }
+  html[data-ui="newspaper"] .report-scoreboard { gap: 8px; }
+  html[data-ui="newspaper"] .report-team-name { font-size: 15px; }
+  html[data-ui="newspaper"] .report-score { font-size: 34px; }
+  html[data-ui="newspaper"] .report-team-grid { grid-template-columns: 1fr; }
+  html[data-ui="newspaper"] .h2h-meeting { grid-template-columns: 44px minmax(0, 1fr) 44px minmax(0, 1fr); gap: 5px; font-size: 12px; }
+}
+
+/* =========================================================================
+   League tables & player columns — statistical gazette
+   ========================================================================= */
+
+html[data-ui="newspaper"] .standings-panel,
+html[data-ui="newspaper"] .leaders-view {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .standings-panel > .panel-head,
+html[data-ui="newspaper"] .leaders-toolbar {
+  padding-bottom: 10px;
+  border-bottom: 3px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+html[data-ui="newspaper"] .panel-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .segmented-control,
+html[data-ui="newspaper"] .standings-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .segment {
+  border: 0;
+  border-right: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-muted);
+  padding: 6px 12px;
+  font-family: var(--np-serif-cn);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .segment:last-child { border-right: 0; }
+html[data-ui="newspaper"] .segment:hover { background: var(--np-card-2); color: var(--np-ink); }
+html[data-ui="newspaper"] .segment.is-active {
+  background: var(--np-ink);
+  color: var(--np-card);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .standings-board {
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .standings-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-card-2);
+}
+
+html[data-ui="newspaper"] .standings-board-label,
+html[data-ui="newspaper"] .leaderboard-tag {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .standings-board-meta {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .standings-board > .table-wrap {
+  border: 0;
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .standings-table {
+  min-width: 930px;
+}
+
+html[data-ui="newspaper"] .standings-table th {
+  font-family: var(--np-sans);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .standings-table .team-th,
+html[data-ui="newspaper"] .standings-table .team-col { text-align: left; }
+
+html[data-ui="newspaper"] .standings-table td {
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 8px;
+}
+
+html[data-ui="newspaper"] .standings-table .team-col {
+  text-align: left;
+  min-width: 160px;
+}
+
+html[data-ui="newspaper"] .standings-table .team-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+html[data-ui="newspaper"] .standings-table .team-link:hover .team-name {
+  color: var(--np-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-ui="newspaper"] .standings-table .team-col .team-crest { --s: 22px; }
+html[data-ui="newspaper"] .standings-table .owner-tag { margin-left: 4px; }
+
+html[data-ui="newspaper"] .standings-table tr.rank-top-1 { background: rgba(176, 138, 74, 0.14); }
+html[data-ui="newspaper"] .standings-table tr.rank-top-1 .rank-num { color: var(--np-accent); }
+html[data-ui="newspaper"] .standings-table tr.rank-top-2 .rank-num { color: var(--np-bronze); }
+html[data-ui="newspaper"] .standings-table tr.rank-top-3 .rank-num { color: var(--np-draw); }
+
+html[data-ui="newspaper"] .standings-table .gd-positive { color: var(--np-win); }
+html[data-ui="newspaper"] .standings-table .gd-negative { color: var(--np-loss); }
+html[data-ui="newspaper"] .standings-table .gd-zero { color: var(--np-muted); }
+
+html[data-ui="newspaper"] .tie-toggle {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-accent);
+  padding: 1px 6px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .tie-toggle:hover { background: var(--np-accent-soft); }
+html[data-ui="newspaper"] .tie-detail-row > .tie-detail-cell { padding: 0; background: var(--np-bg); }
+html[data-ui="newspaper"] .tie-mini { padding: 10px 12px; border-top: 1px solid var(--np-ink); }
+html[data-ui="newspaper"] .tie-mini-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .tie-mini-hint { font-size: 11px; }
+html[data-ui="newspaper"] .tie-pair-table { min-width: 720px; }
+
+/* leaders columns */
+html[data-ui="newspaper"] .leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .leaderboard-panel {
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+  padding: 14px 16px 16px;
+}
+
+html[data-ui="newspaper"] .leaderboard-panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--np-ink);
+  font-size: 20px;
+}
+
+html[data-ui="newspaper"] .leaderboard-panel h2 .leaderboard-tag {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--np-rule);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .leaderboard-panel .table-wrap { border: 0; }
+
+html[data-ui="newspaper"] .leaderboard-table {
+  min-width: 100%;
+}
+
+html[data-ui="newspaper"] .leaderboard-table th,
+html[data-ui="newspaper"] .leaderboard-table td {
+  padding: 7px 7px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .leaderboard-table th:nth-child(2),
+html[data-ui="newspaper"] .leaderboard-table td:nth-child(2) {
+  text-align: left;
+  min-width: 100px;
+}
+
+html[data-ui="newspaper"] .leaderboard-table th:nth-child(3),
+html[data-ui="newspaper"] .leaderboard-table td:nth-child(3) { text-align: left; }
+
+html[data-ui="newspaper"] .leaderboard-table tr.row-medal-gold { background: rgba(176, 138, 74, 0.16); }
+html[data-ui="newspaper"] .leaderboard-table tr.row-medal-silver { background: rgba(139, 126, 106, 0.1); }
+html[data-ui="newspaper"] .leaderboard-table tr.row-medal-bronze { background: rgba(156, 122, 74, 0.08); }
+
+html[data-ui="newspaper"] .leaderboard-table .rank-num-medal { border-color: var(--np-rule); }
+html[data-ui="newspaper"] .leaderboard-table .rank-medal-gold { color: var(--np-accent); border-color: var(--np-accent); }
+html[data-ui="newspaper"] .leaderboard-table .rank-medal-silver { color: var(--np-bronze); }
+html[data-ui="newspaper"] .leaderboard-table .rank-medal-bronze { color: var(--np-draw); }
+
+html[data-ui="newspaper"] .leaderboard-table .player-link,
+html[data-ui="newspaper"] .leaderboard-table td:nth-child(2) > span {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--np-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .leaderboard-table .player-link:hover {
+  color: var(--np-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-ui="newspaper"] .leaderboard-table .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .leaderboard-table .team-name { font-size: 12px; gap: 5px; }
+
+html[data-ui="newspaper"] .leader-primary,
+html[data-ui="newspaper"] .leaderboard-table .leader-primary {
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .leaders-rename-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-muted);
+  padding: 5px 10px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .leaders-rename-entry:hover { border-color: var(--np-accent); color: var(--np-accent); }
+
+html[data-ui="newspaper"] .leaderboard-empty { margin: 0; }
+
+@media (min-width: 1800px) {
+  html[data-ui="newspaper"] .leaders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1199px) {
+  html[data-ui="newspaper"] .leaders-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================================
+   Club file & player file
+   ========================================================================= */
+
+html[data-ui="newspaper"] .team-detail,
+html[data-ui="newspaper"] .player-detail {
+  display: grid;
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .team-detail-head.team-profile-card {
+  position: relative;
+  padding: 18px 20px;
+  border-top: 4px double var(--np-ink);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .team-profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .team-detail-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+html[data-ui="newspaper"] .team-detail-head h2 .team-crest { --s: 34px; }
+html[data-ui="newspaper"] .team-detail-head .muted {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .team-profile-stamp {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+html[data-ui="newspaper"] .form-panel h3,
+html[data-ui="newspaper"] .upcoming-panel h3 {
+  font-family: var(--np-serif-cn);
+  font-size: 19px;
+}
+
+html[data-ui="newspaper"] .form-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+html[data-ui="newspaper"] .form-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+  color: var(--np-ink);
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-ui="newspaper"] .form-summary-pill.win { border-color: var(--np-win); color: var(--np-win); }
+html[data-ui="newspaper"] .form-summary-pill.draw { border-color: var(--np-draw); color: var(--np-draw); }
+html[data-ui="newspaper"] .form-summary-pill.loss { border-color: var(--np-loss); color: var(--np-loss); }
+
+html[data-ui="newspaper"] .form-summary-points {
+  margin-left: auto;
+  font-family: var(--np-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .form-list,
+html[data-ui="newspaper"] .upcoming-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+html[data-ui="newspaper"] .form-row,
+html[data-ui="newspaper"] .upcoming-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .form-row:last-child,
+html[data-ui="newspaper"] .upcoming-row:last-child { border-bottom: 0; }
+
+html[data-ui="newspaper"] .form-row.is-clickable { cursor: pointer; }
+html[data-ui="newspaper"] .form-row.is-clickable:hover { background: rgba(239, 227, 200, 0.55); }
+
+html[data-ui="newspaper"] .form-round,
+html[data-ui="newspaper"] .upcoming-round {
+  font-family: var(--np-mono);
+  font-size: 11px;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .form-opponent,
+html[data-ui="newspaper"] .upcoming-opponent {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+html[data-ui="newspaper"] .form-opponent .team-crest,
+html[data-ui="newspaper"] .upcoming-opponent .team-crest { --s: 22px; }
+
+html[data-ui="newspaper"] .form-score {
+  margin-left: auto;
+  font-family: var(--np-mono);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .venue-tag {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid var(--np-rule);
+  color: var(--np-muted);
+  font-family: var(--np-serif-cn);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-ui="newspaper"] .season-panel {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .season-panel > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-card-2);
+  color: var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .season-panel > summary::-webkit-details-marker { display: none; }
+html[data-ui="newspaper"] .season-panel > summary::before {
+  content: "▸";
+  color: var(--np-accent);
+  font-size: 12px;
+}
+html[data-ui="newspaper"] .season-panel[open] > summary::before { content: "▾"; }
+html[data-ui="newspaper"] .season-panel > summary .round-count { margin-left: auto; font-family: var(--np-sans); font-size: 12px; font-weight: 400; color: var(--np-muted); }
+
+html[data-ui="newspaper"] .season-body {
+  padding: 14px 16px;
+}
+
+html[data-ui="newspaper"] .season-body h4 {
+  margin: 16px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--np-rule);
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .stat-tile {
+  padding: 10px 12px;
+  border: 1px solid var(--np-rule);
+  border-top: 3px solid var(--np-accent);
+  border-radius: 0;
+  background: var(--np-bg);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .stat-tile-goals { border-top-color: var(--np-win); }
+html[data-ui="newspaper"] .stat-tile-red { border-top-color: var(--np-loss); }
+html[data-ui="newspaper"] .stat-tile-assists { border-top-color: var(--np-draw); }
+html[data-ui="newspaper"] .stat-tile-apps { border-top-color: var(--np-muted); }
+html[data-ui="newspaper"] .stat-tile-mvp { border-top-color: var(--np-accent); }
+html[data-ui="newspaper"] .stat-tile-rating { border-top-color: var(--np-bronze); }
+
+html[data-ui="newspaper"] .stat-value {
+  display: block;
+  font-family: var(--np-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .stat-label {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .outcome-wrap { margin: 8px 0 4px; }
+html[data-ui="newspaper"] .outcome-bar {
+  display: flex;
+  height: 14px;
+  border: 1px solid var(--np-ink);
+  background: var(--np-bg);
+  overflow: hidden;
+}
+html[data-ui="newspaper"] .outcome-seg { display: inline-flex; align-items: center; justify-content: center; font-family: var(--np-mono); font-size: 10px; color: var(--np-card); }
+html[data-ui="newspaper"] .outcome-seg.win { background: var(--np-win); }
+html[data-ui="newspaper"] .outcome-seg.draw { background: var(--np-draw); }
+html[data-ui="newspaper"] .outcome-seg.loss { background: var(--np-loss); }
+
+html[data-ui="newspaper"] .outcome-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--np-muted);
+}
+html[data-ui="newspaper"] .outcome-key::before { display: none; }
+
+html[data-ui="newspaper"] .outcome-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+html[data-ui="newspaper"] .outcome-cell { width: 22px; height: 22px; border: 1px solid var(--np-rule); border-radius: 0; padding: 0; }
+html[data-ui="newspaper"] .outcome-cell.is-clickable { cursor: pointer; }
+
+html[data-ui="newspaper"] .share-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 14px 16px;
+}
+html[data-ui="newspaper"] .share-block h4 { font-family: var(--np-serif-cn); font-size: 14px; margin-bottom: 6px; }
+html[data-ui="newspaper"] .donut-legend-row { font-size: 12px; }
+html[data-ui="newspaper"] .donut-legend-label { color: var(--np-ink); }
+html[data-ui="newspaper"] .donut-legend-value { color: var(--np-muted); }
+
+html[data-ui="newspaper"] .discipline-panel .season-body,
+html[data-ui="newspaper"] .discipline-list {
+  padding: 10px 16px 14px;
+  list-style: none;
+  margin: 0;
+}
+html[data-ui="newspaper"] .discipline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 13px;
+}
+html[data-ui="newspaper"] .discipline-row:last-child { border-bottom: 0; }
+html[data-ui="newspaper"] .discipline-name { font-weight: 600; min-width: 74px; }
+html[data-ui="newspaper"] .discipline-cards { display: inline-flex; gap: 4px; }
+html[data-ui="newspaper"] .card-chip-yellow { border-color: #b08a4a; color: #7a5a1e; background: #f7edcf; }
+html[data-ui="newspaper"] .card-chip-red { border-color: var(--np-loss); color: var(--np-loss); background: #f6e7df; }
+html[data-ui="newspaper"] .discipline-badge.served { color: var(--np-muted); }
+html[data-ui="newspaper"] .discipline-badge.pending { color: var(--np-loss); border-color: var(--np-loss); }
+html[data-ui="newspaper"] .discipline-badge.risk { color: var(--np-draw); border-color: var(--np-draw); }
+
+html[data-ui="newspaper"] .discipline-list { padding: 0; }
+html[data-ui="newspaper"] .discipline-panel > .discipline-list { padding: 10px 16px 14px; }
+
+/* player page */
+html[data-ui="newspaper"] .player-file-card {
+  padding: 18px 20px;
+  border-top: 4px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .player-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .player-hero-id h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-family: var(--np-serif-cn);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+html[data-ui="newspaper"] .player-hero-team { font-size: 13px; }
+html[data-ui="newspaper"] .player-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .hero-stat {
+  min-width: 76px;
+  padding: 8px 10px;
+  border: 1px solid var(--np-rule);
+  background: var(--np-bg);
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .hero-stat .stat-value { font-size: 24px; }
+html[data-ui="newspaper"] .hero-stat .stat-label { font-size: 11px; }
+
+html[data-ui="newspaper"] .player-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .hero-meta-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .hero-meta-label { color: var(--np-muted); }
+html[data-ui="newspaper"] .hero-meta-value { font-family: var(--np-mono); font-size: 12px; font-weight: 700; }
+
+html[data-ui="newspaper"] .player-log-panel h3 { font-family: var(--np-serif-cn); font-size: 20px; }
+html[data-ui="newspaper"] .match-log { min-width: 720px; }
+html[data-ui="newspaper"] .match-log th { font-family: var(--np-sans); font-size: 11px; text-align: center; }
+html[data-ui="newspaper"] .match-log td { text-align: center; font-size: 13px; }
+html[data-ui="newspaper"] .match-log td.opp-cell { text-align: left; }
+html[data-ui="newspaper"] .match-log .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .stat-hot { color: var(--np-accent); font-weight: 700; }
+html[data-ui="newspaper"] .card-yellow { color: #8a6d3b; font-weight: 700; }
+html[data-ui="newspaper"] .card-red { color: var(--np-loss); font-weight: 700; }
+html[data-ui="newspaper"] .mvp-score { font-family: var(--np-mono); font-weight: 700; }
+html[data-ui="newspaper"] .row-suspended { background: rgba(122, 46, 46, 0.07); }
+html[data-ui="newspaper"] .suspension-pill { border-color: var(--np-loss); color: var(--np-loss); }
+
+@media (max-width: 760px) {
+  html[data-ui="newspaper"] .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="newspaper"] .share-body { grid-template-columns: 1fr; }
+  html[data-ui="newspaper"] .player-hero-stats { width: 100%; }
+  html[data-ui="newspaper"] .hero-stat { flex: 1 1 70px; min-width: 0; }
+}
+
+/* =========================================================================
+   Football Gazette — sports newspaper pages
+   ========================================================================= */
+
+html[data-ui="newspaper"] .news-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+html[data-ui="newspaper"] .news-hero {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  background: var(--np-card);
+  color: var(--np-ink);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .news-masthead {
+  display: grid;
+  gap: 4px;
+  padding: 0 0 14px;
+  border-bottom: 4px double var(--np-ink);
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .news-masthead-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid var(--np-ink);
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-masthead-brand {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+html[data-ui="newspaper"] .news-masthead-title {
+  font-family: var(--np-serif-en);
+  font-size: clamp(30px, 4.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-masthead-sub {
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 2px;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .news-head p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-headlines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html[data-ui="newspaper"] .news-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px 16px 14px;
+  border: 1px solid var(--np-rule);
+  border-top: 3px solid var(--tier-color, var(--np-accent));
+  border-radius: 0;
+  background: var(--np-card);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .news-card.is-lead {
+  grid-column: 1 / -1;
+  gap: 10px;
+  padding: 20px 24px 22px;
+  border-top: 4px solid var(--tier-color, var(--np-accent));
+  background: var(--np-card);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .news-card.is-lead .news-card-title {
+  font-family: var(--np-serif-cn);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+html[data-ui="newspaper"] .news-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted var(--np-rule);
+}
+
+html[data-ui="newspaper"] .news-crests { display: inline-flex; align-items: center; gap: 4px; }
+html[data-ui="newspaper"] .news-crests .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .news-card.is-lead .news-crests .team-crest { --s: 28px; }
+
+html[data-ui="newspaper"] .news-cat {
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--np-accent);
+  letter-spacing: 0.08em;
+}
+
+html[data-ui="newspaper"] .news-card-title {
+  display: block;
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-card-detail {
+  margin: 0;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-card.is-lead .news-card-detail {
+  font-size: 14px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-difficulty {
+  height: 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--np-card-2);
+  overflow: hidden;
+}
+
+html[data-ui="newspaper"] .news-difficulty-fill {
+  height: 100%;
+  border-radius: 0;
+  background: var(--tier-color, var(--np-accent));
+  transition: none;
+}
+
+html[data-ui="newspaper"] .tier-legend { --tier-color: #8b1e1e; }
+html[data-ui="newspaper"] .tier-epic { --tier-color: #8a6d3b; }
+html[data-ui="newspaper"] .tier-rare { --tier-color: #2f5d3a; }
+html[data-ui="newspaper"] .tier-common { --tier-color: #5e5548; }
+
+html[data-ui="newspaper"] .news-more {
+  border: 1px solid var(--np-ink);
+  border-top: 3px double var(--np-ink);
+  background: var(--np-card);
+  padding: 14px 16px 18px;
+}
+
+html[data-ui="newspaper"] .news-more > .panel-head {
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-more .panel-head h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 20px;
+}
+
+html[data-ui="newspaper"] .news-count {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-group + .news-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .news-group-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0 2px;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-group-head .team-crest { --s: 20px; }
+
+html[data-ui="newspaper"] .news-group-count {
+  margin-left: auto;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+html[data-ui="newspaper"] .news-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .news-row:last-child { border-bottom: 0; }
+
+html[data-ui="newspaper"] .news-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+html[data-ui="newspaper"] .news-row-title {
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-row-detail {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-row-cat {
+  flex: 0 0 auto;
+  font-family: var(--np-serif-cn);
+  font-size: 11px;
+  color: var(--np-muted);
+}
+
+/* odds — vintage predictions table */
+html[data-ui="newspaper"] .news-odds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  background: var(--np-card);
+  color: var(--np-ink);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .news-odds .odds-terminal-bar { display: none; }
+
+html[data-ui="newspaper"] .news-odds .odds-terminal-body {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .news-odds .panel-head {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-odds h3 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .odds-status {
+  border: 1px solid var(--np-win);
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-win);
+  padding: 2px 8px;
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .odds-status.finished {
+  border-color: var(--np-rule);
+  background: transparent;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .odds-subtitle {
+  margin: 12px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--np-rule);
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .odds-table {
+  min-width: 520px;
+}
+
+html[data-ui="newspaper"] .odds-table th,
+html[data-ui="newspaper"] .odds-table td {
+  text-align: center;
+  padding: 7px 8px;
+}
+
+html[data-ui="newspaper"] .odds-table th:first-child,
+html[data-ui="newspaper"] .odds-table td:first-child { text-align: left; }
+
+html[data-ui="newspaper"] .odd-value {
+  display: block;
+  font-family: var(--np-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .odd-percent {
+  display: block;
+  font-family: var(--np-mono);
+  font-size: 10px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .odds-table .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .player-name { font-weight: 600; }
+html[data-ui="newspaper"] .player-team { font-size: 12px; }
+
+@media (max-width: 1100px) {
+  html[data-ui="newspaper"] .news-headlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  html[data-ui="newspaper"] .news-headlines { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .news-hero { padding: 14px 14px 18px; }
+  html[data-ui="newspaper"] .news-masthead-title { font-size: 30px; }
+  html[data-ui="newspaper"] .news-masthead-sub { font-size: 13px; }
+  html[data-ui="newspaper"] .news-row-cat { display: none; }
+  html[data-ui="newspaper"] .news-odds { padding: 14px; }
+}
+
+/* =========================================================================
+   Honours — champions edition
+   ========================================================================= */
+
+html[data-ui="newspaper"] .awards-stage {
+  display: grid;
+  gap: 18px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .awards-locked {
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .awards-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 22px 24px;
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  border-bottom: 4px double var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+  box-shadow: none;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .awards-hero::before {
+  content: "CHAMPIONS EDITION";
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+html[data-ui="newspaper"] .awards-hero-main {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .awards-hero-kicker {
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .awards-hero-team {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .awards-hero-team .team-crest { --s: 66px; }
+
+html[data-ui="newspaper"] .awards-hero-name {
+  font-family: var(--np-serif-cn);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--np-ink);
+  text-shadow: none;
+}
+
+html[data-ui="newspaper"] .awards-hero-line {
+  max-width: 70ch;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .awards-hero-scorer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-top: 1px solid var(--np-rule);
+  border-bottom: 1px solid var(--np-rule);
+  font-family: var(--np-sans);
+  font-size: 13px;
+}
+
+html[data-ui="newspaper"] .awards-hero-scorer-label { color: var(--np-muted); }
+html[data-ui="newspaper"] .awards-hero-scorer-name { font-family: var(--np-serif-cn); font-weight: 700; }
+
+html[data-ui="newspaper"] .award-expand {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .award-expand > summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-card-2);
+  color: var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .award-expand > summary::-webkit-details-marker { display: none; }
+html[data-ui="newspaper"] .award-expand > summary .tie-caret { margin-left: auto; color: var(--np-accent); }
+html[data-ui="newspaper"] .award-expand-body { padding: 14px 16px; }
+
+html[data-ui="newspaper"] .award-panel {
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+  padding: 16px 18px 18px;
+}
+
+html[data-ui="newspaper"] .award-panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+html[data-ui="newspaper"] .podium-card {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 16px 12px 14px;
+  border: 1px solid var(--np-rule);
+  border-bottom-width: 4px;
+  border-radius: 0;
+  background: var(--np-bg);
+  text-align: center;
+  box-shadow: none;
+  clip-path: none;
+  filter: none;
+}
+
+html[data-ui="newspaper"] .podium-card.gold { border-bottom-color: var(--np-gold); }
+html[data-ui="newspaper"] .podium-card.silver { border-bottom-color: #9aa0a6; }
+html[data-ui="newspaper"] .podium-card.bronze { border-bottom-color: var(--np-bronze); }
+
+html[data-ui="newspaper"] .podium-card .team-crest { --s: 46px; }
+html[data-ui="newspaper"] .podium-card h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .award-card-head { display: flex; align-items: center; gap: 6px; }
+
+html[data-ui="newspaper"] .award-rank-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--np-rule);
+  color: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-ui="newspaper"] .award-amount {
+  font-family: var(--np-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .podium-slot { min-height: 1px; }
+
+html[data-ui="newspaper"] .runner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+html[data-ui="newspaper"] .runner-card > summary {
+  font-family: var(--np-serif-cn);
+}
+
+html[data-ui="newspaper"] .runner-team-name { font-weight: 700; }
+html[data-ui="newspaper"] .runner-rank-tag { color: var(--np-accent); font-size: 12px; }
+html[data-ui="newspaper"] .runner-points { margin-left: auto; font-family: var(--np-mono); font-size: 12px; }
+html[data-ui="newspaper"] .runner-line,
+html[data-ui="newspaper"] .runner-blurb,
+html[data-ui="newspaper"] .runner-scorer { margin: 6px 0; font-size: 13px; color: var(--np-ink); }
+
+html[data-ui="newspaper"] .award-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .award-winners {
+  display: grid;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .award-prize-chip {
+  justify-self: start;
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--np-rule);
+  background: var(--np-bg);
+  color: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .award-winner {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-ui="newspaper"] .award-winner:last-child { border-bottom: 0; }
+
+html[data-ui="newspaper"] .award-winner-index {
+  flex: 0 0 auto;
+  font-family: var(--np-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .award-winner-main { min-width: 0; }
+html[data-ui="newspaper"] .award-winner-name {
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .award-empty-note { margin: 0; font-size: 13px; }
+
+html[data-ui="newspaper"] .award-panel .muted { font-size: 12px; }
+
+@media (max-width: 900px) {
+  html[data-ui="newspaper"] .award-columns { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .podium { grid-template-columns: 1fr; align-items: start; }
+  html[data-ui="newspaper"] .runner-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  html[data-ui="newspaper"] .awards-hero-team { flex-wrap: wrap; }
+  html[data-ui="newspaper"] .awards-hero-team .team-crest { --s: 50px; }
+}
+
+/* =========================================================================
+   Football Yearbook — archive as a bound volume
+   ========================================================================= */
+
+html[data-ui="newspaper"] .archive-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .archive-shell > .brand-banner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border: 1px solid var(--np-ink);
+  border-top: 4px double var(--np-ink);
+  border-bottom: 4px double var(--np-ink);
+  border-radius: 0;
+  background: var(--np-bg);
+  box-shadow: none;
+  clip-path: none;
+}
+
+html[data-ui="newspaper"] .archive-shell .brand-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .archive-shell .brand-logo { display: none; }
+
+html[data-ui="newspaper"] .archive-shell .brand h1 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--np-ink);
+  text-shadow: none;
+}
+
+html[data-ui="newspaper"] .archive-shell .brand h1::after {
+  content: "FOOTBALL YEARBOOK";
+  display: block;
+  margin-top: 2px;
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .archive-shell .brand p,
+html[data-ui="newspaper"] .archive-shell .brand-sub {
+  margin: 5px 0 0;
+  font-family: var(--np-sans);
+  font-size: 13px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .archive-shell .banner-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-ui="newspaper"] .archive-shell .banner-toolbar .button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .archive-panel {
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+  padding: 16px 18px 18px;
+}
+
+html[data-ui="newspaper"] .archive-current {
+  border-top: 3px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .archive-current .panel-head {
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .archive-current .panel-head h2 { font-size: 21px; }
+html[data-ui="newspaper"] .archive-current > .muted { margin: 0 0 10px; font-size: 13px; }
+
+html[data-ui="newspaper"] .archive-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .archive-panel .panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .archive-panel .panel-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .archive-panel .panel-head .muted { font-size: 12px; }
+
+/* season cards — bound match reports */
+html[data-ui="newspaper"] .season-list { display: grid; gap: 10px; }
+
+html[data-ui="newspaper"] .season-card {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .season-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .season-summary::-webkit-details-marker { display: none; }
+
+html[data-ui="newspaper"] .season-summary-main { display: grid; gap: 4px; min-width: 0; }
+html[data-ui="newspaper"] .season-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+
+html[data-ui="newspaper"] .season-ordinal {
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .season-label { font-size: 12px; color: var(--np-muted); }
+
+html[data-ui="newspaper"] .season-champ {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .season-champ .team-crest { --s: 22px; }
+
+html[data-ui="newspaper"] .season-summary-side {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+}
+
+html[data-ui="newspaper"] .season-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--np-win);
+  color: var(--np-win);
+  font-family: var(--np-serif-cn);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .season-badge.ongoing { border-color: var(--np-draw); color: var(--np-draw); }
+html[data-ui="newspaper"] .season-progress { font-family: var(--np-mono); font-size: 10px; color: var(--np-muted); }
+
+html[data-ui="newspaper"] .season-detail {
+  border-top: 1px solid var(--np-ink);
+  padding: 12px 13px 14px;
+}
+
+html[data-ui="newspaper"] .season-card-body { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 8px; }
+
+html[data-ui="newspaper"] .season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .season-chip .team-crest { --s: 20px; }
+
+html[data-ui="newspaper"] .arc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 6px 0;
+  border-top: 1px dotted var(--np-rule);
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .arc-meta-item { display: inline-flex; align-items: baseline; gap: 5px; }
+html[data-ui="newspaper"] .arc-meta-k { color: var(--np-muted); }
+html[data-ui="newspaper"] .arc-meta-v { font-family: var(--np-mono); font-weight: 700; color: var(--np-ink); }
+
+html[data-ui="newspaper"] .season-standings { margin-top: 10px; }
+html[data-ui="newspaper"] .season-standings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+html[data-ui="newspaper"] .season-standings-head h4 {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .season-table { min-width: 720px; }
+html[data-ui="newspaper"] .season-table th,
+html[data-ui="newspaper"] .season-table td { text-align: center; font-size: 12px; padding: 6px 7px; }
+html[data-ui="newspaper"] .season-table .cell-team,
+html[data-ui="newspaper"] .season-table .cell-coach { text-align: left; }
+html[data-ui="newspaper"] .season-table .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .season-table tr.is-champ { background: rgba(176, 138, 74, 0.15); }
+
+html[data-ui="newspaper"] .arc-rank-medal {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border: 1px solid var(--np-rule);
+  font-family: var(--np-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .arc-rank-medal.is-1::after { content: "1"; }
+html[data-ui="newspaper"] .arc-rank-medal.is-2::after { content: "2"; }
+html[data-ui="newspaper"] .arc-rank-medal.is-3::after { content: "3"; }
+html[data-ui="newspaper"] .arc-rank-medal.is-1 { border-color: var(--np-accent); color: var(--np-accent); }
+
+html[data-ui="newspaper"] .season-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--np-rule);
+}
+
+/* coach cards — hall of fame files */
+html[data-ui="newspaper"] .coach-grid { display: grid; gap: 12px; }
+
+html[data-ui="newspaper"] .coach-card {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .coach-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .coach-head::-webkit-details-marker { display: none; }
+html[data-ui="newspaper"] .coach-summary-main { flex: 1 1 auto; min-width: 0; }
+html[data-ui="newspaper"] .coach-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+
+html[data-ui="newspaper"] .coach-name {
+  margin: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .coach-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+
+html[data-ui="newspaper"] .coach-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 5px;
+  border: 1px solid var(--np-rule);
+  color: var(--np-muted);
+  font-family: var(--np-sans);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-ui="newspaper"] .coach-badge::before { content: attr(title); }
+html[data-ui="newspaper"] .coach-badge.is-title { border-color: var(--np-accent); color: var(--np-accent); }
+
+html[data-ui="newspaper"] .coach-record { margin: 5px 0 6px; font-size: 12px; }
+
+html[data-ui="newspaper"] .arc-wdl {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--np-ink);
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .arc-wdl-seg { display: inline-flex; align-items: center; justify-content: center; min-width: 2px; }
+html[data-ui="newspaper"] .arc-wdl-seg.win { background: var(--np-win); }
+html[data-ui="newspaper"] .arc-wdl-seg.draw { background: var(--np-draw); }
+html[data-ui="newspaper"] .arc-wdl-seg.loss { background: var(--np-loss); }
+html[data-ui="newspaper"] .arc-wdl-num { display: none; }
+
+html[data-ui="newspaper"] .coach-body {
+  border-top: 1px solid var(--np-ink);
+  padding: 12px 13px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .arc-honors {
+  border: 1px solid var(--np-rule);
+  border-left: 4px solid var(--np-accent);
+  background: var(--np-card);
+  padding: 10px 12px;
+}
+
+html[data-ui="newspaper"] .arc-honors-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .arc-honors-title {
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .arc-honors-rate { font-family: var(--np-mono); font-size: 11px; color: var(--np-muted); }
+html[data-ui="newspaper"] .honor-titles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+html[data-ui="newspaper"] .honor-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 13px;
+}
+html[data-ui="newspaper"] .honor-title:last-child { border-bottom: 0; }
+html[data-ui="newspaper"] .honor-title-season { font-family: var(--np-mono); font-size: 11px; color: var(--np-muted); }
+html[data-ui="newspaper"] .honor-title .arc-team { display: inline-flex; align-items: center; gap: 5px; }
+html[data-ui="newspaper"] .honor-title .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .honor-sweep {
+  padding: 0 5px;
+  border: 1px solid var(--np-accent);
+  color: var(--np-accent);
+  font-size: 10px;
+  font-family: var(--np-sans);
+}
+html[data-ui="newspaper"] .honor-minor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--np-rule);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+html[data-ui="newspaper"] .honor-minor-item { display: inline-flex; align-items: baseline; gap: 4px; }
+html[data-ui="newspaper"] .honor-minor-seasons { font-family: var(--np-mono); font-size: 10px; }
+html[data-ui="newspaper"] .honor-none { margin: 6px 0 0; font-size: 12px; }
+
+html[data-ui="newspaper"] .arc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .arc-tile {
+  display: grid;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid var(--np-rule);
+  border-top: 2px solid var(--np-bronze);
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .arc-tile-value {
+  font-family: var(--np-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+html[data-ui="newspaper"] .arc-tile-label { font-family: var(--np-sans); font-size: 10px; color: var(--np-muted); }
+html[data-ui="newspaper"] .arc-tile-hint { font-size: 10px; }
+
+html[data-ui="newspaper"] .coach-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-top: 1px dotted var(--np-rule);
+  border-bottom: 1px dotted var(--np-rule);
+  font-size: 12px;
+  color: var(--np-ink);
+}
+html[data-ui="newspaper"] .coach-drought { color: var(--np-loss); }
+
+html[data-ui="newspaper"] .coach-block { min-width: 0; }
+html[data-ui="newspaper"] .coach-block-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--np-rule);
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .club-table-wrap { overflow-x: auto; }
+html[data-ui="newspaper"] .club-table { min-width: 460px; }
+html[data-ui="newspaper"] .club-table th,
+html[data-ui="newspaper"] .club-table td { font-size: 12px; padding: 6px 7px; text-align: left; }
+html[data-ui="newspaper"] .club-table .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .club-table tr.is-champ { background: rgba(176, 138, 74, 0.13); }
+html[data-ui="newspaper"] .club-honors { display: flex; flex-wrap: wrap; gap: 4px; }
+html[data-ui="newspaper"] .club-honor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--np-rule);
+  font-size: 11px;
+  color: var(--np-ink);
+  white-space: nowrap;
+}
+html[data-ui="newspaper"] .club-honor.h-champion { border-color: var(--np-accent); color: var(--np-accent); }
+html[data-ui="newspaper"] .club-seasons-text { font-family: var(--np-mono); font-size: 11px; }
+
+html[data-ui="newspaper"] .arc-season-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+html[data-ui="newspaper"] .arc-log-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--np-rule);
+  background: var(--np-card);
+  font-size: 12px;
+}
+html[data-ui="newspaper"] .arc-log-row.champ { border-left: 4px solid var(--np-accent); }
+html[data-ui="newspaper"] .arc-log-season { font-family: var(--np-serif-cn); font-weight: 700; white-space: nowrap; }
+html[data-ui="newspaper"] .arc-log-teams { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+html[data-ui="newspaper"] .arc-log-team { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+html[data-ui="newspaper"] .arc-log-team .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .arc-rank { font-size: 11px; color: var(--np-muted); }
+html[data-ui="newspaper"] .arc-rank.is-1 { color: var(--np-accent); font-weight: 700; }
+html[data-ui="newspaper"] .arc-rank.is-2 { color: var(--np-bronze); }
+html[data-ui="newspaper"] .arc-rank.is-3 { color: var(--np-draw); }
+html[data-ui="newspaper"] .arc-log-marks { display: inline-flex; gap: 3px; }
+html[data-ui="newspaper"] .arc-log-mark {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid var(--np-rule);
+  font-family: var(--np-sans);
+  font-size: 10px;
+  color: var(--np-muted);
+  line-height: 1.6;
+}
+html[data-ui="newspaper"] .arc-log-mark::after { content: attr(title); }
+html[data-ui="newspaper"] .arc-log-pending { font-size: 11px; }
+
+html[data-ui="newspaper"] .coach-rivals { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+html[data-ui="newspaper"] .coach-rivals li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 5px 0; border-bottom: 1px dotted var(--np-rule); font-size: 12px; }
+html[data-ui="newspaper"] .coach-rival-name { font-family: var(--np-serif-cn); font-weight: 700; }
+html[data-ui="newspaper"] .coach-rival-record { color: var(--np-muted); font-family: var(--np-mono); font-size: 11px; }
+html[data-ui="newspaper"] .coach-never { margin: 5px 0 0; font-size: 12px; }
+
+/* world records */
+html[data-ui="newspaper"] .archive-facts .panel-head { margin-bottom: 8px; }
+html[data-ui="newspaper"] .fact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+html[data-ui="newspaper"] .fact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--np-rule);
+}
+html[data-ui="newspaper"] .fact-row:last-child { border-bottom: 0; }
+html[data-ui="newspaper"] .fact-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+html[data-ui="newspaper"] .fact-title { font-family: var(--np-serif-cn); font-size: 15px; font-weight: 700; color: var(--np-ink); }
+html[data-ui="newspaper"] .fact-detail { font-family: var(--np-sans); font-size: 12px; color: var(--np-muted); }
+
+@media (max-width: 1000px) {
+  html[data-ui="newspaper"] .archive-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  html[data-ui="newspaper"] .archive-shell > .brand-banner { padding: 14px 14px 12px; align-items: flex-start; }
+  html[data-ui="newspaper"] .archive-panel { padding: 14px 14px 16px; }
+  html[data-ui="newspaper"] .arc-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="newspaper"] .season-summary-side { justify-items: start; text-align: left; }
+}
+
+/* --- radius / shadow cleanup for base components --- */
+html[data-ui="newspaper"] .progress-fill,
+html[data-ui="newspaper"] .progress-track,
+html[data-ui="newspaper"] .segmented-control,
+html[data-ui="newspaper"] .segment,
+html[data-ui="newspaper"] .sort-button,
+html[data-ui="newspaper"] .news-hero,
+html[data-ui="newspaper"] .news-card,
+html[data-ui="newspaper"] .news-more,
+html[data-ui="newspaper"] .news-row,
+html[data-ui="newspaper"] .news-odds,
+html[data-ui="newspaper"] .points-chip,
+html[data-ui="newspaper"] .mini-idx,
+html[data-ui="newspaper"] .award-champ-tag,
+html[data-ui="newspaper"] .tie-toggle,
+html[data-ui="newspaper"] .odd-percent,
+html[data-ui="newspaper"] .odds-status {
+  border-radius: 0;
+}
+
+html[data-ui="newspaper"] .points-chip-leader,
+html[data-ui="newspaper"] .points-chip {
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .news-card,
+html[data-ui="newspaper"] .news-card.is-lead {
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .team-link,
+html[data-ui="newspaper"] .leaderboard-table .player-link,
+html[data-ui="newspaper"] .match-delete-button,
+html[data-ui="newspaper"] .leaders-rename-entry {
+  border-radius: 0;
+}
+
+/* --- narrow-screen team matchup fixes --- */
+html[data-ui="newspaper"] .next-match-teams,
+html[data-ui="newspaper"] .mini-versus,
+html[data-ui="newspaper"] .next-versus,
+html[data-ui="newspaper"] .match-form-versus {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+html[data-ui="newspaper"] .next-team-side,
+html[data-ui="newspaper"] .match-form-side {
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .next-team-side .team-name,
+html[data-ui="newspaper"] .match-form-side .team-name {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .next-team-side .team-name > span:last-child,
+html[data-ui="newspaper"] .match-form-side .team-name > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+html[data-ui="newspaper"] .report-scoreboard {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+html[data-ui="newspaper"] .report-team,
+html[data-ui="newspaper"] .report-team-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+html[data-ui="newspaper"] .start-button-sub,
+html[data-ui="newspaper"] .setup-help-foot {
+  display: none;
+}
+
+/* 防止横向滚动表格的滚动宽度被计入整页宽度（移动端展开教练卡时出现）。 */
+html[data-ui="newspaper"] .club-table-wrap {
+  contain: paint;
+}
+
+html[data-ui="newspaper"] .archive-panel,
+html[data-ui="newspaper"] .season-chip,
+html[data-ui="newspaper"] .award-prize-chip,
+html[data-ui="newspaper"] .season-badge,
+html[data-ui="newspaper"] .coach-badge,
+html[data-ui="newspaper"] .honor-sweep,
+html[data-ui="newspaper"] .club-honor,
+html[data-ui="newspaper"] .arc-log-row,
+html[data-ui="newspaper"] .arc-honors,
+html[data-ui="newspaper"] .arc-rank-medal,
+html[data-ui="newspaper"] .fact-row,
+html[data-ui="newspaper"] .world-hero,
+html[data-ui="newspaper"] .world-strip,
+html[data-ui="newspaper"] .setup-hero,
+html[data-ui="newspaper"] .roster-panel,
+html[data-ui="newspaper"] .prize-panel,
+html[data-ui="newspaper"] .match-form,
+html[data-ui="newspaper"] .match-entry-row,
+html[data-ui="newspaper"] .match-card-row,
+html[data-ui="newspaper"] .report-team-col,
+html[data-ui="newspaper"] .form-row,
+html[data-ui="newspaper"] .upcoming-row,
+html[data-ui="newspaper"] .season-panel,
+html[data-ui="newspaper"] .coach-card,
+html[data-ui="newspaper"] .season-card {
+  border-radius: 0;
+}
+
+html[data-ui="newspaper"] .arc-wdl,
+html[data-ui="newspaper"] .honor-title,
+html[data-ui="newspaper"] .arc-tile,
+html[data-ui="newspaper"] .club-table-wrap,
+html[data-ui="newspaper"] .arc-log-mark,
+html[data-ui="newspaper"] .arc-rank,
+html[data-ui="newspaper"] .arc-team,
+html[data-ui="newspaper"] .arc-season-log {
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  html[data-ui="newspaper"] #app {
+    width: min(100vw - 20px, 100%);
+    padding: 10px 0 40px;
+  }
+
+  html[data-ui="newspaper"] .paper-masthead {
+    padding: 8px 12px 0;
+  }
+
+  html[data-ui="newspaper"] .paper-masthead-top {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  html[data-ui="newspaper"] .paper-masthead-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  html[data-ui="newspaper"] .paper-masthead-title { grid-column: 1; }
+  html[data-ui="newspaper"] .paper-masthead-title h1 { font-size: 36px; }
+  html[data-ui="newspaper"] .paper-masthead-cn { font-size: 13px; }
+
+  html[data-ui="newspaper"] .paper-masthead-meta {
+    grid-column: 1;
+    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+  }
+
+  html[data-ui="newspaper"] .paper-header .banner-toolbar {
+    justify-content: center;
+    padding: 7px 0;
+  }
+
+  html[data-ui="newspaper"] .paper-nav {
+    flex-wrap: wrap;
+    padding: 0;
+  }
+
+  html[data-ui="newspaper"] .paper-index-item {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 8px;
+    border-right: 1px solid var(--np-rule);
+    font-size: 13px;
+  }
+
+  html[data-ui="newspaper"] .paper-index-archive { margin-left: 0; }
+
+  html[data-ui="newspaper"] .world-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  html[data-ui="newspaper"] .world-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  html[data-ui="newspaper"] .world-strip-enter { width: 100%; justify-content: center; }
+
+  html[data-ui="newspaper"] .panel { padding: 14px; }
+
+  html[data-ui="newspaper"] .setup-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .award-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="newspaper"] .field-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .grid-two { grid-template-columns: minmax(0, 1fr); }
+
+  html[data-ui="newspaper"] .teams-grid,
+  html[data-ui="newspaper"] .team-list { grid-template-columns: minmax(0, 1fr); }
+
+  html[data-ui="newspaper"] .progress-card { padding: 8px 12px; }
+  html[data-ui="newspaper"] .progress-info { flex-wrap: wrap; }
+}
+
+@media (max-width: 420px) {
+  html[data-ui="newspaper"] .ui-theme-option { padding: 5px 7px; font-size: 11px; }
+  html[data-ui="newspaper"] .paper-masthead-title h1 { font-size: 31px; }
+  html[data-ui="newspaper"] .paper-index-item { padding: 7px 6px; font-size: 12px; }
+}
+
+html[data-ui="newspaper"] .tile-body .mini-row .mini-idx {
+  background: transparent;
+  color: var(--np-muted);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .tile-body .mini-row:nth-child(2) .mini-idx { color: var(--np-muted); }
+html[data-ui="newspaper"] .tile-body .mini-row:nth-child(3) .mini-idx { color: var(--np-muted); }
+
+html[data-ui="newspaper"] .podium-card,
+html[data-ui="newspaper"] .podium-card.gold,
+html[data-ui="newspaper"] .podium-card.silver,
+html[data-ui="newspaper"] .podium-card.bronze {
+  transform: none;
+  box-shadow: none;
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .podium-card.gold::before {
+  content: none;
+}
+
+/* Gazette-style section labels */
+html[data-ui="newspaper"] .archive-coaches .panel-head h2::after,
+html[data-ui="newspaper"] .archive-seasons .panel-head h2::after,
+html[data-ui="newspaper"] .archive-facts .panel-head h2::after {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--np-muted);
+  vertical-align: middle;
+}
+
+html[data-ui="newspaper"] .archive-coaches .panel-head h2::after { content: "HALL OF FAME"; }
+html[data-ui="newspaper"] .archive-seasons .panel-head h2::after { content: "SEASON ARCHIVE"; }
+html[data-ui="newspaper"] .archive-facts .panel-head h2::after { content: "RECORD BOOK"; }
+
+/* =========================================================================
+   Match preview (added upstream after the first newspaper pass)
+   ========================================================================= */
+
+html[data-ui="newspaper"] .preview-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--np-rule);
+  border-top: 3px double var(--np-ink);
+  border-radius: 0;
+  background: var(--np-bg);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .preview-panel .match-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .preview-panel .match-section-title {
+  font-family: var(--np-serif-cn);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .preview-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+html[data-ui="newspaper"] .preview-team {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--np-rule);
+  border-top: 3px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .preview-team.is-home { border-top-color: var(--np-win); }
+html[data-ui="newspaper"] .preview-team.is-away { border-top-color: var(--np-accent); }
+
+html[data-ui="newspaper"] .preview-team-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .preview-team .team-name {
+  min-width: 0;
+  font-family: var(--np-serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+html[data-ui="newspaper"] .preview-team .team-crest { --s: 24px; }
+
+html[data-ui="newspaper"] .preview-trend {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--np-accent);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .preview-trend.is-hot { color: var(--np-accent); background: transparent; }
+html[data-ui="newspaper"] .preview-trend.is-warm { color: var(--np-win); background: transparent; }
+html[data-ui="newspaper"] .preview-trend.is-steady { color: var(--np-muted); background: transparent; }
+html[data-ui="newspaper"] .preview-trend.is-cold { color: var(--np-loss); background: transparent; }
+html[data-ui="newspaper"] .preview-trend.is-ice { color: var(--np-muted); background: transparent; }
+
+html[data-ui="newspaper"] .preview-team-meta {
+  font-family: var(--np-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .preview-team-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+html[data-ui="newspaper"] .preview-streak-pill,
+html[data-ui="newspaper"] .preview-venue {
+  padding: 1px 6px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .preview-streak-pill.is-win,
+html[data-ui="newspaper"] .preview-streak-pill.is-unbeaten { border-color: var(--np-win); color: var(--np-win); }
+html[data-ui="newspaper"] .preview-streak-pill.is-loss,
+html[data-ui="newspaper"] .preview-streak-pill.is-winless { border-color: var(--np-loss); color: var(--np-loss); }
+html[data-ui="newspaper"] .preview-streak-pill.is-draw { border-color: var(--np-draw); color: var(--np-draw); }
+
+html[data-ui="newspaper"] .preview-players,
+html[data-ui="newspaper"] .preview-notes {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--np-rule);
+}
+
+html[data-ui="newspaper"] .preview-subhead {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+html[data-ui="newspaper"] .preview-subhead-text {
+  font-family: var(--np-serif-cn);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .preview-subhead-tag {
+  display: inline-block;
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .preview-fold {
+  border-top: 1px dotted var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-ui="newspaper"] .preview-fold:first-of-type { border-top: 0; }
+
+html[data-ui="newspaper"] .preview-fold-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0 7px;
+  border-radius: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .preview-fold-head .preview-subhead {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+html[data-ui="newspaper"] .preview-fold-head:hover .preview-subhead-text,
+html[data-ui="newspaper"] .preview-fold-head:hover .preview-fold-note { color: var(--np-accent); }
+
+html[data-ui="newspaper"] .preview-fold-note {
+  flex: 0 0 auto;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .preview-fold-caret {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--np-muted);
+  border-bottom: 1px solid var(--np-muted);
+}
+
+html[data-ui="newspaper"] .preview-fold-body { padding: 2px 0 12px; }
+
+html[data-ui="newspaper"] .preview-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .preview-player-side {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid var(--np-rule);
+  border-top: 3px solid var(--np-win);
+  border-radius: 0;
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .preview-player-side.is-away { border-top-color: var(--np-accent); }
+
+html[data-ui="newspaper"] .preview-player-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--np-serif-cn);
+  font-weight: 700;
+}
+
+html[data-ui="newspaper"] .preview-player-team .team-crest { --s: 20px; }
+html[data-ui="newspaper"] .preview-player-sample { font-size: 11px; color: var(--np-muted); }
+html[data-ui="newspaper"] .preview-player-list { display: grid; gap: 6px; }
+
+html[data-ui="newspaper"] .preview-player {
+  display: grid;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-bg);
+}
+
+html[data-ui="newspaper"] .preview-player-line { display: flex; align-items: baseline; gap: 6px; }
+html[data-ui="newspaper"] .preview-player-name { min-width: 0; font-size: 13px; font-weight: 700; }
+html[data-ui="newspaper"] .preview-player-chips { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-left: auto; }
+
+html[data-ui="newspaper"] .preview-player-chip {
+  padding: 0 5px;
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--np-sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .preview-player-chip.is-goal { border-color: var(--np-win); color: var(--np-win); }
+html[data-ui="newspaper"] .preview-player-chip.is-assist { border-color: var(--np-bronze); color: var(--np-bronze); }
+html[data-ui="newspaper"] .preview-player-chip.is-mvp { border-color: var(--np-accent); color: var(--np-accent); }
+html[data-ui="newspaper"] .preview-player-note,
+html[data-ui="newspaper"] .preview-player-empty { font-size: 11px; color: var(--np-muted); line-height: 1.6; }
+
+html[data-ui="newspaper"] .preview-note-list { display: grid; gap: 6px; }
+
+html[data-ui="newspaper"] .preview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--np-rule);
+  border-left: 3px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  font-family: var(--np-sans);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .preview-note.is-hot { border-left-color: var(--np-accent); background: var(--np-card); }
+html[data-ui="newspaper"] .preview-note.is-cold { border-left-color: var(--np-loss); background: var(--np-card); }
+html[data-ui="newspaper"] .preview-note.is-info { border-left-color: var(--np-bronze); background: var(--np-bg); }
+html[data-ui="newspaper"] .preview-note-crests { display: inline-flex; flex: 0 0 auto; gap: 3px; }
+html[data-ui="newspaper"] .preview-note-crests .team-crest { --s: 18px; }
+html[data-ui="newspaper"] .preview-note-text { min-width: 0; }
+
+/* =========================================================================
+   Newer dashboard pieces: three leader mini-boards
+   ========================================================================= */
+
+html[data-ui="newspaper"] .tile-leaders .tile-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .leader-mini {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .leader-mini:nth-child(3) { grid-column: 1 / -1; }
+
+html[data-ui="newspaper"] .leader-mini-head {
+  margin: 0 0 2px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .leader-mini-empty {
+  padding: 8px 0;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .tile.tile-leaders .mini-row {
+  padding: 6px 0;
+}
+
+html[data-ui="newspaper"] .tile.tile-leaders .mini-row .mini-idx {
+  background: transparent;
+  color: var(--np-muted);
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .tile.tile-leaders .mini-row .mini-idx.is-leader {
+  background: transparent;
+  color: var(--np-accent);
+  box-shadow: none;
+}
+
+html[data-ui="newspaper"] .tile.tile-leaders .mini-player { font-family: var(--np-sans); font-size: 12px; }
+html[data-ui="newspaper"] .tile.tile-leaders .mini-team { font-size: 11px; }
+
+@media (max-width: 760px) {
+  html[data-ui="newspaper"] .tile-leaders .tile-body { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .leader-mini:nth-child(3) { grid-column: auto; }
+  html[data-ui="newspaper"] .preview-teams,
+  html[data-ui="newspaper"] .preview-player-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================================
+   Newer team-detail layout: profile stats, two-column fixtures, three boards
+   ========================================================================= */
+
+html[data-ui="newspaper"] .team-profile-stats {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--np-rule);
+  padding-left: 18px;
+}
+
+html[data-ui="newspaper"] .team-profile-stat {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 68px;
+  padding: 4px 14px;
+  border-left: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .team-profile-stat:first-child { border-left: 0; }
+
+html[data-ui="newspaper"] .team-profile-stat-value {
+  font-family: var(--np-mono);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--np-ink);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .team-profile-stat-label {
+  font-family: var(--np-sans);
+  font-size: 11px;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .team-detail-fixtures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .fixture-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html[data-ui="newspaper"] .fixture-remaining {
+  margin-left: auto;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .fixture-toggle {
+  border: 1px solid var(--np-rule);
+  border-radius: 0;
+  background: var(--np-card);
+  color: var(--np-accent);
+  padding: 2px 9px;
+  font-family: var(--np-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .fixture-toggle:hover,
+html[data-ui="newspaper"] .fixture-toggle:focus-visible {
+  border-color: var(--np-accent);
+  background: var(--np-accent-soft);
+  color: var(--np-accent);
+  outline: none;
+}
+
+html[data-ui="newspaper"] .team-detail-fixtures .form-panel,
+html[data-ui="newspaper"] .team-detail-fixtures .upcoming-panel {
+  min-width: 0;
+}
+
+html[data-ui="newspaper"] .team-detail-boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-panel {
+  padding: 12px 10px 14px;
+  border: 1px solid var(--np-rule);
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  font-size: 16px;
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-tag { display: none; }
+
+html[data-ui="newspaper"] .team-detail .leaderboard-table {
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-table th,
+html[data-ui="newspaper"] .team-detail .leaderboard-table td {
+  padding: 6px 4px;
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-table th:nth-child(2),
+html[data-ui="newspaper"] .team-detail .leaderboard-table td:nth-child(2) {
+  min-width: 68px;
+}
+
+html[data-ui="newspaper"] .team-detail .leaderboard-table .team-crest { --s: 18px; }
+html[data-ui="newspaper"] .team-detail .leaderboard-table .team-name { gap: 4px; }
+
+html[data-ui="newspaper"] .team-detail .form-list.is-collapsed > .form-row:nth-last-child(n+6),
+html[data-ui="newspaper"] .team-detail .upcoming-list.is-collapsed > .upcoming-row:nth-child(n+6) {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  html[data-ui="newspaper"] .team-detail-fixtures { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="newspaper"] .team-detail-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  html[data-ui="newspaper"] .team-profile-stats {
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--np-rule);
+    flex-wrap: wrap;
+  }
+  html[data-ui="newspaper"] .team-profile-stat { flex: 1 1 25%; min-width: 0; }
+  html[data-ui="newspaper"] .team-detail-boards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================================
+   Newer news features: teasers, expandable groups, rank matrix, story modal
+   ========================================================================= */
+
+html[data-ui="newspaper"] .news-card-teaser {
+  margin: 6px 0 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--tier-color, var(--np-rule));
+  font-family: var(--np-sans);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-row-teaser {
+  display: block;
+  margin-top: 2px;
+  padding-left: 7px;
+  border-left: 1px solid var(--tier-color, var(--np-rule));
+  font-family: var(--np-sans);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-card.is-clickable,
+html[data-ui="newspaper"] .news-row.is-clickable { cursor: pointer; }
+
+html[data-ui="newspaper"] .news-card.is-clickable:hover,
+html[data-ui="newspaper"] .news-card.is-clickable:focus-visible {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--np-accent);
+  background: var(--np-card);
+  outline: none;
+}
+
+html[data-ui="newspaper"] .news-row.is-clickable:hover,
+html[data-ui="newspaper"] .news-row.is-clickable:focus-visible {
+  transform: none;
+  background: rgba(239, 227, 200, 0.35);
+  outline: none;
+}
+
+html[data-ui="newspaper"] .news-card.is-clickable:focus-visible,
+html[data-ui="newspaper"] .news-row.is-clickable:focus-visible {
+  outline: 2px solid var(--np-accent);
+  outline-offset: -2px;
+}
+
+html[data-ui="newspaper"] .news-read-more {
+  justify-self: start;
+  display: inline-block;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--np-accent);
+  border-bottom: 1px solid var(--np-rule);
+  padding-bottom: 1px;
+}
+
+html[data-ui="newspaper"] .news-more-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+html[data-ui="newspaper"] .news-more-toggle {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--np-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--np-accent);
+  cursor: pointer;
+}
+
+html[data-ui="newspaper"] .news-more-toggle:hover { text-decoration: underline; }
+
+html[data-ui="newspaper"] .news-group-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0 2px;
+  color: var(--np-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+html[data-ui="newspaper"] .news-group-head::-webkit-details-marker { display: none; }
+html[data-ui="newspaper"] .news-group-head::marker { content: ""; }
+
+html[data-ui="newspaper"] .news-group-chevron {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-left: 3px;
+  border-right: 1px solid var(--np-muted);
+  border-bottom: 1px solid var(--np-muted);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+html[data-ui="newspaper"] .news-group[open] .news-group-chevron {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+html[data-ui="newspaper"] .news-group .news-list { padding: 4px 0 0; }
+
+html[data-ui="newspaper"] .rank-matrix-block {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+html[data-ui="newspaper"] .rank-matrix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html[data-ui="newspaper"] .rank-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+  background: var(--np-card);
+}
+
+html[data-ui="newspaper"] .rank-matrix {
+  min-width: 560px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html[data-ui="newspaper"] .rank-matrix th {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--np-ink);
+  background: var(--np-card-2);
+  font-family: var(--np-serif-cn);
+  font-size: 12px;
+  text-align: center;
+}
+
+html[data-ui="newspaper"] .rank-matrix th.rank-matrix-team { text-align: left; }
+html[data-ui="newspaper"] .rank-matrix th.is-podium {
+  color: var(--np-accent);
+  background: var(--np-card-2);
+}
+
+html[data-ui="newspaper"] .rank-matrix td { padding: 0; text-align: center; vertical-align: middle; }
+html[data-ui="newspaper"] .rank-matrix td.rank-matrix-team { padding: 6px 8px; text-align: left; }
+html[data-ui="newspaper"] .rank-matrix td.rank-matrix-team .team-crest { --s: 18px; }
+html[data-ui="newspaper"] .rank-matrix td.rank-matrix-team .team-name { font-size: 12px; gap: 5px; }
+
+html[data-ui="newspaper"] .rank-matrix-cell {
+  background: color-mix(in srgb, var(--np-accent) var(--heat, 0%), transparent);
+}
+
+html[data-ui="newspaper"] .rank-matrix-value {
+  display: block;
+  padding: 6px 4px;
+  font-family: var(--np-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .rank-matrix-cell.is-empty { font-size: 11px; color: var(--np-muted); }
+html[data-ui="newspaper"] .rank-matrix tbody tr:last-child td { border-bottom: 0; }
+
+/* story modal — a clipped centre spread */
+html[data-ui="newspaper"] .modal.modal-news {
+  width: min(780px, 100%);
+  border-top: 4px double var(--np-ink);
+}
+
+html[data-ui="newspaper"] .modal-news .news-story {
+  padding: 20px 30px 30px;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-story-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 40px;
+}
+
+html[data-ui="newspaper"] .news-story-round {
+  margin-left: auto;
+  font-family: var(--np-mono);
+  font-size: 11px;
+  color: var(--np-muted);
+  white-space: nowrap;
+}
+
+html[data-ui="newspaper"] .news-story-title {
+  display: block;
+  margin: 12px 0 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--np-ink);
+  font-family: var(--np-serif-cn);
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-story-title .news-icon { display: none; }
+
+html[data-ui="newspaper"] .news-story-detail {
+  margin: 0;
+  font-family: var(--np-sans);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-story-rule {
+  height: 0;
+  margin: 16px 0 14px;
+  border-top: 1px solid var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-story-body {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid var(--np-rule);
+  font-family: var(--np-sans);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--np-ink);
+}
+
+html[data-ui="newspaper"] .news-story-body p {
+  margin: 0 0 1em;
+  text-align: justify;
+  break-inside: avoid;
+}
+
+html[data-ui="newspaper"] .news-story-body p.is-opening { font-weight: 600; }
+
+html[data-ui="newspaper"] .news-story-body p.is-opening::first-letter {
+  float: left;
+  margin: 4px 6px 0 0;
+  font-family: var(--np-serif-cn);
+  font-size: 2.6em;
+  line-height: 0.9;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+
+html[data-ui="newspaper"] .news-story-sign {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--np-rule);
+  text-align: right;
+  font-family: var(--np-serif-en);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--np-muted);
+}
+
+html[data-ui="newspaper"] .news-story .news-difficulty { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  html[data-ui="newspaper"] .modal-news .news-story { padding: 16px 16px 24px; }
+  html[data-ui="newspaper"] .news-story-body { column-count: 1; column-rule: 0; font-size: 14px; }
+}
+
+/* --- final radius cleanup for newer components --- */
+html[data-ui="newspaper"] .form-summary-points,
+html[data-ui="newspaper"] .outcome-bar,
+html[data-ui="newspaper"] .discipline-row,
+html[data-ui="newspaper"] .match-form-head,
+html[data-ui="newspaper"] .report-scoreboard,
+html[data-ui="newspaper"] .report-mvp,
+html[data-ui="newspaper"] .preview-fold-head:focus-visible,
+html[data-ui="newspaper"] .news-more-toggle,
+html[data-ui="newspaper"] .rank-matrix-wrap,
+html[data-ui="newspaper"] .team-profile-stat,
+html[data-ui="newspaper"] .fixture-toggle {
+  border-radius: 0;
+}
+
+html[data-ui="newspaper"] .chart-axis-label {
+  font-size: 10px;
+}
+
+html[data-ui="newspaper"] .honor-title {
+  background: var(--np-card);
+  border: 1px solid var(--np-rule);
+  border-left: 4px solid var(--np-accent);
+  border-radius: 0;
+  color: var(--np-ink);
+  padding: 7px 10px;
+}

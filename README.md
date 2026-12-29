@@ -37,13 +37,20 @@ npm test
 仓库根目录可直接作为 Pages 源，不需要构建步骤。
 在 GitHub 仓库设置里把 Pages 来源指向 `main` 分支的 `/ (root)`。
 
-## 像素 / 常规双主题
+## 四种界面主题：深色像素 / 浅色像素 / 常规 / 复古报刊
 
-页面右上角有一个风格切换按钮，可以在像素风与原来的浅色常规风之间切换，
-选择保存在 `localStorage` 的 `efootball-ui:theme`（与联赛存档分开）。
-默认是常规模式；像素模式是可选皮肤。若希望默认像素风，把 `src/theme.js`
-里的 `DEFAULT_THEME = 'classic'` 改成 `'pixel'`。
+页面右上角有主题选择器，可以直接在四种外观之间切换；
+选择保存在 `localStorage` 的 `efootball-ui:theme`（与联赛存档分开），刷新后保留。
 
-像素模式包含：游戏 HUD 与主菜单、分段赛季进度、选队大厅、街机比分录入、
-电子排行榜、体育报刊式新闻、像素颁奖与荣誉档案，以及本地生成的像素队徽和
-Cubic 11 / Press Start 2P 像素字体。常规模式复用原有 `styles.css` 的浅色视觉。
+- **深色像素**（`pixel`）：游戏 HUD、分段赛季进度、选队大厅、街机比分录入、电子排行榜、
+  像素颁奖与荣誉档案；自托管 Cubic 11 / Press Start 2P 字体，使用本地生成的像素队徽。
+- **浅色像素**（`pixel-light`）：与深色像素共用像素布局和组件，加载 `styles/theme-light.css`
+  做浅色覆盖。
+- **常规风格**（`classic`，默认）：原有 `styles.css` 的浅色界面。
+- **复古报刊**（`newspaper` / Football Gazette）：泛黄纸张、宋体/Georgia 报头、黑色细线、
+  深红栏目标题；总览是足球周刊头版，赛程是赛程公告，积分榜是统计公报，新闻是体育报纸，
+  档案是装订式足球年鉴。全部样式限定在 `html[data-ui="newspaper"]` 下，不继承像素主题样式。
+
+主题资源：`styles/newspaper.css` 为报刊主题；`assets/crests/` 为像素队徽，
+`assets/crests-original/` 为常规 / 报刊使用的原始彩色队徽。默认主题由 `src/theme.js`
+的 `DEFAULT_THEME` 控制（当前 `'classic'`）。

@@ -298,10 +298,17 @@ const CREST_FILES = {
 };
 
 const CREST_BASE = new URL('../assets/crests/', import.meta.url);
+const CREST_ORIGINAL_BASE = new URL('../assets/crests-original/', import.meta.url);
 
 export function pixelCrestUrl(team) {
   const file = CREST_FILES[team];
   return file ? new URL(file, CREST_BASE).href : '';
+}
+
+// 常规与复古报刊主题：使用随站点托管的原始彩色队徽，避免外部图片站不可用。
+export function originalCrestUrl(team) {
+  const file = CREST_FILES[team];
+  return file ? new URL(file, CREST_ORIGINAL_BASE).href : '';
 }
 
 export { CREST_FILES };

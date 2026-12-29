@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#eaeff8" />
     <meta
       name="description"
-      content="一个可直接部署到 GitHub Pages 的中文足球联赛管理网页（俱乐部版），支持像素 / 常规双主题。"
+      content="一个可直接部署到 GitHub Pages 的中文足球联赛管理网页（俱乐部版），支持深色像素、浅色像素、常规与复古报刊主题。"
     />
     <title>eFootball League</title>
     <link rel="icon" href="./assets/brand/favicon.svg" type="image/svg+xml" />
@@ -23,14 +23,20 @@
     <link rel="stylesheet" href="./styles/theme-light.css" data-pixel-theme />
     <link rel="stylesheet" href="./styles/typography.css" />
     <link rel="stylesheet" href="./styles/classic.css" />
+    <link rel="stylesheet" href="./styles/newspaper.css" />
     <script>
-      // 在首屏绘制前恢复上次的风格，避免像素/常规两套 CSS 同时生效造成闪烁。
+      // 在首屏绘制前恢复上次的风格，避免多套主题 CSS 同时生效造成闪烁。
       try {
         var savedUi = localStorage.getItem('efootball-ui:theme');
-        var ui = savedUi === 'pixel' || savedUi === 'pixel-light' ? savedUi : 'classic';
+        var ui = (savedUi === 'pixel' || savedUi === 'pixel-light' || savedUi === 'newspaper') ? savedUi : 'classic';
         document.documentElement.dataset.ui = ui;
-        if (ui === 'classic') {
+        document.documentElement.dataset.theme = ui;
+        if (ui !== 'pixel' && ui !== 'pixel-light') {
           document.querySelectorAll('link[data-pixel-theme]').forEach(function (link) { link.disabled = true; });
+        }
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          themeColor.setAttribute('content', ui === 'pixel' ? '#101820' : ui === 'pixel-light' ? '#f2ebdb' : ui === 'newspaper' ? '#f4ebd8' : '#eaeff8');
         }
       } catch (error) { /* 无痕模式下忽略 */ }
     </script>

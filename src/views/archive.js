@@ -541,13 +541,14 @@ function currentPanel(current, onArchive) {
 export function renderArchiveView({ world, current = null, onArchive, onBack, onExportWorld, onImportWorld, onExportSeason, onRemoveSeason }) {
   const records = computeCoachRecords(world);
   const handlers = { onExportSeason, onRemoveSeason };
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
 
   return el('div', { className: 'app-shell archive-shell' }, [
     el('div', { className: 'brand-banner' }, [
       el('div', { className: 'brand-main' }, [
         el('span', { className: 'brand-logo', 'aria-hidden': 'true' }, [pixelIcon('book', { size: 22 })]),
         el('div', { className: 'brand' }, [
-          el('h1', { text: '足球世界 · 档案' }),
+          el('h1', { text: paper ? '足球年鉴' : '足球世界 · 档案' }),
           el('p', {
             className: 'brand-sub',
             text: `世界里已有 ${records.stats.seasons} 个赛季 · ${records.stats.coaches} 位教练 · ${records.stats.matches} 场已结算比赛`,

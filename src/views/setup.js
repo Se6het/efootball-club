@@ -59,11 +59,12 @@ function buildPrizeInputs(prizes, onChange) {
 
 // 「足球世界 · 档案」是独立的一整块入口，不塞在赛前配置里，一进来就能看到。
 function worldHero(archiveCount, onOpenArchive) {
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
   return el('section', { className: 'world-hero' }, [
     el('div', { className: 'world-hero-main' }, [
       el('span', { className: 'world-hero-logo', 'aria-hidden': 'true' }, [pixelIcon('book')]),
       el('div', { className: 'world-hero-text' }, [
-        el('h2', { text: '足球世界 · 档案' }),
+        el('h2', { text: paper ? '足球年鉴' : '足球世界 · 档案' }),
         el('p', {
           className: 'world-hero-sub',
           text: archiveCount > 0
@@ -73,19 +74,20 @@ function worldHero(archiveCount, onOpenArchive) {
       ]),
     ]),
     el('button', { className: 'world-hero-enter', type: 'button', onClick: onOpenArchive }, [
-      el('span', { text: '打开档案' }),
+      el('span', { text: paper ? '翻阅年鉴' : '打开档案' }),
       archiveCount > 0 ? el('span', { className: 'world-hero-count', text: String(archiveCount) }) : null,
     ]),
   ]);
 }
 
 function setupHero() {
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
   return el('section', { className: 'setup-hero' }, [
     el('div', { className: 'setup-hero-emblem', 'aria-hidden': 'true' }, [pixelIcon('ball', { size: 48 })]),
     el('div', { className: 'setup-hero-main' }, [
-      el('span', { className: 'setup-kicker px-label', text: 'NEW GAME · 16-BIT FOOTBALL MANAGER' }),
+      el('span', { className: 'setup-kicker px-label', text: paper ? 'NEW SEASON · CLUB REGISTRATION' : 'NEW GAME · 16-BIT FOOTBALL MANAGER' }),
       el('h1', { text: '创建新联赛' }),
-      el('p', { className: 'setup-hero-sub', text: '选好两位主教练与各自的俱乐部，生成赛程，开始这个像素赛季。' }),
+      el('p', { className: 'setup-hero-sub', text: paper ? '登记两位主教练与各自的俱乐部，生成赛程，开启新赛季的征程。' : '选好两位主教练与各自的俱乐部，生成赛程，开始这个像素赛季。' }),
     ]),
     el('div', { className: 'setup-hero-meta' }, [
       el('span', { className: 'setup-tag' }, [pixelIcon('card'), el('span', { text: '本地存档' })]),

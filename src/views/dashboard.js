@@ -150,10 +150,11 @@ function newsBody(news) {
 
 // 快报的报头：让它更像游戏里的联赛电讯，而不是一格普通数据卡。
 function wireMasthead() {
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
   return el('span', { className: 'wire-masthead' }, [
-    el('span', { className: 'wire-name px-label', text: 'PIXEL SPORTS WIRE' }),
+    el('span', { className: 'wire-name px-label', text: paper ? 'FOOTBALL GAZETTE' : 'PIXEL SPORTS WIRE' }),
     el('span', { className: 'wire-rule' }),
-    el('span', { className: 'wire-edition', text: '联赛快报 · 实时更新' }),
+    el('span', { className: 'wire-edition', text: paper ? '足球周刊 · 头版' : '联赛快报 · 实时更新' }),
   ]);
 }
 

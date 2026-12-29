@@ -28,16 +28,18 @@ function svg(tag, attrs = {}, children = []) {
 const BOX = { width: 560, height: 210, padTop: 18, padBottom: 30, padLeft: 34, padRight: 22 };
 
 // 环形图配色：按顺序取，超出后循环。最后一个「其他」用灰。
-// 常规主题沿用原版配色，像素主题使用主题色板。
+// 常规主题沿用原版配色，像素主题（深/浅）共用像素色板，复古报刊使用低饱和印刷色。
 const DONUT_COLORS = {
   classic: ['#2557d6', '#0ea5a4', '#e08a1e', '#c0392b', '#7c3aed', '#1f8a5b', '#0891b2', '#e11d48'],
   pixel: ['#F2CE76', '#85C67D', '#D85B58', '#6FA8C7', '#E8E6D9', '#C98A5B', '#32734D', '#C9D2D8'],
+  newspaper: ['#8B1E1E', '#2F5D3A', '#8A6D3B', '#5E5548', '#A8763E', '#6E7B85', '#7A2E2E', '#8B7E6A'],
 };
-const DONUT_OTHER_COLOR = { classic: '#9aa4b8', pixel: '#91A3AF' };
+const DONUT_OTHER_COLOR = { classic: '#9aa4b8', pixel: '#91A3AF', newspaper: '#8B7E6A' };
 
 function donutTheme() {
   if (typeof document === 'undefined') return 'classic';
   const ui = document.documentElement?.dataset?.ui;
+  if (ui === 'newspaper') return 'newspaper';
   return ui === 'pixel' || ui === 'pixel-light' ? 'pixel' : 'classic';
 }
 

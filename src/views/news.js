@@ -163,6 +163,7 @@ function toggleGroups(button) {
 // 真实结算场次与当期刊数（由数据本身决定）。
 function masthead(headlines, more, playedCount) {
   const stats = headlines.length + more.length;
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
   return el('header', { className: 'news-masthead' }, [
     el('div', { className: 'news-masthead-kicker' }, [
       el('span', { text: 'SPORTS · FOOTBALL · LEAGUE' }),
@@ -170,9 +171,9 @@ function masthead(headlines, more, playedCount) {
     ]),
     el('div', { className: 'news-masthead-brand' }, [
       el('span', { className: 'news-masthead-icon', 'aria-hidden': 'true' }, [pixelIcon('newspaper', { size: 34 })]),
-      el('span', { className: 'news-masthead-title', text: 'PIXEL SPORTS DAILY' }),
+      el('span', { className: 'news-masthead-title', text: paper ? 'FOOTBALL GAZETTE' : 'PIXEL SPORTS DAILY' }),
     ]),
-    el('div', { className: 'news-masthead-sub', text: '像素体育日报' }),
+    el('div', { className: 'news-masthead-sub', text: paper ? '足球公报 · 体育版' : '像素体育日报' }),
     el('div', { className: 'news-masthead-meta' }, [
       el('span', { text: stats === 0 ? '今日休刊' : `头条 ${headlines.length} 条 · 更多看点 ${more.length} 条` }),
       el('span', { text: `已结算 ${playedCount} 场比赛` }),
@@ -396,6 +397,7 @@ export function renderNewsStoryView(entry) {
   }
   const story = Array.isArray(entry.story) ? entry.story.filter(Boolean) : [];
   const paragraphs = story.length > 0 ? story : [entry.detail];
+  const paper = document.documentElement?.dataset?.ui === 'newspaper';
   return el('article', { className: `news-story tier-${entry.tier}` }, [
     el('div', { className: 'news-story-top' }, [
       crestStrip(entry.teams),
@@ -412,7 +414,7 @@ export function renderNewsStoryView(entry) {
       el('p', { className: index === 0 ? 'is-opening' : '', text })
     ))),
     difficultyBar(entry),
-    el('div', { className: 'news-story-sign', text: 'PIXEL SPORTS DAILY · 本刊报道' }),
+    el('div', { className: 'news-story-sign', text: paper ? 'FOOTBALL GAZETTE · 本刊报道' : 'PIXEL SPORTS DAILY · 本刊报道' }),
   ]);
 }
 

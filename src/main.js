@@ -516,13 +516,17 @@ function archiveCurrent() {
 // 联赛页里的「足球世界」入口：一条醒目横幅，替掉原来右上角那个不起眼的小按钮。
 function worldStrip() {
   const stats = worldStats(world);
+  const theme = getTheme();
+  const paper = theme === 'newspaper';
   return el('section', { className: 'world-strip' }, [
     el('div', { className: 'world-strip-main' }, [
-      el('span', { className: 'world-strip-logo' }, getTheme() === 'classic'
+      el('span', { className: 'world-strip-logo' }, theme === 'classic'
         ? [el('span', { className: 'world-strip-emoji', text: '📚', 'aria-hidden': 'true' })]
-        : [pixelIcon('book')]),
+        : theme === 'newspaper'
+          ? [el('span', { className: 'paper-stamp', text: '年鉴', 'aria-hidden': 'true' })]
+          : [pixelIcon('book')]),
       el('div', {}, [
-        el('h2', { className: 'world-strip-title', text: '足球世界 · 档案' }),
+        el('h2', { className: 'world-strip-title', text: paper ? '足球年鉴' : '足球世界 · 档案' }),
         el('p', {
           className: 'world-strip-sub',
           text: stats.seasons > 0
@@ -531,7 +535,7 @@ function worldStrip() {
         }),
       ]),
     ]),
-    el('button', { className: 'world-strip-enter', type: 'button', text: '进入足球世界', onClick: openArchive }),
+    el('button', { className: 'world-strip-enter', type: 'button', text: paper ? '翻阅足球年鉴' : '进入足球世界', onClick: openArchive }),
   ]);
 }
 
@@ -644,6 +648,55 @@ function gameHud(seasonFinished) {
         type: 'button',
         onClick: openArchive,
       }, [pixelIcon('book'), el('span', { text: '足球世界' })]),
+    ]),
+  ]);
+}
+
+function paperIndexItem(key, tab, label) {
+  return el('button', {
+    className: `paper-index-item${activeTab === tab ? ' is-active' : ''}`,
+    type: 'button',
+    'aria-current': activeTab === tab ? 'page' : null,
+    onClick: () => {
+      activeTab = key;
+      render();
+    },
+  }, [el('span', { text: label })]);
+}
+
+// 复古报刊主题的报头与栏目索引。只在 newspaper 主题下渲染，
+// 不引入像素 HUD 的图标与导航结构；其余主题仍走各自原有外壳。
+function newspaperHeader({ seasonFinished, played, total }) {
+  return el('header', { className: 'paper-header' }, [
+    el('div', { className: 'paper-masthead' }, [
+      el('div', { className: 'paper-masthead-top' }, [
+        el('span', { className: 'paper-masthead-kicker', text: 'SPORTS · FOOTBALL · LEAGUE' }),
+        el('span', { className: 'paper-masthead-issue', text: `${state.config.playerA} 对 ${state.config.playerB} · 俱乐部联赛` }),
+      ]),
+      el('div', { className: 'paper-masthead-main' }, [
+        el('div', { className: 'paper-masthead-title' }, [
+          el('h1', { text: 'Football Gazette' }),
+          el('span', { className: 'paper-masthead-cn', text: '足球公报' }),
+        ]),
+        el('div', { className: 'paper-masthead-meta' }, [
+          el('span', { className: 'paper-masthead-badge', text: seasonFinished ? '赛季终刊' : '赛季特刊' }),
+          el('span', { className: 'paper-masthead-count', text: `已赛 ${played} / ${total} 场` }),
+        ]),
+      ]),
+      themeActions(),
+    ]),
+    el('nav', { className: 'paper-nav', 'aria-label': '报刊栏目索引' }, [
+      paperIndexItem('dashboard', 'dashboard', '头版'),
+      paperIndexItem('schedule', 'schedule', '赛程公告'),
+      paperIndexItem('standings', 'standings', '统计公报'),
+      paperIndexItem('leaders', 'leaders', '数据专栏'),
+      paperIndexItem('news', 'news', '体育报纸'),
+      seasonFinished ? paperIndexItem('awards', 'awards', '冠军特刊') : null,
+      el('button', {
+        className: 'paper-index-item paper-index-archive',
+        type: 'button',
+        onClick: openArchive,
+      }, [el('span', { text: '足球年鉴' })]),
     ]),
   ]);
 }
@@ -774,12 +827,16 @@ function renderLeague() {
 
   fadeIn(content);
 
-  const shellHeader = getTheme() === 'classic'
-    ? classicHeader(seasonFinished)
-    : gameHud(seasonFinished);
+  const theme = getTheme();
+  const shellHeader = theme === 'newspaper'
+    ? newspaperHeader({ seasonFinished, played, total })
+    : theme === 'classic'
+      ? classicHeader(seasonFinished)
+      : gameHud(seasonFinished);
+  const isPaperLayout = theme === 'classic' || theme === 'newspaper';
 
   app.append(
-    el('div', { className: 'app-shell' }, getTheme() === 'classic'
+    el('div', { className: 'app-shell' }, isPaperLayout
       ? [shellHeader, progressCard, worldStrip(), content]
       : [shellHeader, el('div', { className: 'hud-progress-row' }, [progressCard, worldStrip()]), content])
   );
